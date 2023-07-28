@@ -36,7 +36,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with CuBLAS or CLBlast for GPU acceleration.
   - Select your GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading.  
   
-- OSX and Linux:  
+- MacOS and Linux:  
   - You will have to compile your binaries from source. First, [clone the latest version of the repo here](https://github.com/LostRuins/koboldcpp).
   - A makefile is provided, simply run `make`
   - To use OpenBLAS, link your own install of OpenBLAS manually with `make LLAMA_OPENBLAS=1`. You will need to have OpenBLAS installed.
@@ -46,7 +46,9 @@ This depends on the platform you are using, and what capabilities you want to us
   - You can attempt a CuBLAS build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
   - For a full featured build, do `make LLAMA_OPENBLAS=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
   - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.bin] [port]`
-  - Note: Many OSX users have found that the using Accelerate is actually faster than OpenBLAS. To try, you may wish to run with `--noblas` and compare speeds.  
+- MacOS Notes:
+  - You may want to compile with `make LLAMA_METAL=1`, and enable it afterwards by passing --gpulayers (number)
+  - Note: Many MacOS users have found that the using Accelerate is actually faster than OpenBLAS. To try, you may wish to run with `--noblas` and compare speeds.  
   
 - Windows, Compiling from Source Code:  
   - You're encouraged to use the .exe released, but if you want to compile your binaries from source at Windows, the easiest way is:
@@ -153,7 +155,7 @@ You also need to change the "Max Tokens" value in Kobold Lite beyond the default
 
 **What is RoPE config? What is NTK-Aware scaling?  What values to use for RoPE config?**  
 RoPE scaling (via `--ropeconfig`) is a novel technique capable of extending the useful context of existing models without finetuning. It can be used to stretch a model's context limit by over 4x (e.g. 2048 to 8192) with minor to moderate quality degradation.  
-The default is `--ropeconfig 1.0 10000`, unscaled. There are 2 scaling modes, which can be combined if desired.  
+The default is `--ropeconfig 1.0 10000`, 1x unscaled. There are 2 scaling modes, which can be combined if desired.  
 - Linear Scaling, set with the 'frequency scale`, the first parameter of `--ropeconfig`, e.g. for 2x linear scale, use `--ropeconfig 0.5 10000`, for 4x, use `--ropeconfig 0.25 10000`.
 - NTK-Aware Scaling, set with 'frequency base`, the secnd parameter of `--ropeconfig`, e.g. `--ropeconfig 1.0 32000` for approx 2x scale, or `--ropeconfig 1.0 82000` for approx 4x scale. Experiment to find optimal values. If `--ropeconfig` is not set, NTK-Aware scaling is the default, automatically set based off your `--contextsize` value.
 
