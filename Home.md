@@ -23,6 +23,8 @@ Other formats such as safetensors and pytorch.bin models are not natively suppor
 
 **What are the differences between the different files for each model? Do I need them all? Which Quantizations? F16? Q4_0? Q5_1?**  
 No, you don't need all the files, just a single one. Each GGML model is just a single .bin file. The multiple files represent different compression levels of each model, from worst to best (least to most bits-per-weight) in ascending order. A Q4_0 of a specific model will be smaller than a Q5_1, but of slightly lower quality. [Read more here](https://www.reddit.com/r/LocalLLaMA/comments/13l0j7m/a_comparative_look_at_ggml_quantization_and/).
+- In general the quality (from worst to best) and filesize (from smallest to biggest) follows this order: 
+- Q2K, Q3_K_S, Q3_K_M, Q3_K_L, Q4_0, Q4_K_S, Q4_1, Q4_K_M, Q5_0, Q5_1, Q5_K_S, Q5_K_M, Q6_K, Q8_0, F16
 
 ## Quick Start
 **How do I get started with KoboldCpp? What do I need? How do I compile KoboldCpp from source code?**  
@@ -48,6 +50,7 @@ This depends on the platform you are using, and what capabilities you want to us
 - Windows, Compiling from Source Code:  
   - You're encouraged to use the .exe released, but if you want to compile your binaries from source at Windows, the easiest way is:
   - Use the latest release of w64devkit (https://github.com/skeeto/w64devkit). Be sure to use the "vanilla one", not i686 or other different stuff. If you try they will conflit with the precompiled libs!
+  - Note: w64devkit uses Linux commands instead of the typical windows commands, so you would use `ls` to change the current directory.
   - Make sure you are using the w64devkit integrated terminal, then run 'make' at the KoboldCpp source folder. This will create the .dll files.
   - If you want to generate the .exe file, make sure you have the python module PyInstaller installed with pip ('pip install PyInstaller').
   - Run the script make_pyinstaller.bat at a regular terminal (or Windows Explorer).
