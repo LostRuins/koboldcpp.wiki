@@ -14,6 +14,7 @@ KoboldCpp supports various GGML models of a few select formats (Also includes ba
 - RWKV
 - GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
 - MPT models
+
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGML!(see below)  
 
 **Where can I find or download GGML models for KoboldCpp?**  
