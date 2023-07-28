@@ -221,7 +221,7 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 
 <img src="https://github.com/LostRuins/koboldcpp/assets/39025047/be6778f3-718e-4249-81da-dd247c103f14" width="600">  
 
-*(Image guide from /lmg/)*
+*(Image guide from /lmg/, thanks anon)*
 
 **What is Kobold Lite? How do I use it?**  
 Kobold Lite is a lightweight, standalone Web UI for KoboldCpp, KoboldAI Client, and AI Horde, which requires no dependencies, installation or setup. It comes pre-bundled with all distributions of KoboldCpp and is ready to use out of the box. After starting KoboldCpp (default port is 5001), just navigate your local browser such as Chrome, Firefox or Safari to http://localhost:5001 and Kobold Lite will be launched.
