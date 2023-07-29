@@ -368,9 +368,6 @@ If you use KoboldCpp with third party integrations or clients, they may have the
 
 The "Share" button in Kobold Lite does not actually upload any data anywhere, rather it compresses your entire story into a very long URL (which encoded the data within it), that can be reloaded on a different device using the web version of Kobold Lite.
 
-**But KoboldCpp Sucks!**  
-It's over. *Kobold Lost*. Ooba won.
-
 ---
 
 ### Useful Links and References  
