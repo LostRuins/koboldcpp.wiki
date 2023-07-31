@@ -168,7 +168,7 @@ The default is `--ropeconfig 1.0 10000`, 1x unscaled. There are 2 scaling modes,
 mmap, or memory-mapped file I/O, maps files or devices into memory. It is a method of reducing the amount of RAM needed for loading the model, as parts can be read from disk into RAM on demand. mmap is enabled by default, but if it causes issues, you can disable it with `--nommap`
 
 **What is mlock**  
-mlock is a technique used to force a model to remain in RAM after it has been loaded. On some systems, especially when RAM is scarce, the OS may trigger memory swapping too frequently, reducing performance. Setting `--mlock` will prevent that from happening. mlock is disabled by default.
+mlock is a technique used to force a model to remain in RAM after it has been loaded. On some systems, especially when RAM is scarce, the OS may trigger memory swapping too frequently, reducing performance. Setting `--usemlock` will prevent that from happening. mlock is disabled by default.
 
 **How do I use multiple GPUs?**  
 Multi-GPU is only available when using CuBLAS. When not selecting a specific GPU ID after `--usecublas` (or selecting "All" in the GUI), weights will be distributed across all detected Nvidia GPUs automatically. You can change the ratio with the parameter `--tensor_split`, e.g. `--tensor_split 3 1` for a 75%/25% ratio.
