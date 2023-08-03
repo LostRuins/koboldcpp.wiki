@@ -176,6 +176,10 @@ Multi-GPU is only available when using CuBLAS. When not selecting a specific GPU
 **What does lowvram do for CuBLAS**  
 lowvram can be added to `--usecublas` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers.
 
+**What does Quantized Mat Mul (MMQ) do for CuBLAS**  
+`mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cublas for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants.
+
+
 **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
 
