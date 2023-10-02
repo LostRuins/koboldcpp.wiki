@@ -253,7 +253,7 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 
 ## Kobold Lite Web UI
 
-<img src="https://github.com/LostRuins/koboldcpp/assets/39025047/be6778f3-718e-4249-81da-dd247c103f14" width="600">  
+<img src="https://github.com/LostRuins/koboldcpp/assets/39025047/7845b69e-b5a5-4de5-8fb5-0d39b68b441d" width="600">  
 
 *(Image guide originally from /lmg/, thanks anon)*
 
