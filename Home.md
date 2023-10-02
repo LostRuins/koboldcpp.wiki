@@ -7,7 +7,7 @@ KoboldCpp is an easy-to-use AI text-generation software for GGML models. It's a 
 
 ## Getting an AI model file
 **What models does KoboldCpp support? What architectures are supported?**  
-KoboldCpp supports various GGML models of a few select formats (Also includes backward compatibility for older versions/legacy GGML models, though some newer features might be unavailable):  
+KoboldCpp supports various GGML and GGUF models of a few select formats (Also includes backward compatibility for older versions/legacy GGML models, though some newer features might be unavailable):  
 - LLAMA and LLAMA2 (LLaMA / Alpaca / GPT4All / Vicuna / Koala / Pygmalion 7B / Metharme 7B / WizardLM and many more)
 - GPT-2 / Cerebras 
 - GPT-J
@@ -15,15 +15,15 @@ KoboldCpp supports various GGML models of a few select formats (Also includes ba
 - GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
 - MPT models
 
-Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGML!(see below)  
+Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
-**Where can I find or download GGML models for KoboldCpp?**  
-- GGML models can be found uploaded on [Huggingface](https://huggingface.co/models), simply by searching for `GGML`. They should be a file in `.bin` format
-- A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGML. 
+**Where can I find or download GGUF and GGML models for KoboldCpp?**  
+- GGML models can be found uploaded on [Huggingface](https://huggingface.co/models), simply by searching for `GGML` or `GGUF`. They should be a file in `.bin` or `.gguf` format
+- A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGUF/GGML. 
 - Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.45.2/koboldcpp_ggml_tools_2oct.zip). 
 
-**What are the differences between the different files for each model? Do I need them all? Which Quantizations? F16? Q4_0? Q5_1?**  
-No, you don't need all the files, just a single one. Each GGML model is just a single .bin file. The multiple files represent different compression levels of each model, from worst to best (least to most bits-per-weight) in ascending order. A Q4_0 of a specific model will be smaller than a Q5_1, but of slightly lower quality. [Read more here](https://www.reddit.com/r/LocalLLaMA/comments/13l0j7m/a_comparative_look_at_ggml_quantization_and/).
+**What are the differences between the different files for each model? Do I need them all? Which Quantization? F16? Q4_0? Q5_1?**  
+No, you don't need all the files, just a single one. Each GGML model is just a single .bin or .gguf file. The multiple files represent different compression levels of each model, from worst to best (least to most bits-per-weight) in ascending order. A Q4_0 of a specific model will be smaller than a Q5_1, but of slightly lower quality. [Read more here](https://www.reddit.com/r/LocalLLaMA/comments/13l0j7m/a_comparative_look_at_ggml_quantization_and/).
 - In general the quality (from worst to best) and filesize (from smallest to biggest) follows this order: 
 - Q2K, Q3_K_S, Q3_K_M, Q3_K_L, Q4_0, Q4_K_S, Q4_1, Q4_K_M, Q5_0, Q5_1, Q5_K_S, Q5_K_M, Q6_K, Q8_0, F16
 
@@ -34,7 +34,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - [Download the latest koboldcpp.exe release here](https://github.com/LostRuins/koboldcpp/releases/latest)
   - Double click KoboldCPP.exe and select model OR run "KoboldCPP.exe --help" in CMD prompt to get command line arguments for more control.
   - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with CuBLAS or CLBlast for GPU acceleration.
-  - Select your GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading.  
+  - Select your GGUF or GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading.  
   
 - MacOS and Linux:  
   - You will have to compile your binaries from source. First, [clone the latest version of the repo here](https://github.com/LostRuins/koboldcpp).
@@ -45,14 +45,14 @@ This depends on the platform you are using, and what capabilities you want to us
     - For Debian: Install `libclblast-dev` and `libopenblas-dev`.
   - You can attempt a CuBLAS build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
   - For a full featured build, do `make LLAMA_OPENBLAS=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
-  - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.bin] [port]`
+  - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.gguf] [port]`
 - MacOS Notes:
   - You may want to compile with `make LLAMA_METAL=1`, and enable it afterwards by passing --gpulayers (number)
   - Note: Many MacOS users have found that the using Accelerate is actually faster than OpenBLAS. To try, you may wish to run with `--noblas` and compare speeds.  
   
 - Windows, Compiling from Source Code:  
   - You're encouraged to use the .exe released, but if you want to compile your binaries from source at Windows, the easiest way is:
-  - Use the latest release of w64devkit (https://github.com/skeeto/w64devkit). Be sure to use the "vanilla one", not i686 or other different stuff. If you try they will conflit with the precompiled libs!
+  - Use the latest release of w64devkit (https://github.com/skeeto/w64devkit). Be sure to use the "vanilla one", not i686 or other different stuff. If you try they will conflict with the precompiled libs!
   - Note: w64devkit uses Linux commands instead of the typical windows commands, so you would use `ls` to change the current directory.
   - Make sure you are using the w64devkit integrated terminal, then run 'make' at the KoboldCpp source folder. This will create the .dll files.
   - If you want to generate the .exe file, make sure you have the python module PyInstaller installed with pip ('pip install PyInstaller').
@@ -62,7 +62,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - OpenCL - tested with https://github.com/KhronosGroup/OpenCL-SDK . If you wish to compile it, follow the repository instructions. You will need vcpkg.
   - CLBlast - tested with https://github.com/CNugteren/CLBlast . If you wish to compile it you will need to reference the OpenCL files. It will only generate the ".lib" file if you compile using MSVC.
   - OpenBLAS - tested with https://github.com/xianyi/OpenBLAS .
-  - Move the respectives .lib files to the /lib folder of your project, overwriting the older files.
+  - Move the respective .lib files to the /lib folder of your project, overwriting the older files.
   - Also, replace the existing versions of the corresponding .dll files located in the project directory root (e.g. libopenblas.dll).
   - Make the KoboldCPP project using the instructions above.
   - For CuBLAS, you need to use the provided CMake file with Visual Studio and CUDA Toolkit installed. If you use the CMake file to build, copy the koboldcpp_cublas.dll generated into the same directory as the koboldcpp.py file. If you are bundling executables, you may need to include CUDA dynamic libraries (such as cublasLt64_11.dll and cublas64_11.dll) in order for the executable to work correctly on a different PC.  
@@ -118,29 +118,30 @@ The two values to use represent the Platform ID and Device ID of your target GPU
 
 **How do I run KoboldCpp on a different device than my PC over the network? Remote play?**  
 There are multiple ways to use KoboldCpp on a different device over the network.  
-1. If on a different LAN (Windows) - Use a Cloudflared tunnel. After launching KoboldCpp with default port 5001, run the `Remote-Link.cmd` included in the repo, which will create a cloudflared tunnel. Then just open your mobile browser to the displayed trycloudflare URL.
+1. If on a different LAN (Windows or Linux) - Use a Cloudflared tunnel. After launching KoboldCpp with default port 5001, run the `Remote-Link.cmd` included in the repo, which will create a cloudflared tunnel. Then just open your mobile browser to the displayed trycloudflare URL.
 2. If on a different LAN (Any, Public) - Use the AI Horde. KoboldCpp comes with an embedded AI Horde worker (see section on Horde). You can start a worker, and then connect to it via the web version of Kobold Lite at https://lite.koboldai.net
 3. If on same LAN - If you're on the same Wifi network, you can probably connect over LAN by navigating to the local IP of the host device (the PC running koboldcpp). For example, http://192.168.1.85:5001 or similar, check your LAN IP address. If that fails, try using the `--host` option with your LAN IP. If you setup port forwarding to a public IP, then it will be accessible over the internet as well.
+4. There is a [Colab Notebook](https://github.com/LostRuins/koboldcpp/blob/concedo/colab.ipynb) included here. It should work out of the box. use it at your own risk.
 
 **What port does Koboldcpp use? How do I change the port that koboldcpp uses?**  
-By default KoboldCpp uses port 5001, but this can be changed with the `--port` launch parameter. You would connect your browser locally to that port for the UI or API, in the format http://localhost:port (e.g. http://localhost:5001)
+By default KoboldCpp uses port 5001, but this can be changed with the `--port` launch parameter. You would connect your browser locally to that port for the UI or API, in the format http://localhost:port (e.g. http://localhost:5001). If the connection does not work, check your wifi or firewall settings, or try using a different port.
 
 **How do I use streaming? What are the types of streaming supported?**  
-KoboldCpp now supports a variety of streaming options. To use streaming with the Kobold Lite UI, launch with the `--stream` parameter. 
-- Polled-Streaming (Recommended): This is the default used by the Kobold Lite UI when launched with `--stream --launch`. It polls for updates on the `/api/extra/generate/check` endpoint every second. It is relatively fast and simple to use, although some may find it a bit "chunky" as it does not update instantaneously every single token.
-- Pseudo-Streaming: This is an older method that is no longer recommended, due to performance overheads. To use it, launch with `--stream` then append a `&streamamount=x` at the end of the Lite URL where X is the number of tokens per request. Negative performance impact.
+KoboldCpp now supports a variety of streaming options. Kobold Lite UI supports streaming out of the box, which can be toggled in Kobold Lite settings.  _Note: the `--stream` parameter is now deprecated and should not be used._ 
+- Polled-Streaming (Recommended): This is the default used by the Kobold Lite UI. It polls for updates on the `/api/extra/generate/check` endpoint every second. It is relatively fast and simple to use, although some may find it a bit "chunky" as it does not update instantaneously every single token.
+- Pseudo-Streaming: This is an older method that is no longer recommended, due to performance overheads. To use it with Kobold Lite, enable streaming, then append a `&streamamount=x` at the end of the Lite URL where X is the number of tokens per request. Negative performance impact.
 - SSE (True Streaming): This type of streaming is only supported by a few third party clients such as SillyTavern and Agnaistic, available only via the API. It provides instantaneous per-token updates, but requires a persistent connection and some special handling on the client side with SSE support. This mode is not used in Lite or the main KoboldAI client. It uses a different API endpoint, so configure this from your third party client according to their provided instructions.
 
 **How to choose how many threads to use? What about `--blasthreads`?**  
-Set number of threads to be used for inference. The optimal number of threads to use is usually approximately equal to the number of physical CPU cores your system has. So a i7-9750H with 12 logical processors and 6 physical cores would do best with either 5 or 6 threads. Setting `--blasthreads` will use a different number of threads during BLAS if specified. Otherwise, has the same value as `--threads`. If you want this value to be set based on Physical CPUs automatically, you can use `psutil_set_threads`, otherwise, if you leave the parameter blank, it will be set to a good default also based on slightly less than your CPU count. If running with full GPU offload, then setting 1 thread may be enough.
+Set number of threads to be used for inference. The optimal number of threads to use is usually approximately equal to the number of physical CPU cores your system has. So a i7-9750H with 12 logical processors and 6 physical cores would do best with either 5 or 6 threads. Setting `--blasthreads` will use a different number of threads during BLAS if specified. Otherwise, has the same value as `--threads`. Tf you leave the parameter blank, it will be set to a good default also based on slightly less than your CPU count. If running with full GPU offload, then setting 1 thread may be enough.  
+_Note: The flag `psutil_set_threads` has been deprecated and should not be used._
 
 **What is BLAS? What is blasbatchsize? How does it affect me?**  
 BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CuBLAS(Nvidia), CLBlast(OpenCL), or OpenBLAS(CPU). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation).
 
 **What is Mirostat? How do I use it?**  
-Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P.  
-You can force this with the `--usemirostat` launch parameter, and it replaces your samplers with mirostat. Takes 3 params = [type(0/1/2), tau(5.0), eta(0.1)].  
-Mirostat can now also be set on a per-generation basis within the API, although this is not currently configurable withing Kobold Lite. 
+Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P, if enabled it replaces your samplers with mirostat. Takes 3 parameters = [type(0/1/2), tau(5.0), eta(0.1)]. Mirostat can now also be set on a per-generation basis within the API.  
+_Note: the `--usemirostat` launch parameter has been deprecated and should not be used._
 
 **How do I stop my model from generating (specific symbol), e.g. `[`**  
 Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Using the flag `--bantokens [` will remove ALL tokens that contain the specific substring. For example, `--bantokens a e` will prevent the model from using the letters "`a`" or "`e`" in the output.
@@ -155,8 +156,8 @@ How it works: when enabled, Smart Context can trigger once you approach max cont
 > That's smartcontext
  
 **How do I make the AI handle longer context than 2048? Also, the Kobold Lite max context slider only goes up to 2048 / My koboldcpp crashed while processing a long prompt / How do I increase context size?**  
-First, you need to allocate extra RAM for buffers when using extended context above 2048. Set `--contextsize` to the desired max context size you want to use, e.g. `--contextsize 4096` for a 4K context, or `--contextsize 8192` for 8K context limit.  
-You also need to change the "Max Tokens" value in Kobold Lite beyond the default slider limit of 2048. To do so, click and edit the number above the Max Tokens slider, it is an editable text inputbox that can be overriden to a higher value beyond the slider range.
+First, you need to allocate extra RAM for buffers when using extended context above 2048. Set `--contextsize` to the desired max context size you want to use, e.g. `--contextsize 4096` for a 4K context, or `--contextsize 8192` for 8K context limit. If you're using a GGUF model, your RoPE scaling should be automatically configured correctly. 
+You may also need to change the "Max Tokens" value in Kobold Lite beyond the default slider limit of 2048. To do so, click and edit the number above the Max Tokens slider, it is an editable text inputbox that can be overriden to a higher value beyond the slider range.
 
 **What is RoPE config? What is NTK-Aware scaling?  What values to use for RoPE config?**  
 RoPE scaling (via `--ropeconfig`) is a novel technique capable of extending the useful context of existing models without finetuning. It can be used to stretch a model's context limit by over 4x (e.g. 2048 to 8192) with minor to moderate quality degradation.  
@@ -174,21 +175,22 @@ mlock is a technique used to force a model to remain in RAM after it has been lo
 Multi-GPU is only available when using CuBLAS. When not selecting a specific GPU ID after `--usecublas` (or selecting "All" in the GUI), weights will be distributed across all detected Nvidia GPUs automatically. You can change the ratio with the parameter `--tensor_split`, e.g. `--tensor_split 3 1` for a 75%/25% ratio.
 
 **What does lowvram do for CuBLAS**  
-lowvram can be added to `--usecublas` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers.
+lowvram can be added to `--usecublas` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers. 
+_Update Oct 2023: lowvram is no longer triggered in the newest GGUF models. It is still currently preserved for compatibility purposes with older GGML models._
 
 **What does Quantized Mat Mul (MMQ) do for CuBLAS**  
 `mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cublas for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants.
-
 
 **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
 
 **My AI continues rambling / writing rambling after it should have stopped generating / What does Unban Tokens do?**  
-Some models will use a special "EOS" (End-Of-Stream) token to indicate when they have finished responding. That is often generated at the end of a paragraph, or when the AI doesn't know how to continue, or believes it has finished speaking. By default, this EOS token is banned, so the model will continue generating indefinitely until the requested tokens are all consumed. Using the flag `--unbantokens` allows the EOS token to be used again. Generally, `--unbantokens` is usually good for Instruct mode, situationally useful in Chat and Adventure mode, but should not be used in Story mode.
+Some models will use a special "EOS" (End-Of-Stream) token to indicate when they have finished responding. That is often generated at the end of a paragraph, or when the AI doesn't know how to continue, or believes it has finished speaking. If this EOS token is banned, the model will continue generating indefinitely until the requested tokens are all consumed. You can toggle this behavior in the Kobold Lite Settings for `EOS Token Ban` (set to Auto or Unban to allow EOS), or by setting the `use_default_badwordsids` payload parameter to `false` when using the generate API.  Generally, EOS token unban is usually good for Instruct mode, situationally useful in Chat and Adventure mode, but should not be used in Story mode.  
+_Note: `--unbantokens` has been deprecated and should not be used._
 
 **My model is generating nonsense/rubbish output!**  
 This may be a bug, and if so, you should report it. However, there are a few options to check first:
-- Make sure you are using a known good GGML model. Bad quantizations do exist, especially some K-quants that have been incorrectly converted. Redownload a known good model from a reliable source.
+- Make sure you are using a known good GGUF or GGML model. Bad quantizations do exist, especially some K-quants that have been incorrectly converted. Redownload a known good model from a reliable source.
 - Make sure your RoPE config is applicable for the model you're using. Some models require specific `--ropeconfig` settings to function, such as 8K and 16K versions of SuperHOT. If the defaults don't work, try again with a different RoPE scale.
 - Make sure your model is actually supported. Some architectures are not supported in KoboldCpp, or have been modified in non-standard ways for specific projects. Those GGML models will not work.
 - Check your sampler order and sampler values. For more information, read the "Samplers" section of Kobold Lite below. Good defaults are Top-P=0.92, RepPen=1.1, Temperature=0.7 and a sampler order of [6,0,1,3,4,2,5].
@@ -204,47 +206,55 @@ Windows 7 is not a recommended OS to use for KoboldCpp. If you still want to use
 
 **My GGML model is detected as the wrong type/version**  
 This can happen if the model was incorrectly converted or quantized, or corrupted during download. Try downloading a fresh copy of the model. If it still fails, the version may be incorrectly detected - you can force it to a specific version with the `--forceversion` flag. Here is a reference of currently supported fileversions.
-- GGML=1        original llama ggml, alpaca, GPT4ALL, GPTJ header
-- GGHF=2        llama ggmf
-- GGJT=3        llama ggjt
-- GGJT_2=4      newer llama format unshuffled
-- GGJT_3=5      using 16bit scalar
-- GPTJ_1=100    the very first super old GPTJ format, pre-llama.cpp days
-- GPTJ_2=101    pygmalion, uses old ggml lib
-- GPTJ_3=102    uses new ggml lib
-- GPTJ_4=103    unshuffled
-- GPTJ_5=104    using 16bit scalar
-- GPT2_1=200    ancient gpt2 format, pre-llama.cpp days
+- GGML=1            original llama ggml, alpaca, GPT4ALL, GPTJ header
+- GGHF=2            llama ggmf
+- GGJT=3            llama ggjt
+- GGJT_2=4          newer llama format unshuffled
+- GGJT_3=5          using 16bit scalar
+- GGUF_LLAMA=6      llama gguf model v1 and v2
+- GPTJ_1=100        the very first super old GPTJ format, pre-llama.cpp days
+- GPTJ_2=101        pygmalion, uses old ggml lib
+- GPTJ_3=102        uses new ggml lib
+- GPTJ_4=103        unshuffled
+- GPTJ_5=104        using 16bit scalar
+- GPT2_1=200        ancient gpt2 format, pre-llama.cpp days
 - GPT2_2=201    
-- GPT2_3=202    unshuffled
-- GPT2_4=203    using 16bit scalar
+- GPT2_3=202        unshuffled
+- GPT2_4=203        using 16bit scalar
 - RWKV_1=300    
 - RWKV_2=301    
 - NEOX_1=400    
 - NEOX_2=401    
-- NEOX_3=402    redpajama
-- NEOX_4=403    unshuffled
-- NEOX_5=404    unshuffled redpajama
-- NEOX_6=405    using 16bit scalar
-- NEOX_7=406    using 16bit scalar redpajama
-- MPT_1=500     first supported mpt version
+- NEOX_3=402        redpajama
+- NEOX_4=403        unshuffled
+- NEOX_5=404        unshuffled redpajama
+- NEOX_6=405        using 16bit scalar
+- NEOX_7=406        using 16bit scalar redpajama
+- MPT_1=500         first supported mpt version
+- GGUF_FALCON=600   falcon GGUF v1 and v2
 
 ## Kobold Lite Web UI
 
 <img src="https://github.com/LostRuins/koboldcpp/assets/39025047/be6778f3-718e-4249-81da-dd247c103f14" width="600">  
 
-*(Image guide from /lmg/, thanks anon)*
+*(Image guide originally from /lmg/, thanks anon)*
 
 **What is Kobold Lite? How do I use it?**  
 Kobold Lite is a lightweight, standalone Web UI for KoboldCpp, KoboldAI Client, and AI Horde, which requires no dependencies, installation or setup. It comes pre-bundled with all distributions of KoboldCpp and is ready to use out of the box. After starting KoboldCpp (default port is 5001), just navigate your local browser such as Chrome, Firefox or Safari to http://localhost:5001 and Kobold Lite will be launched.
 
 **Basic Modes of Kobold Lite**  
-Kobold Lite has 4 different modes, which you can toggle using the 'Format' Dropdown inside the "Settings" panel. 
+Kobold Lite has 4 different modes, which you can toggle using the 'Format' Dropdown inside the "Basic Settings" panel. 
 - Story Mode: For creative fiction and novel writing, the AI continues your story based on your input.
 - Chat Mode: Simulates a character persona with an interactive AI chatbot. Ask the AI anything, or chit-chat with it in turn based conversation.
 - Instruct Mode: ChatGPT styled instruction-response. Give the AI a task, and it will try to fulfill the instruction.
 - Adventure Mode: AIDungeon styled interactive fiction, choose-your-own-adventure, describe an action and the AI narrates the result.
 The best way to get started after launching Kobold Lite is to jump into a pre-crafted **Scenario**, which you can select from the "Scenarios" button.
+
+**UI Style Select**  
+In newer Kobold Lite versions, you can pick from 3 different UIs (not all are available in all modes).
+- Classic: This is the default Kobold notepad look and feel, simple, clean, efficient, and available for all modes.
+- Messenger: This is an alternative UI for chat mode, which shows up as a messenger style chat between you and the AI.
+- Aesthetic: This is an alternative UI for chat and instruct mode, which allows great customization of text styles, colors, padding and inclusion of image portraits.
 
 **What are samplers? How do I change or disable them? What are the best samplers?**  
 Samplers are basically how the AI determines the next token to choose, from the list all possible tokens. There are many different samplers with different properties, though you will generally only need a few. Good defaults to use are Top-P=0.92, RepPen=1.1, Temperature=0.7 and a sampler order of [6,0,1,3,4,2,5], leaving everything else disabled (default).  
@@ -255,6 +265,7 @@ Samplers are basically how the AI determines the next token to choose, from the 
 - Typical: Selects words randomly from the list of possible words, with each word having an equal chance of being selected. This method can produce text that is more diverse but may also be less coherent. Set value to 1 to disable its effect.
 - Temperature: Controls how 'Random' the output is by scaling probabilities without removing options. Lower value are more logical, but less creative.
 - Repetition Penalty: Applies a penalty to reduce usage of words that have already been used recently, making the output of the AI less repetitive.
+- Mirostat: Alternative sampling method that overrides other samplers. See mirostat section.
 
 **What is sampler order? What is the best sampler order? I got a warning for bad suboptimal sampler orders.**  
 Sampler order controls the order in which the above samplers are applied in sequence, to the list of token candidates when choosing the next token. It is **STRONGLY** not advised to change this from the default of [6,0,1,3,4,2,5] as that can lead to very poor outputs.
@@ -262,11 +273,14 @@ Sampler order controls the order in which the above samplers are applied in sequ
 **What are custom presets?**  
 Presets are pre-configured sampler settings that have been contributed or collected over time to emulate specific writing styles or platforms. Some of them have sub-optimal configurations or sampler orders, but they should be considered artistic rather than practical - you will likely still get optimal results from the default preset.
 
-**Max Tokens (Context Size)**  
+**Max Ctx. Tokens (Context Size)**  
 Context size determines the maximum number of tokens (context window) that will be sent to the AI, in other words, it controls how far back in, and how much of the text the AI gets to access, remember and use. Most models are limited to 2048 tokens of context, but some have been trained with larger context sizes. Bigger contexts take more memory and are slower to process and generate with. To extend context, refer to the sections on "longer context above 2048" and "RoPE scaling". This field can be manually overridden past the slider limit by editing the text input field.
 
 **Amount to Generate**  
 Maximum number of tokens the AI can generate for it's response to each submitted request. Each token is roughly about four letters long.
+
+**Token Streaming**  
+Enable this option to allow tokens from an incomplete AI response to be gradually streamed into the UI instead of only responding when the generation is complete. Not applicable for AI Horde users.
 
 **Trim Whitespace**  
 This option combines multiple consecutive newlines into one single newline. It also removes trailing whitespace at the end of the submitted prompt.
@@ -274,11 +288,29 @@ This option combines multiple consecutive newlines into one single newline. It a
 **Trim Sentences**  
 This option trims the AI's response down to the last complete sentence, if possible.
 
-**Persist Session**  
+**EOS Token Ban**  
+This option controls the AI's usage of the End-Of-Stream Token, a special token that lets the AI stop responding early when it thinks the response is complete. It replaces the old `--unbantokens` launcher flag.  
+- Auto: Automatically determine whether to use EOS tokens or not.
+- Unban: Always allow the EOS token to be used.
+- Ban: Prevent the EOS token from being generated.
+
+**Placeholder Tags**  
+This option allows the placeholder tags `{{user}}` `{{char}}` `{{[INPUT]}}` and `{{[OUTPUT]}}` to be used by character card or scenario authors, which will be dynamically replaced with the correct value on runtime. For example, `{{char}}` will get replaced with the chatbot's selected nickname.
+
+**Persist Autosave Session**  
 This option autosaves your story and settings, which will be restored the next time you start KoboldCpp again. However, to avoid data loss you are still recommended to manually export your saved story .json files from time to time.
 
-**Export Settings**  
+**Save File Includes Settings**  
 This option allows your Kobold Lite UI, generation and sampler settings to be saved directly into the story json file itself, and loaded again in future.
+
+**Show Rename Save File**  
+This option triggers a popup when you save your story, allowing you to rename the target save file name.
+
+**Autoscroll Text**  
+This option scrolls down the text window to the bottom every time a new AI response is received.
+
+**Invert Colors**  
+This option inverts all the colors for the UI, useful for e-ink displays or people who prefer a light theme.
 
 **Chat/Story - Idle Responses**  
 Enabling this option allows the AI to automatically send new responses after the player has been idle for a few seconds, useful to simulate a real-time chat conversation.
@@ -292,16 +324,13 @@ This option allows the AI to stop speaking halfway (incomplete reply), and then 
 **Chat - Your Name / AI Name**  
 You can set your displayed name and the AI name for the current chat session, useful for roleplaying specific characters.
 
-**Chat - Aesthetic Chat**  
-Switches to a chat messenger style UI for chat mode, as opposed to the normal text editor.
-
 **Instruct - Start and End Sequence**  
 Set this to the Instruct start and end instruct sequences that the model was trained on for best quality. For Alpaca, this is `### Instruction: ` and `### Response: `, which should generally work well for most instruct models. You can add newlines with `\n` if desired.
 
 **Instruct - Enable Markdown**  
 This allows instruct mode to generate formatted markdown, such as item lists, tables and code blocks. Useful for coding tasks.
 
-**Adventure - Improved Prompt**  
+**Adventure - Adventure Prompt**  
 This option injects a pre-prompt to the AI to make it take adventure mode more seriously, useful especially if your prompt is short. **Highly recommended to keep enabled for beginners, unless using a custom scenario.**
 
 **How do I make the AI remember things?**  
@@ -319,13 +348,12 @@ Stop Sequences are a set of specially designated tokens or phrases that should m
 - Retry - This button retries your most recent action or message, useful if you don't like the AI response and want something different.
 - Edit - This is not a button but a checkbox toggle. When enabled, you'll be able to retroactively modify any part of your existing story, or the response from the AI.
 
-
 **My chat mode is malfunctioning. How do I stop the AI from replying as myself?**  
 This can happen when the model is poorly prompted, especially with 'Multiline Replies' enabled. Often, the solution is just to retry the most recent request. However, here are some tips to avoid this:  
 - Disable 'Multiline Replies'
 - Use a good model, preferably finetuned on chat conversations
 - Make sure the initial prompt or character card is well formatted. Names should be consistent, well-formatted layout wise, and not misspelled. A few good examples in memory goes a long way, if the chat history is bad, the chat future will be bad too.
-- In extreme cases, set you chat username as a custom stopping token. This will have unintended side effects.
+- In extreme cases, set your chat username as a custom stopping token. This will have unintended side effects.
 
 **My AI response is very short / the AI response in the console is longer, some words got trimmed from the terminal to the UI.**  
 This is the opposite problem to the above, sometimes the AI has many interesting things to say, but they get trimmed away because it responded across multiple lines or even multiple paragraphs. Enabling 'Multiline Replies' allow such responses to be used. Remember - the AI learns from examples. A boring prompt or dull messages from the user can lead to dull AI replies.
@@ -335,8 +363,9 @@ Kobold Lite supports many file formats, automatically determined when the file i
 - KoboldAI Classic .json saves (Default)
 - KoboldAI United .json saves (V2 format)
 - KoboldAI KAISTORY files
-- TavernAI Character Cards (JSON format, WebP and PNG all supported)
+- TavernAI and SillyTavern Character Cards (JSON format, WebP and PNG all supported)
 - Oobabooga charaacter and story exports
+- Agnai and Tavern world info formats
 - Raw text files
 
 **Where can I find the source code for Kobold Lite? What about the online version?**  
