@@ -22,6 +22,9 @@ Other formats such as safetensors and pytorch.bin models are not natively suppor
 - A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGUF/GGML. 
 - Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.45.2/koboldcpp_ggml_tools_2oct.zip). 
 
+**What's the difference between GGUF and GGML formats**  
+GGUF is a newer format designed to (hopefully) be more future proof. As of Oct 2023, it is the latest and recommended format for LLAMA and LLAMA2 models. For other architectures, the old format is still used. KoboldCpp remains compatible with any version of both formats.
+
 **What are the differences between the different files for each model? Do I need them all? Which Quantization? F16? Q4_0? Q5_1?**  
 No, you don't need all the files, just a single one. Each GGML model is just a single .bin or .gguf file. The multiple files represent different compression levels of each model, from worst to best (least to most bits-per-weight) in ascending order. A Q4_0 of a specific model will be smaller than a Q5_1, but of slightly lower quality. [Read more here](https://www.reddit.com/r/LocalLLaMA/comments/13l0j7m/a_comparative_look_at_ggml_quantization_and/).
 - In general the quality (from worst to best) and filesize (from smallest to biggest) follows this order: 
@@ -143,6 +146,21 @@ BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix 
 Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P, if enabled it replaces your samplers with mirostat. Takes 3 parameters = [type(0/1/2), tau(5.0), eta(0.1)]. Mirostat can now also be set on a per-generation basis within the API.  
 _Note: the `--usemirostat` launch parameter has been deprecated and should not be used._
 
+**What is Grammar Sampling**  
+Grammar Sampling allows you to specify a GBNF grammar format to be used when generating, constraining the AI to a specific syntax in the response. For more info, check out [this link](https://github.com/ggerganov/llama.cpp/pull/1773).
+
+**What is `--config`? What are .kcpps files?**  
+`.kcpps` files are configuration files that store your KoboldCpp launcher preferences and settings. You can save and load them into the GUI, or run them directly with the `--config` flag.
+
+**What is `--multiuser` mode?**  
+Multiuser mode allows multiple people to share a single KoboldCpp instance, connecting different devices to a common endpoint (over LAN, a port forwarded public IP, or through an internet tunnel). It automatically handles queuing requests and dispatching them to the correct clients.
+
+**What is `--foreground`**  
+This parameter is intended for window users. It sends the console terminal to the foreground every time a new prompt is generated, to avoid some idling slowdown issues.
+
+**How to use `--onready`**  
+This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
+
 **How do I stop my model from generating (specific symbol), e.g. `[`**  
 Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Using the flag `--bantokens [` will remove ALL tokens that contain the specific substring. For example, `--bantokens a e` will prevent the model from using the letters "`a`" or "`e`" in the output.
 
@@ -156,7 +174,7 @@ How it works: when enabled, Smart Context can trigger once you approach max cont
 > That's smartcontext
  
 **How do I make the AI handle longer context than 2048? Also, the Kobold Lite max context slider only goes up to 2048 / My koboldcpp crashed while processing a long prompt / How do I increase context size?**  
-First, you need to allocate extra RAM for buffers when using extended context above 2048. Set `--contextsize` to the desired max context size you want to use, e.g. `--contextsize 4096` for a 4K context, or `--contextsize 8192` for 8K context limit. If you're using a GGUF model, your RoPE scaling should be automatically configured correctly. 
+First, you need to allocate extra RAM for buffers when using extended context above 2048. Set `--contextsize` to the desired max context size you want to use, e.g. `--contextsize 4096` for a 4K context, or `--contextsize 8192` for 8K context limit. If you're using a GGUF model, your RoPE scaling should be automatically configured correctly. KoboldCpp supports a contextsize up to 16k for GGML models and 32k for GGUF models.  
 You may also need to change the "Max Tokens" value in Kobold Lite beyond the default slider limit of 2048. To do so, click and edit the number above the Max Tokens slider, it is an editable text inputbox that can be overriden to a higher value beyond the slider range.
 
 **What is RoPE config? What is NTK-Aware scaling?  What values to use for RoPE config?**  
@@ -398,6 +416,11 @@ The KoboldAI web API is the interface which downstream applications can communic
   - `/api/extra/perf` for performance and timing information
   - `/api/extra/abort` to abort an in-progress generation
   - `/api/extra/generate/check` to get the partially completed text for an in-progress generation
+  - `/api/extra/tokencount` to tokenize and accurately measure how many tokens any string has.
+  - `/api/extra/true_max_context_length` to get the actual ctx length loaded from the launcher.
+
+**Is there an OpenAI API?**  
+Yes, as of v1.45.2, there is now a simple OpenAI compatible completions API, which you can access at `/v1/completions`. You're still recommended to use the Kobold API as it has many more settings.
 
 **Are my chats private? What is with the Share button?**  
 KoboldCpp is capable of running fully locally offline without internet, and does not send your inputs to anywhere else. Generated content using the API is displayed in the terminal console, which is cleared when the application is closed. Likewise, Kobold Lite UI will store your content only locally within the browser, it is not sent to any other external server. KoboldCpp and Kobold Lite are fully open source with AGPLv3, and you can compile from source or review it on github.  
