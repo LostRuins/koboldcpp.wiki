@@ -20,7 +20,7 @@ Other formats such as safetensors and pytorch.bin models are not natively suppor
 **Where can I find or download GGML models for KoboldCpp?**  
 - GGML models can be found uploaded on [Huggingface](https://huggingface.co/models), simply by searching for `GGML`. They should be a file in `.bin` format
 - A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGML. 
-- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.37.1a/koboldcpp_ggml_tools_26jul.zip). 
+- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.45.2/koboldcpp_ggml_tools_2oct.zip). 
 
 **What are the differences between the different files for each model? Do I need them all? Which Quantizations? F16? Q4_0? Q5_1?**  
 No, you don't need all the files, just a single one. Each GGML model is just a single .bin file. The multiple files represent different compression levels of each model, from worst to best (least to most bits-per-weight) in ascending order. A Q4_0 of a specific model will be smaller than a Q5_1, but of slightly lower quality. [Read more here](https://www.reddit.com/r/LocalLLaMA/comments/13l0j7m/a_comparative_look_at_ggml_quantization_and/).
