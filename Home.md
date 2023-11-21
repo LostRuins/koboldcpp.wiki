@@ -20,7 +20,7 @@ Other formats such as safetensors and pytorch.bin models are not natively suppor
 ### **Where can I find or download GGUF and GGML models for KoboldCpp?**  
 - GGML models can be found uploaded on [Huggingface](https://huggingface.co/models), simply by searching for `GGML` or `GGUF`. They should be a file in `.bin` or `.gguf` format
 - A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGUF/GGML. 
-- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.45.2/koboldcpp_ggml_tools_2oct.zip). 
+- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.50.1/koboldcpp_ggml_tools_21nov.zip). 
 
 ### **What's the difference between GGUF and GGML formats**  
 GGUF is a newer format designed to (hopefully) be more future proof. As of Oct 2023, it is the latest and recommended format for LLAMA and LLAMA2 models. For other architectures, the old format is still used. KoboldCpp remains compatible with any version of both formats.
