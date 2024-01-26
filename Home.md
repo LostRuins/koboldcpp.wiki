@@ -9,11 +9,13 @@ KoboldCpp is an easy-to-use AI text-generation software for GGML models. It's a 
 ### **What models does KoboldCpp support? What architectures are supported?**  
 KoboldCpp supports various GGML and GGUF models of a few select formats (Also includes backward compatibility for older versions/legacy GGML models, though some newer features might be unavailable):  
 - LLAMA and LLAMA2 (LLaMA / Alpaca / GPT4All / Vicuna / Koala / Pygmalion 7B / Metharme 7B / WizardLM and many more)
-- GPT-2 / Cerebras 
+- GPT-2 / Cerebras / Starcoder
 - GPT-J
 - RWKV
 - GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
 - MPT models
+- Mistral and Mixtral
+- Phi2
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
@@ -37,9 +39,14 @@ This depends on the platform you are using, and what capabilities you want to us
   - [Download the latest koboldcpp.exe release here](https://github.com/LostRuins/koboldcpp/releases/latest)
   - Double click KoboldCPP.exe and select model OR run "KoboldCPP.exe --help" in CMD prompt to get command line arguments for more control.
   - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with CuBLAS or CLBlast for GPU acceleration.
-  - Select your GGUF or GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading.  
-  
-- MacOS and Linux:  
+  - Select your GGUF or GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading. 
+
+- Linux, Precompiled Binary or AutoInstall script (Easy):  
+  - On Linux, we provide a `koboldcpp-linux-x64` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary. 
+  - Alternatively, you can also install koboldcpp to the current directory by running the following terminal command: `curl -fLo koboldcpp https://github.com/LostRuins/koboldcpp/releases/latest/download/koboldcpp-linux-x64 && chmod +x koboldcpp`. 
+  - When you can't use the precompiled binary directly, we provide an automated build script which uses conda to obtain all dependencies, and generates (from source) a ready-to-use a pyinstaller binary for linux users. Simply execute the build script with `./koboldcpp.sh dist` and run the generated binary.
+
+- MacOS and Linux (Self Compile):  
   - You will have to compile your binaries from source. First, [clone the latest version of the repo here](https://github.com/LostRuins/koboldcpp).
   - A makefile is provided, simply run `make`
   - To use OpenBLAS, link your own install of OpenBLAS manually with `make LLAMA_OPENBLAS=1`. You will need to have OpenBLAS installed.
@@ -126,7 +133,7 @@ Here are some options to Make It Fast:
 - Metal: Only for Apple Silicon users (eg. Mac M2), GPU acceleration with Metal. Can be combined together with `--gpulayers`. See compiling with Metal from source.
 - Accelerate: Only for mac users, CPU only, faster than OpenBLAS. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
 - ROCm: Not directly supported, but see [YellowRoseCx/koboldcpp-rocm](https://github.com/YellowRoseCx/koboldcpp-rocm) fork via HIPBLAS for AMD devices only.
-- Vulkan: Coming soon, maybe.
+- Vulkan: Now supported, Vulkan is a newer option that provides a good balance of speed and utility compared to the OpenCL backend.
 
 ### **What values do I put for the `--useclblast [platform] [device]` command?**  
 The two values to use represent the Platform ID and Device ID of your target GPU. For most systems, it will be 0 and 0 for the default GPU, e.g. `--useclblast 0 0`, but if you have more than 1 GPU, you can also try `--useclblast 1 0` and `--useclblast 0 1` with trial and error (it will print out the name of each selected device). When launching with CLBlast, the list of available GPUs and their IDs will then be printed in sequence to the terminal, which you can use as a reference. Also, another way to get the actual value to use is with the command line program `clinfo`, which will display the platform and device IDs for all your GPUs.
@@ -170,6 +177,12 @@ Multiuser mode allows multiple people to share a single KoboldCpp instance, conn
 ### **What is `--foreground`**  
 This parameter is intended for window users. It sends the console terminal to the foreground every time a new prompt is generated, to avoid some idling slowdown issues.
 
+### **What is `--quiet`**  
+This parameter prevents prompt and generation output information from being displayed on the terminal. Useful for added privacy.
+
+### **What is `--preloadstory`**  
+You can pass a Kobold Lite JSON file with this parameter when launching the KoboldCpp server. The save file will automatically be served and loaded to any new Kobold Lite clients who connect to your server, effectively giving you a preconfigured story that you can easily share over the network.
+
 ### **How to use `--onready`**  
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
@@ -210,9 +223,14 @@ Multi-GPU is only available when using CuBLAS. When not selecting a specific GPU
 ### **What does lowvram do for CuBLAS**  
 lowvram can be added to `--usecublas` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers. 
 _Update Oct 2023: lowvram is no longer triggered in the newest GGUF models. It is still currently preserved for compatibility purposes with older GGML models._
+_Update Jan 2024: lowvram is now in use again. If enabled, it prevents the per-layer KV offloading to GPU, KV will not be offloaded at all if enabled._
 
 ### **What does Quantized Mat Mul (MMQ) do for CuBLAS**  
 `mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. However, for long prompts on new GPUs, cuBLAS is generally faster at the cost of slightly more VRAM (MMQ off).
+
+### **What is LoRA and LoRA Base**  
+LoRA is an adapter model that can be applied on top of the weights of an existing model to modify them. This is generally not advised - you're instead recommended to merge the LoRA into the model before converting the end result into GGUF format for optimal quality. `--lora-base` is used so that you can apply the LoRA directly to a larger base model (like an f16 model) even if you can't fit it in memory. The LoRA changes weights of the model but it may change them in a way that is rounded differently on a quantized model versus the base model, so in general if you have the f16 model available you should apply the LoRA to that.  
+Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and https://github.com/LostRuins/koboldcpp/pull/224
 
 ### **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
@@ -300,6 +318,7 @@ Samplers are basically how the AI determines the next token to choose, from the 
 - Repetition Penalty: Applies a penalty to reduce usage of words that have already been used recently, making the output of the AI less repetitive.
 - Mirostat: Alternative sampling method that overrides other samplers. See mirostat section.
 - Min-P: An experimental alternative to Top-P that removes tokens under a certain probability. Set value to 0 to disable its effect.
+- DynaTemp: Dynamic Temperature Sampling is a variant of normal Temperature sampling where the temperature is allowed to automatically vary between two preset limits. Set DynaTemp Range to 0, or set min and max to the same value, to disable it.
 
 ### **What is sampler order? What is the best sampler order? I got a warning for bad suboptimal sampler orders.**  
 Sampler order controls the order in which the above samplers are applied in sequence, to the list of token candidates when choosing the next token. It is **STRONGLY** not advised to change this from the default of [6,0,1,3,4,2,5] as that can lead to very poor outputs.
