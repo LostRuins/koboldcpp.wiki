@@ -102,8 +102,20 @@ Just running with `--usecublas` or `--useclblast` will perform prompt processing
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
 
-### **How can I run KoboldCpp on my android phone?**  
-Inference directly on a mobile device is probably not optimal as it's likely to be slow and memory limited. Consider running it remotely instead, as described in the "Running remotely over network" section. If you still want to proceed, the best way on Android is to build and run KoboldCpp within Termux. Check out the guide below "Installing KoboldCpp on Android via Termux".
+### **How can I run KoboldCpp on my android phone (Termux)?**  
+Inference directly on a mobile device is probably not optimal as it's likely to be slow and memory limited. Consider running it remotely instead, as described in the "Running remotely over network" section. If you still want to proceed, the best way on Android is to build and run KoboldCpp within Termux. Also, check out the guide below "Installing KoboldCpp on Android via Termux".
+
+- [Install and run Termux from F-Droid](https://f-droid.org/en/packages/com.termux/)
+- Enter the command `termux-change-repo` and choose `Mirror by BFSU`
+- Install dependencies with `pkg install wget git python` (plus any other missing packages)
+- Install dependencies `apt install openssl` (if needed)
+- Clone the repo `git clone https://github.com/LostRuins/koboldcpp.git`
+- Navigate to the koboldcpp folder `cd koboldcpp`
+- Build the project `make`
+- Grab a small GGUF model, such as `wget https://huggingface.co/TheBloke/phi-2-GGUF/resolve/main/phi-2.Q2_K.gguf`
+- Start the python server `python koboldcpp.py --model phi-2.Q2_K.gguf`
+- Connect to `http://localhost:5001` on your mobile browser
+- If you encounter any errors, make sure your packages are up-to-date with `pkg up`
 
 ### **What are my options to make it go FASTER? (CuBLAS/CLblast/OpenBLAS/Metal/Accelerate/ROCm/Vulkan)**  
 By default, launching with no parameters set will use CPU only OpenBLAS for prompt processing and inference. This can be slow for big models and big prompts.  
