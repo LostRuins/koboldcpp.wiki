@@ -484,6 +484,7 @@ Also check out /lmg/, r/KoboldAI and r/LocalLLaMA/
 [Building KoboldCpp CUDA on Linux](https://www.reddit.com/r/LocalLLaMA/comments/14faz1d/building_koboldcpp_cuda_on_linux/)  
 [Simple Windows Guide to getting started with KoboldCpp](https://www.reddit.com/r/singularity/comments/144th3k/incredibly_simple_guide_to_run_language_models/)  
 [Simplified LLAMA Guide](https://rentry.org/TESFT-LLaMa#koboldcpp-windows)  
+[Compiling on Windows, A quick guide](https://github.com/LostRuins/koboldcpp/issues/664)
 
 ### Notable Forks (They may have special features)  
 https://github.com/henk717/koboldcpp  
