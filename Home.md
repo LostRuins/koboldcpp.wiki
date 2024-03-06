@@ -104,7 +104,7 @@ Offloading layers to the GPU VRAM can help reduce RAM requirements, while a larg
 For number of layers to offload, see the section on GPU layer offloading.
 
 ### **What does GPU layer offloading do? How many layers can I offload?**  
-Just running with `--usecublas` or `--useclblast` will perform prompt processing on the GPU, but combined with GPU offloading via `--gpulayers` takes it one step further by offloading individual layers to run on the GPU, for per-token inference as well, greatly speeding up inference. The number of layers you can offload to GPU vram depends on many factors, some of which are already mentioned above, and can also change depending on which backend (CUDA/CL/Metal) that you are using. For reference, at 2048 context in Q4_0, a 6GB Nvidia RTX 2060 can comfortably offload:
+Just running with `--usecublas` or `--useclblast` or `--usevulkan` will perform prompt processing on the GPU, but combined with GPU offloading via `--gpulayers` takes it one step further by offloading individual layers to run on the GPU, for per-token inference as well, greatly speeding up inference. The number of layers you can offload to GPU vram depends on many factors, some of which are already mentioned above, and can also change depending on which backend (CUDA/CL/Metal) that you are using. For reference, at 2048 context in Q4_0, a 6GB Nvidia RTX 2060 can comfortably offload:
 - 32 layers with LLAMA 7B
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
@@ -172,7 +172,7 @@ Grammar Sampling allows you to specify a GBNF grammar format to be used when gen
 `.kcpps` files are configuration files that store your KoboldCpp launcher preferences and settings. You can save and load them into the GUI, or run them directly with the `--config` flag.
 
 ### **What is `--multiuser` mode?**  
-Multiuser mode allows multiple people to share a single KoboldCpp instance, connecting different devices to a common endpoint (over LAN, a port forwarded public IP, or through an internet tunnel). It automatically handles queuing requests and dispatching them to the correct clients.
+Multiuser mode allows multiple people to share a single KoboldCpp instance, connecting different devices to a common endpoint (over LAN, a port forwarded public IP, or through an internet tunnel). It automatically handles queuing requests and dispatching them to the correct clients. An optional extra parameter number allows you to specify the max simultaneous users.
 
 ### **What is `--foreground`**  
 This parameter is intended for window users. It sends the console terminal to the foreground every time a new prompt is generated, to avoid some idling slowdown issues.
@@ -187,7 +187,8 @@ You can pass a Kobold Lite JSON file with this parameter when launching the Kobo
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
 ### **How do I stop my model from generating (specific symbol), e.g. `[`**  
-Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Using the flag `--bantokens [` will remove ALL tokens that contain the specific substring. For example, `--bantokens a e` will prevent the model from using the letters "`a`" or "`e`" in the output.
+Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Using the flag `--bantokens [` will remove ALL tokens that contain the specific substring. For example, `--bantokens a e` will prevent the model from using the letters "`a`" or "`e`" in the output.  
+- Logit Bias: For advanced users. Setting `logit_bias` over the API allows you to prioritize or reduce the chance of specific token IDs appearing in the AI output, without banning it completely.
 
 ### **What is Smart Context?**  
 Smart Context is enabled via the command `--smartcontext`. In short, this reserves a portion of total context space (about 50%) to use as a 'spare buffer', permitting you to do prompt processing much less frequently (context reuse), at the cost of a reduced max context.  
@@ -228,9 +229,18 @@ _Update Jan 2024: lowvram is now in use again. If enabled, it prevents the per-l
 ### **What does Quantized Mat Mul (MMQ) do for CuBLAS**  
 `mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. However, for long prompts on new GPUs, cuBLAS is generally faster at the cost of slightly more VRAM (MMQ off).
 
+### **What's the difference between row and layer split**  
+This only affects multi-GPU setups, and controls how the tensors are divided between your GPUs. The best way to gauge performance is to try both, but generally layer split should be best overall, while row split can help some older cards.
+
 ### **What is LoRA and LoRA Base**  
 LoRA is an adapter model that can be applied on top of the weights of an existing model to modify them. This is generally not advised - you're instead recommended to merge the LoRA into the model before converting the end result into GGUF format for optimal quality. `--lora-base` is used so that you can apply the LoRA directly to a larger base model (like an f16 model) even if you can't fit it in memory. The LoRA changes weights of the model but it may change them in a way that is rounded differently on a quantized model versus the base model, so in general if you have the f16 model available you should apply the LoRA to that.  
 Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and https://github.com/LostRuins/koboldcpp/pull/224
+
+### **Can I use SSL?**  
+You can now import your own SSL cert to use with KoboldCpp and serve it over HTTPS with `--ssl [cert.pem] [key.pem]` or via the GUI. The `.pem` files must be unencrypted, you can also generate them with OpenSSL, eg. `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 365 -config openssl.cnf -nodes` for your own self signed certificate.
+
+### **Can I add authentication?**  
+There's currently no support for setting an API key as the Kobold API doesn't support authentication. However, you can use a reverse proxy to provide it on the OpenAI API such as https://gitgud.io/khanon/oai-reverse-proxy
 
 ### **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
@@ -262,7 +272,7 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 - GGJT=3            llama ggjt
 - GGJT_2=4          newer llama format unshuffled
 - GGJT_3=5          using 16bit scalar
-- GGUF_LLAMA=6      llama gguf model v1 and v2
+- GGUF_GENERIC=6    all gguf models v1 and v2
 - GPTJ_1=100        the very first super old GPTJ format, pre-llama.cpp days
 - GPTJ_2=101        pygmalion, uses old ggml lib
 - GPTJ_3=102        uses new ggml lib
@@ -283,6 +293,14 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 - NEOX_7=406        using 16bit scalar redpajama
 - MPT_1=500         first supported mpt version
 - GGUF_FALCON=600   falcon GGUF v1 and v2
+
+### **Can I benchmark my system performance?**  
+You can use `--benchmark`, which automatically runs a benchmark with your provided settings, outputting run parameters, timing and speed information as well as testing for coherence, and exiting on completion. You can provide a filename e.g. `--benchmark result.csv` and it will write CSV formatted data appended to that file.
+
+### **Can I generate images with KoboldCpp?**  
+Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
+  - Just select a compatible SD1.5 or SDXL `.safetensors` fp16 model to load, either through the GUI launcher or with `--sdconfig`
+  - `--sdconfig` takes the following arguments in order `[sd_filename] [normal|quick|clamped] [threads] [quant|noquant]`
 
 ## Kobold Lite Web UI
 
@@ -318,7 +336,7 @@ Samplers are basically how the AI determines the next token to choose, from the 
 - Repetition Penalty: Applies a penalty to reduce usage of words that have already been used recently, making the output of the AI less repetitive.
 - Mirostat: Alternative sampling method that overrides other samplers. See mirostat section.
 - Min-P: An experimental alternative to Top-P that removes tokens under a certain probability. Set value to 0 to disable its effect.
-- DynaTemp: Dynamic Temperature Sampling is a variant of normal Temperature sampling where the temperature is allowed to automatically vary between two preset limits. Set DynaTemp Range to 0, or set min and max to the same value, to disable it.
+- DynaTemp: Dynamic Temperature Sampling is a variant of normal Temperature sampling where the temperature is allowed to automatically vary between two preset limits. Temperature is allowed to be automatically adjusted dynamically between DynaTemp ± DynaTempRange. Set DynaTemp Range to 0, or set min and max to the same value, to disable it.
 
 ### **What is sampler order? What is the best sampler order? I got a warning for bad suboptimal sampler orders.**  
 Sampler order controls the order in which the above samplers are applied in sequence, to the list of token candidates when choosing the next token. It is **STRONGLY** not advised to change this from the default of [6,0,1,3,4,2,5] as that can lead to very poor outputs.
@@ -411,6 +429,9 @@ This can happen when the model is poorly prompted, especially with 'Multiline Re
 ### **My AI response is very short / the AI response in the console is longer, some words got trimmed from the terminal to the UI.**  
 This is the opposite problem to the above, sometimes the AI has many interesting things to say, but they get trimmed away because it responded across multiple lines or even multiple paragraphs. Enabling 'Multiline Replies' allow such responses to be used. Remember - the AI learns from examples. A boring prompt or dull messages from the user can lead to dull AI replies.
 
+### **What is AI Vision?**  
+AI Vision is an attempt to provide multimodality by allow the model to recognize and interpret uploaded or generated images. This uses AI Horde or a local A1111 endpoint to perform image interrogation, similar to llava, although not as precise. Click on any image and you can enable it within Lite. This functionality is not provided by KCPP itself.
+
 ### **What file formats does Kobold Lite support?**  
 Kobold Lite supports many file formats, automatically determined when the file is loaded. These include:
 - KoboldAI Classic .json saves (Default)
@@ -425,6 +446,9 @@ Kobold Lite supports many file formats, automatically determined when the file i
 The source code for Kobold Lite is under AGPLv3, and [can be found here](https://github.com/LostRuins/lite.koboldai.net).
 The web version powered by Horde can be accessed at https://lite.koboldai.net
 
+### **Can I run a UI without Javascript, (e.g. from a very old browser) or over the command line (e.g. SSH?)**  
+You can use KoboldCpp NoScript WebUI, which does not require Javascript to work. It should be W3C HTML compliant and should run on every browser in the last 20 years, even text-based ones like Lynx (e.g. in the terminal over SSH). It is accessible by default at `/noscript` e.g. `http://localhost:5001/noscript` . This can be helpful when running KoboldCpp from systems which do not support a modern browser with Javascript.
+
 ## KoboldCpp Integrations  
 ### **What is KoboldAI United? How to use KoboldAI Client / Kobold United?**  
 [KoboldAI United](https://github.com/henk717/KoboldAI) is the current actively developed version of KoboldAI, while [KoboldAI Client](https://github.com/KoboldAI/KoboldAI-Client) is the classic/legacy (Stable) version of KoboldAI that is no longer actively developed.  
@@ -437,6 +461,9 @@ The AI Horde is a crowdsourced distributed cluster of Image generation workers a
   - Register for an [AI Horde API key](https://horde.koboldai.net/register).
   - Enable the Horde config from the GUI and fill in all details, or launch with `--hordeconfig` with parameters for `[hordemodelname] [hordegenlength] [hordemaxctx] [hordeapikey] [hordeworkername]`, filling up all 5 will start a Horde worker for you that serves horde requests automatically in the background. 
   - Exclude the last 2 parameters to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge).
+
+### **I'm encountering SSL errors with my horde worker**  
+You can try `--nocertify` mode which allows you to disable SSL certificate checking on your embedded Horde worker. This can help bypass some SSL certificate errors.
 
 ### **What is SillyTavern? What is Pygmalion? What is Agnaistic? How do I use them?**  
 SillyTavern and Agnaistic are third-party frontend user interfaces that specialize in interaction with chat/roleplay with AI characters. They include support for KoboldCpp as a backend, via the KoboldAI API. Pygmalion is a community that focuses on using AI for chat, they also have created their own finetuned chat model. In the 'Other established resources' references below you can find documentation for using Pygmalion and SillyTavern together with KoboldCpp.
