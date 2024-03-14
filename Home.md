@@ -236,11 +236,14 @@ This only affects multi-GPU setups, and controls how the tensors are divided bet
 LoRA is an adapter model that can be applied on top of the weights of an existing model to modify them. This is generally not advised - you're instead recommended to merge the LoRA into the model before converting the end result into GGUF format for optimal quality. `--lora-base` is used so that you can apply the LoRA directly to a larger base model (like an f16 model) even if you can't fit it in memory. The LoRA changes weights of the model but it may change them in a way that is rounded differently on a quantized model versus the base model, so in general if you have the f16 model available you should apply the LoRA to that.  
 Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and https://github.com/LostRuins/koboldcpp/pull/224
 
+### **What is LLaVA and mmproj**  
+`--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision capabilities, to perceive and react to images you send it. You can get projectors for some popular architectures [at this link](https://huggingface.co/koboldcpp/mmproj/tree/main), though they are optimized for the LLaVA finetune.
+
 ### **Can I use SSL?**  
 You can now import your own SSL cert to use with KoboldCpp and serve it over HTTPS with `--ssl [cert.pem] [key.pem]` or via the GUI. The `.pem` files must be unencrypted, you can also generate them with OpenSSL, eg. `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 365 -config openssl.cnf -nodes` for your own self signed certificate.
 
 ### **Can I add authentication?**  
-There's currently no support for setting an API key as the Kobold API doesn't support authentication. However, you can use a reverse proxy to provide it on the OpenAI API such as https://gitgud.io/khanon/oai-reverse-proxy
+You can add a password with the `--password` launch flag, which will require the user to request generations using an API key. You can also use a reverse proxy to provide it on the OpenAI API such as https://gitgud.io/khanon/oai-reverse-proxy
 
 ### **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
@@ -299,8 +302,10 @@ You can use `--benchmark`, which automatically runs a benchmark with your provid
 
 ### **Can I generate images with KoboldCpp?**  
 Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
-  - Just select a compatible SD1.5 or SDXL `.safetensors` fp16 model to load, either through the GUI launcher or with `--sdconfig`
+  - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdconfig`
+  - Note: VAEs and LoRAs should be baked inside the model itself! FP16 is recommended.
   - `--sdconfig` takes the following arguments in order `[sd_filename] [normal|quick|clamped] [threads] [quant|noquant]`
+  - For a quick example, here are 2 known working models you can try: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) and [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors)
 
 ## Kobold Lite Web UI
 
