@@ -183,6 +183,20 @@ This parameter prevents prompt and generation output information from being disp
 ### **What is `--preloadstory`**  
 You can pass a Kobold Lite JSON file with this parameter when launching the KoboldCpp server. The save file will automatically be served and loaded to any new Kobold Lite clients who connect to your server, effectively giving you a preconfigured story that you can easily share over the network.
 
+### **What is `--chatcompletionsadapter`**  
+You can pass an optional ChatCompletions Adapter JSON file to force custom instruct tags when launching the KoboldCpp server. This is useful when using the OpenAI compatible Chat Completions API with third party clients. The adapter file takes the following JSOn format.
+
+```
+{
+"system_start":"str",
+"system_end":"str",
+"user_start":"str",
+"user_end":"str",
+"assistant_start":"str",
+"assistant_end":"str"
+}
+```
+
 ### **How to use `--onready`**  
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
