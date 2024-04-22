@@ -319,7 +319,7 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
   - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdconfig`
   - Note: VAEs and LoRAs should be baked inside the model itself! FP16 is recommended.
   - `--sdconfig` takes the following arguments in order `[sd_filename] [normal|quick|clamped] [threads] [quant|noquant]`
-  - For a quick example, here are 2 known working models you can try: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) and [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors)
+  - For a quick example, here are some known working models you can try: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) and [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors) or [SDXL Lightning](https://huggingface.co/mzwing/SDXL-Lightning-GGUF/resolve/main/sdxl_lightning_1step_x0.q4_1.gguf)
   - If you're running a shared server, it's recommended to use both `clamped` and `quant` to avoid running out of memory. Example command line would be `--sdconfig mymodel.gguf clamped 4 quant`
 
 ## Kobold Lite Web UI
