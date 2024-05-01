@@ -201,7 +201,7 @@ You can pass an optional ChatCompletions Adapter JSON file to force custom instr
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
 ### **How do I stop my model from generating (specific symbol), e.g. `[`**  
-Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Using the flag `--bantokens [` will remove ALL tokens that contain the specific substring. For example, `--bantokens a e` will prevent the model from using the letters "`a`" or "`e`" in the output.  
+Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Adding `[` to the Token Filter field in Kobold Lite will remove ALL tokens that contain the specific substring.   
 - Logit Bias: For advanced users. Setting `logit_bias` over the API allows you to prioritize or reduce the chance of specific token IDs appearing in the AI output, without banning it completely.
 
 ### **What is Smart Context?**  
