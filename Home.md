@@ -487,6 +487,14 @@ The AI Horde is a crowdsourced distributed cluster of Image generation workers a
   - Register for an [AI Horde API key](https://horde.koboldai.net/register).
   - Enable the Horde config from the GUI and fill in all details, or launch by setting `--hordekey`, `--hordemodelname` and `--hordeworkername` which will start a Horde worker for you that serves horde requests automatically in the background. 
   - Exclude your `--hordekey` to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge).
+  - Supported Flags:
+```
+--hordemodelname  Sets your AI Horde display model name.
+--hordeworkername Sets your AI Horde worker name.
+--hordekey        Sets your AI Horde API key.
+--hordemaxctx     Sets the maximum context length your worker will accept.
+--hordegenlen     Sets the maximum number of tokens your worker will generate.
+```
 
 ### **I'm encountering SSL errors with my horde worker**  
 You can try `--nocertify` mode which allows you to disable SSL certificate checking on your embedded Horde worker. This can help bypass some SSL certificate errors.
