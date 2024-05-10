@@ -316,11 +316,17 @@ You can use `--benchmark`, which automatically runs a benchmark with your provid
 
 ### **Can I generate images with KoboldCpp?**  
 Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
-  - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdconfig`
+  - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdmodel`
   - Note: VAEs and LoRAs should be baked inside the model itself! FP16 is recommended.
-  - `--sdconfig` takes the following arguments in order `[sd_filename] [normal|quick|clamped] [threads] [quant|noquant]`
+  - Supported flags:
+```
+--sdmodel     Specify a stable diffusion model to enable image generation.
+--sdthreads   Use a different number of threads for image generation if specified. 
+--sdquant     If specified, loads the model quantized to save memory.
+--sdclamped   If specified, limit generation steps and resolution settings for shared use.
+```
   - For a quick example, here are some known working models you can try: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) and [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors) or [SDXL Lightning](https://huggingface.co/mzwing/SDXL-Lightning-GGUF/resolve/main/sdxl_lightning_1step_x0.q4_1.gguf)
-  - If you're running a shared server, it's recommended to use both `clamped` and `quant` to avoid running out of memory. Example command line would be `--sdconfig mymodel.gguf clamped 4 quant`
+  - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
 
 ## Kobold Lite Web UI
 
@@ -479,8 +485,8 @@ The AI Horde is a crowdsourced distributed cluster of Image generation workers a
 - To use Horde as an end-user, you can go to https://lite.koboldai.net
 - To share your own models and compute power over Horde using Koboldcpp:
   - Register for an [AI Horde API key](https://horde.koboldai.net/register).
-  - Enable the Horde config from the GUI and fill in all details, or launch with `--hordeconfig` with parameters for `[hordemodelname] [hordegenlength] [hordemaxctx] [hordeapikey] [hordeworkername]`, filling up all 5 will start a Horde worker for you that serves horde requests automatically in the background. 
-  - Exclude the last 2 parameters to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge).
+  - Enable the Horde config from the GUI and fill in all details, or launch by setting `--hordekey`, `--hordemodelname` and `--hordeworkername` which will start a Horde worker for you that serves horde requests automatically in the background. 
+  - Exclude your `--hordekey` to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge).
 
 ### **I'm encountering SSL errors with my horde worker**  
 You can try `--nocertify` mode which allows you to disable SSL certificate checking on your embedded Horde worker. This can help bypass some SSL certificate errors.
