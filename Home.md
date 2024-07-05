@@ -22,7 +22,7 @@ Other formats such as safetensors and pytorch.bin models are not natively suppor
 ### **Where can I find or download GGUF and GGML models for KoboldCpp?**  
 - GGML models can be found uploaded on [Huggingface](https://huggingface.co/models), simply by searching for `GGML` or `GGUF`. They should be a file in `.bin` or `.gguf` format
 - A large selection of high quality models can also be found on [TheBloke's Huggingface Repo](https://huggingface.co/TheBloke), look for GGUF/GGML. 
-- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.66/koboldcpp_ggml_tools_25may.zip). 
+- Lastly, you can also convert the models yourself, using the [appropriate conversion tools](https://github.com/LostRuins/koboldcpp/releases/download/v1.69.1/koboldcpp_tools_6jul.zip). 
 
 ### **What's the difference between GGUF and GGML formats**  
 GGUF is a newer format designed to (hopefully) be more future proof. As of Oct 2023, it is the latest and recommended format for LLAMA and LLAMA2 models. For other architectures, the old format is still used. KoboldCpp remains compatible with any version of both formats.
@@ -253,6 +253,15 @@ Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and http
 ### **What is LLaVA and mmproj**  
 `--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision capabilities, to perceive and react to images you send it. You can get projectors for some popular architectures [at this link](https://huggingface.co/koboldcpp/mmproj/tree/main), though they are optimized for the LLaVA finetune.
 
+### **Flash Attention**  
+`--flashattention` can be used to enable flash attention when running with CUDA/CuBLAS, which can be faster and more memory efficient.
+
+### **Quantized KV Cache**  
+You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that quantized KV cache is only available if `--flashattention` is used, and is **NOT** compatible with Context Shifting, which will be disabled if `--quantkv` is used.
+
+### **What is Whisper?**  
+Whisper is a speech-to-text model that can be used for transcription and voice control within Kobold Lite. Load a Whisper GGML model with `--whispermodel`. In Kobold Lite, uses microphone when enabled in settings panel. You can use Push-To-Talk (PTT) or automatic Voice Activity Detection (VAD) aka Hands Free Mode, everything runs locally within your browser including resampling and wav format conversion, and interfaces directly with the KoboldCpp transcription endpoint.
+
 ### **Can I use SSL?**  
 You can now import your own SSL cert to use with KoboldCpp and serve it over HTTPS with `--ssl [cert.pem] [key.pem]` or via the GUI. The `.pem` files must be unencrypted, you can also generate them with OpenSSL, eg. `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 365 -config openssl.cnf -nodes` for your own self signed certificate.
 
@@ -324,6 +333,10 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdthreads   Use a different number of threads for image generation if specified. 
 --sdquant     If specified, loads the model quantized to save memory.
 --sdclamped   If specified, limit generation steps and resolution settings for shared use.
+--sdlora      If specified, tries to load a Stable Diffusion LoRA model
+--sdloramult  Set the LoRA multiplier
+--sdvae       Set a custom VAE
+--sdvaeauto   Use built in fallback VAE
 ```
   - For a quick example, here are some known working models you can try: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) and [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.safetensors) or [SDXL Lightning](https://huggingface.co/mzwing/SDXL-Lightning-GGUF/resolve/main/sdxl_lightning_1step_x0.q4_1.gguf)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
