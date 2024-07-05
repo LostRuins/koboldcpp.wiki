@@ -3,19 +3,23 @@ Welcome to the KoboldCpp knowledgebase! If you have issues with KoboldCpp, pleas
 
 ## Introduction
 ### **What is KoboldCpp?**  
-KoboldCpp is an easy-to-use AI text-generation software for GGML models. It's a single package that builds off llama.cpp and adds a versatile Kobold API endpoint, as well as a fancy UI with persistent stories, editing tools, save formats, memory, world info, author's note, characters, scenarios and everything Kobold and Kobold Lite have to offer.
+KoboldCpp is an easy-to-use AI text-generation software for GGML and GGUF models, inspired by the original KoboldAI. It's a single self-contained distributable from Concedo, that builds off llama.cpp, and adds a versatile **KoboldAI API endpoint**, additional format support, Stable Diffusion image generation, speech-to-text, backward compatibility, as well as a fancy UI with persistent stories, editing tools, save formats, memory, world info, author's note, characters, scenarios and everything KoboldAI and KoboldAI Lite have to offer.
 
 ## Getting an AI model file
 ### **What models does KoboldCpp support? What architectures are supported?**  
-KoboldCpp supports various GGML and GGUF models of a few select formats (Also includes backward compatibility for older versions/legacy GGML models, though some newer features might be unavailable):  
-- LLAMA and LLAMA2 (LLaMA / Alpaca / GPT4All / Vicuna / Koala / Pygmalion 7B / Metharme 7B / WizardLM and many more)
-- GPT-2 / Cerebras / Starcoder
-- GPT-J
-- RWKV
-- GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
-- MPT models
-- Mistral and Mixtral
-- Phi2
+Generally, **all up-to-date GGUF models are supported**, and KoboldCpp also includes backward compatibility for older versions/legacy GGML `.bin` models, though some newer features might be unavailable.
+- An incomplete list of models and architectures is listed, but there are *many hundreds of other GGUF models*. In general, if it's GGUF, it should work.
+  - Llama / Llama2 / Llama3 / Alpaca / GPT4All / Vicuna / Koala / Pygmalion / Metharme / WizardLM
+  - Mistral / Mixtral / Miqu
+  - Qwen / Qwen2 / Yi
+  - Gemma / Gemma2
+  - GPT-2 / Cerebras
+  - Phi-2 / Phi-3
+  - GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
+  - GPT-J / RWKV4 / MPT / Falcon / Starcoder / Deepseek and many more
+  - [Stable Diffusion 1.5 and SDXL safetensor models](https://github.com/LostRuins/koboldcpp/wiki#can-i-generate-images-with-koboldcpp)
+  - [LLaVA based Vision models and multimodal projectors (mmproj)](https://huggingface.co/koboldcpp/mmproj/tree/main)
+  - [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
