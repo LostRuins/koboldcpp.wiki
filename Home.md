@@ -330,7 +330,7 @@ You can use `--benchmark`, which automatically runs a benchmark with your provid
 ### **Can I generate images with KoboldCpp?**  
 Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
   - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdmodel`
-  - Note: VAEs and LoRAs should be baked inside the model itself! FP16 is recommended.
+  - Note: VAEs and LoRAs should be baked inside the model itself, unless you specify them with `--sdvae`,`--sdvaeauto` or `--sdlora`. FP16 is recommended.
   - Supported flags:
 ```
 --sdmodel     Specify a stable diffusion model to enable image generation.
