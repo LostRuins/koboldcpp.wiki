@@ -46,40 +46,42 @@ This depends on the platform you are using, and what capabilities you want to us
   - Select your GGUF or GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading. 
 
 - Linux, Precompiled Binary or AutoInstall script (Easy):  
-  - On Linux, we provide a `koboldcpp-linux-x64` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary. 
+  - On Linux, we provide a `koboldcpp-linux-x64-cuda1150` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary (You may have to `chmod +x` it first).  
   - Alternatively, you can also install koboldcpp to the current directory by running the following terminal command: `curl -fLo koboldcpp https://github.com/LostRuins/koboldcpp/releases/latest/download/koboldcpp-linux-x64 && chmod +x koboldcpp`. 
   - When you can't use the precompiled binary directly, we provide an automated build script which uses conda to obtain all dependencies, and generates (from source) a ready-to-use a pyinstaller binary for linux users. Simply execute the build script with `./koboldcpp.sh dist` and run the generated binary.
 
+- MacOS (Precompiled Binary)
+  - PyInstaller binaries for Modern ARM64 MacOS (M1, M2, M3) are now available! **[Simply download the MacOS binary](https://github.com/LostRuins/koboldcpp/releases/latest)**
+  - In a MacOS terminal window, set the file to executable `chmod +x koboldcpp-mac-arm64` and run it with `./koboldcpp-mac-arm64`.
+
 - MacOS and Linux (Self Compile):  
-  - You will have to compile your binaries from source. First, [clone the latest version of the repo here](https://github.com/LostRuins/koboldcpp).
-  - A makefile is provided, simply run `make`
-  - To use OpenBLAS, link your own install of OpenBLAS manually with `make LLAMA_OPENBLAS=1`. You will need to have OpenBLAS installed.
-  - Alternatively, if you want you can also link your own install of CLBlast manually with `make LLAMA_CLBLAST=1`, for this you will need to obtain and link OpenCL and CLBlast libraries.
-    - For Arch Linux: Install `cblas` `openblas` and `clblast`.
-    - For Debian: Install `libclblast-dev` and `libopenblas-dev`.
+  - To compile your binaries from source, clone the repo with `git clone https://github.com/LostRuins/koboldcpp.git`
+  - A makefile is provided, simply run `make`.
+  - Optional Vulkan: Link your own install of Vulkan SDK manually with `make LLAMA_VULKAN=1`
+  - Optional CLBlast: Link your own install of CLBlast manually with `make LLAMA_CLBLAST=1`
+  - Note: for these you will need to obtain and link OpenCL and CLBlast libraries.
+    - For Arch Linux: Install `cblas` and `clblast`.
+    - For Debian: Install `libclblast-dev`.
   - You can attempt a CuBLAS build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
-  - For a full featured build, do `make LLAMA_OPENBLAS=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
+  - For a full featured build, do `make LLAMA_VULKAN=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
   - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.gguf] [port]`
 - MacOS Notes:
   - You may want to compile with `make LLAMA_METAL=1`, and enable it afterwards by passing --gpulayers (number)
-  - Note: Many MacOS users have found that the using Accelerate is actually faster than OpenBLAS. To try, you may wish to run with `--noblas` and compare speeds.  
   
 - Windows, Compiling from Source Code:  
   - You're encouraged to use the .exe released, but if you want to compile your binaries from source at Windows, the easiest way is:
-  - Use the latest release of w64devkit (https://github.com/skeeto/w64devkit). Be sure to use the "vanilla one", not i686 or other different stuff. If you try they will conflict with the precompiled libs!
-  - Note: w64devkit uses Linux commands instead of the typical windows commands, so you would use `ls` to change the current directory.
-  - Make sure you are using the w64devkit integrated terminal, then run 'make' at the KoboldCpp source folder. This will create the .dll files.
-  - If you want to generate the .exe file, make sure you have the python module PyInstaller installed with pip ('pip install PyInstaller').
-  - Run the script make_pyinstaller.bat at a regular terminal (or Windows Explorer).
-  - The koboldcpp.exe file will be at your dist folder.
-- If you wish to use your own version of the additional Windows libraries (OpenCL, CLBlast and OpenBLAS), you can do it with:
-  - OpenCL - tested with https://github.com/KhronosGroup/OpenCL-SDK . If you wish to compile it, follow the repository instructions. You will need vcpkg.
-  - CLBlast - tested with https://github.com/CNugteren/CLBlast . If you wish to compile it you will need to reference the OpenCL files. It will only generate the ".lib" file if you compile using MSVC.
-  - OpenBLAS - tested with https://github.com/xianyi/OpenBLAS .
-  - Move the respective .lib files to the /lib folder of your project, overwriting the older files.
-  - Also, replace the existing versions of the corresponding .dll files located in the project directory root (e.g. libopenblas.dll).
-  - Make the KoboldCPP project using the instructions above.
-  - For CuBLAS, you need to use the provided CMake file with Visual Studio and CUDA Toolkit installed. If you use the CMake file to build, copy the koboldcpp_cublas.dll generated into the same directory as the koboldcpp.py file. If you are bundling executables, you may need to include CUDA dynamic libraries (such as cublasLt64_11.dll and cublas64_11.dll) in order for the executable to work correctly on a different PC.  
+    - Get the latest release of w64devkit (https://github.com/skeeto/w64devkit). Be sure to use the "vanilla one", not i686 or other different stuff. If you try they will conflit with the precompiled libs!
+    - Clone the repo with `git clone https://github.com/LostRuins/koboldcpp.git`
+    - Make sure you are using the w64devkit integrated terminal, then run `make` at the KoboldCpp source folder. This will create the .dll files.
+    - If you want to generate the .exe file, make sure you have the python module PyInstaller installed with pip (`pip install PyInstaller`). Then run the script `make_pyinstaller.bat`
+    - The koboldcpp.exe file will be at your dist folder.
+  - **Building with CUDA**: Visual Studio, CMake and CUDA Toolkit is required. Clone the repo, then open the CMake file and compile it in Visual Studio. Copy the `koboldcpp_cublas.dll` generated into the same directory as the `koboldcpp.py` file. If you are bundling executables, you may need to include CUDA dynamic libraries (such as `cublasLt64_11.dll` and `cublas64_11.dll`) in order for the executable to work correctly on a different PC.
+  - **Replacing Libraries (Not Recommended)**: If you wish to use your own version of the additional Windows libraries (OpenCL, CLBlast, Vulkan), you can do it with:
+    - OpenCL - tested with https://github.com/KhronosGroup/OpenCL-SDK . If you wish to compile it, follow the repository instructions. You will need vcpkg.
+    - CLBlast - tested with https://github.com/CNugteren/CLBlast . If you wish to compile it you will need to reference the OpenCL files. It will only generate the ".lib" file if you compile using MSVC.
+    - Move the respectives .lib files to the /lib folder of your project, overwriting the older files.
+    - Also, replace the existing versions of the corresponding .dll files located in the project directory root (e.g. clblast.dll).
+    - Make the KoboldCpp project using the instructions above.
   
 - Android: 
   - Please refer to the "Installing KoboldCpp on Android via Termux" guide below.
@@ -128,14 +130,13 @@ Inference directly on a mobile device is probably not optimal as it's likely to 
 - Connect to `http://localhost:5001` on your mobile browser
 - If you encounter any errors, make sure your packages are up-to-date with `pkg up`
 
-### **What are my options to make it go FASTER? (CuBLAS/CLblast/OpenBLAS/Metal/Accelerate/ROCm/Vulkan)**  
-By default, launching with no parameters set will use CPU only OpenBLAS for prompt processing and inference. This can be slow for big models and big prompts.  
+### **What are my options to make it go FASTER? (CuBLAS/CLblast/Metal/Accelerate/ROCm/Vulkan)**  
+By default, launching with no parameters set will attempt to pick the best backend available, but this can be optimized.  
 Here are some options to Make It Fast:  
 - CuBLAS: Only for Nvidia GPUs. Launch with `--usecublas` to use this. Prepackaged for windows .exe users, but requires installing CUDA toolkit for all other platforms (see compiling with CUDA from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
 - CLblast: For most GPUs, including Nvidia, AMD, and Intel iGPUs. Launch with `--useclblast [platformID] [deviceID]` to use this. Prepackaged for windows .exe users, but requires installing CLBlast library for all other platforms (see compiling with CLBlast from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
-- OpenBLAS: CPU only, no GPU needed. Automatic on windows, but can be disabled by setting `--noblas` or `--blasbatchsize -1`. Requires installing OpenBLAS library for other platforms. 
 - Metal: Only for Apple Silicon users (eg. Mac M2), GPU acceleration with Metal. Can be combined together with `--gpulayers`. See compiling with Metal from source.
-- Accelerate: Only for mac users, CPU only, faster than OpenBLAS. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
+- Accelerate: Only for mac users, CPU only. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
 - ROCm: Not directly supported, but see [YellowRoseCx/koboldcpp-rocm](https://github.com/YellowRoseCx/koboldcpp-rocm) fork via HIPBLAS for AMD devices only.
 - Vulkan: Now supported, Vulkan is a newer option that provides a good balance of speed and utility compared to the OpenCL backend.
 
@@ -163,7 +164,7 @@ Set number of threads to be used for inference. The optimal number of threads to
 _Note: The flag `psutil_set_threads` has been deprecated and should not be used._
 
 ### **What is BLAS? What is blasbatchsize? How does it affect me?**  
-BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CuBLAS(Nvidia), CLBlast(OpenCL), or OpenBLAS(CPU). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation).
+BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CuBLAS(Nvidia), CLBlast(OpenCL), or Vulkan(AMD and Nvidia). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation).
 
 ### **What is Mirostat? How do I use it?**  
 Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P, if enabled it replaces your samplers with mirostat. Takes 3 parameters = [type(0/1/2), tau(5.0), eta(0.1)]. Mirostat can now also be set on a per-generation basis within the API.  
