@@ -38,7 +38,7 @@ No, you don't need all the files, just a single one. Each GGML model is just a s
 
 ## Quick Start
 ### **How do I get started with KoboldCpp? What do I need? How do I compile KoboldCpp from source code?**  
-This depends on the platform you are using, and what capabilities you want to use. First, download a GGML .bin file as stated above. Next: 
+This depends on the platform you are using, and what capabilities you want to use. First, **obtain and download a GGUF model file as stated above**. Next: 
 - Windows, Using Prebuilt Executable (Easiest):  
   - [Download the latest koboldcpp.exe release here](https://github.com/LostRuins/koboldcpp/releases/latest)
   - Double click KoboldCPP.exe and select model OR run "KoboldCPP.exe --help" in CMD prompt to get command line arguments for more control.
