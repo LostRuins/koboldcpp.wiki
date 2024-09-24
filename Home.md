@@ -17,9 +17,10 @@ Generally, **all up-to-date GGUF models are supported**, and KoboldCpp also incl
   - Phi-2 / Phi-3
   - GPT-NeoX / Pythia / StableLM / Dolly / RedPajama
   - GPT-J / RWKV4 / MPT / Falcon / Starcoder / Deepseek and many more
-  - [Stable Diffusion 1.5 and SDXL safetensor models](https://github.com/LostRuins/koboldcpp/wiki#can-i-generate-images-with-koboldcpp)
-  - [LLaVA based Vision models and multimodal projectors (mmproj)](https://huggingface.co/koboldcpp/mmproj/tree/main)
-  - [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
+  - A quick and easy text model to start with is [Airoboros Mistral](https://huggingface.co/TheBloke/airoboros-mistral2.2-7B-GGUF/resolve/main/airoboros-mistral2.2-7b.Q4_K_S.gguf) or [Tiefighter 13B](https://huggingface.co/KoboldAI/LLaMA2-13B-Tiefighter-GGUF/resolve/main/LLaMA2-13B-Tiefighter.Q4_K_S.gguf) (larger model).
+  - SD Image Generation: [Stable Diffusion 1.5 and SDXL safetensor models](https://github.com/LostRuins/koboldcpp/wiki#can-i-generate-images-with-koboldcpp)
+  - Image Recognition MMproj: [LLaVA based Vision models and multimodal projectors (mmproj)](https://huggingface.co/koboldcpp/mmproj/tree/main)
+  - Speech Recognition: [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
