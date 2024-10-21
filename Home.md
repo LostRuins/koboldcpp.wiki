@@ -116,6 +116,7 @@ Just running with `--usecublas` or `--useclblast` or `--usevulkan` will perform 
 - 32 layers with LLAMA 7B
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
+You can specify `--gpulayers -1` and allow KoboldCpp to guess how many layers it should offload, though this is often not the most accurate.
 
 ### **How can I run KoboldCpp on my android phone (Termux)?**  
 Inference directly on a mobile device is probably not optimal as it's likely to be slow and memory limited. Consider running it remotely instead, as described in the "Running remotely over network" section. If you still want to proceed, the best way on Android is to build and run KoboldCpp within Termux. Also, check out the guide below "Installing KoboldCpp on Android via Termux".
@@ -141,6 +142,7 @@ Here are some options to Make It Fast:
 - Accelerate: Only for mac users, CPU only. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
 - ROCm: Not directly supported, but see [YellowRoseCx/koboldcpp-rocm](https://github.com/YellowRoseCx/koboldcpp-rocm) fork via HIPBLAS for AMD devices only.
 - Vulkan: Now supported, Vulkan is a newer option that provides a good balance of speed and utility compared to the OpenCL backend.
+- OpenBLAS (Removed): OpenBLAS was a BLAS acceleration library formerly used for prompt processing on the CPU. It has been deprecated and is no longer available. Instead, just use `--usecpu` to automatically launch in CPU mode, everything is handled automatically.
 
 ### **What values do I put for the `--useclblast [platform] [device]` command?**  
 The two values to use represent the Platform ID and Device ID of your target GPU. For most systems, it will be 0 and 0 for the default GPU, e.g. `--useclblast 0 0`, but if you have more than 1 GPU, you can also try `--useclblast 1 0` and `--useclblast 0 1` with trial and error (it will print out the name of each selected device). When launching with CLBlast, the list of available GPUs and their IDs will then be printed in sequence to the terminal, which you can use as a reference. Also, another way to get the actual value to use is with the command line program `clinfo`, which will display the platform and device IDs for all your GPUs.
@@ -175,17 +177,29 @@ _Note: the `--usemirostat` launch parameter has been deprecated and should not b
 ### **What is Grammar Sampling**  
 Grammar Sampling allows you to specify a GBNF grammar format to be used when generating, constraining the AI to a specific syntax in the response. For more info, check out [this link](https://github.com/ggerganov/llama.cpp/pull/1773).
 
+### **What is `--nomodel`**  
+This parameter launches the KoboldAI Lite UI alone without loading a model. The Kobold Lite UI can be used to connect to an external KoboldCpp instance, or other AI services such as the AI Horde.
+
 ### **What is `--config`? What are .kcpps files?**  
 `.kcpps` files are configuration files that store your KoboldCpp launcher preferences and settings. You can save and load them into the GUI, or run them directly with the `--config` flag.
 
+### **What are .kcppt files?**  
+`.kcppt` files are configuration *templates* that store KoboldCpp launcher preferences and settings. You can save and load them into the GUI, or run them directly with the `--config` flag. The difference between this and .kcpps files is that .kcppt files are intended to be shared, thus they will not include device specific settings like the GPU to use, instead those are decided by the other user.
+
 ### **What is `--multiuser` mode?**  
-Multiuser mode allows multiple people to share a single KoboldCpp instance, connecting different devices to a common endpoint (over LAN, a port forwarded public IP, or through an internet tunnel). It automatically handles queuing requests and dispatching them to the correct clients. An optional extra parameter number allows you to specify the max simultaneous users.
+Multiuser mode allows multiple people to share a single KoboldCpp instance, connecting different devices to a common endpoint (over LAN, a port forwarded public IP, or through an internet tunnel). It's enabled by default. It automatically handles queuing requests and dispatching them to the correct clients. An optional extra parameter number allows you to specify the max simultaneous users. Set to `--multiuser 0` to disable this.
 
 ### **What is `--foreground`**  
 This parameter is intended for window users. It sends the console terminal to the foreground every time a new prompt is generated, to avoid some idling slowdown issues.
 
 ### **What is `--quiet`**  
 This parameter prevents prompt and generation output information from being displayed on the terminal. Useful for added privacy.
+
+### **What is `--unpack`**  
+Launching with this flag allows the internal contents of the KoboldCpp pyinstaller binary to be unpacked into a directory. This is useful for modifying or replacing files, and KoboldCpp can then be launched by running `python3 koboldcpp.py`
+
+### **What is `--showgui`**  
+Adding the `--showgui` flag allows the GUI to be shown even with command line flags are used. Instead, command line flags will get imported into the GUI itself, allowing them to be modified. This also works with .kcpps config files, all settings are loaded into the existing GUI input fields. This can be used to load a common configuration while still allowing the user to edit one or two customized settings before starting the server.
 
 ### **What is `--preloadstory`**  
 You can pass a Kobold Lite JSON file with this parameter when launching the KoboldCpp server. The save file will automatically be served and loaded to any new Kobold Lite clients who connect to your server, effectively giving you a preconfigured story that you can easily share over the network.
@@ -207,8 +221,8 @@ You can pass an optional ChatCompletions Adapter JSON file to force custom instr
 ### **How to use `--onready`**  
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
-### **How do I stop my model from generating (specific symbol), e.g. `[`**  
-Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Adding `[` to the Token Filter field in Kobold Lite will remove ALL tokens that contain the specific substring.   
+### **Phrase Banning (Anti-Slop): How do I stop my model from generating (specific symbol), e.g. `[` or specific phrases**  
+Sometimes, you want to prevent a model from using a specific symbol, e.g. the left square bracket `[` like Kobold United does. Adding `[` to the Phrase/Token Ban field in Kobold Lite will prevent it from generating this specific substring. You can now provide a specified list of words or phrases prevented from being generated, by backtracking and regenerating when they appear. 
 - Logit Bias: For advanced users. Setting `logit_bias` over the API allows you to prioritize or reduce the chance of specific token IDs appearing in the AI output, without banning it completely.
 
 ### **What is Smart Context?**  
@@ -330,6 +344,9 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 ### **Can I benchmark my system performance?**  
 You can use `--benchmark`, which automatically runs a benchmark with your provided settings, outputting run parameters, timing and speed information as well as testing for coherence, and exiting on completion. You can provide a filename e.g. `--benchmark result.csv` and it will write CSV formatted data appended to that file.
 
+### **What is `--prompt`**  
+This flag can be to run KoboldCpp directly from the command line without running the server, the output of the prompt will be generated and printed into the terminal before exiting. When running with --prompt, all other console outputs are suppressed, except for that prompt's response which is piped directly to stdout. You can control the output length with --promptlimit. These 2 flags can also be combined with --benchmark, allowing benchmarking with a custom prompt and returning the response. Note that this mode is only intended for quick testing and simple usage, no sampler settings will be configurable.
+
 ### **Can I generate images with KoboldCpp?**  
 Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
   - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdmodel`
@@ -339,7 +356,7 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdmodel     Specify a stable diffusion model to enable image generation.
 --sdthreads   Use a different number of threads for image generation if specified. 
 --sdquant     If specified, loads the model quantized to save memory.
---sdclamped   If specified, limit generation steps and resolution settings for shared use.
+--sdclamped   If specified, limit generation steps and resolution settings for shared use. Optionally allows setting max size.
 --sdlora      If specified, tries to load a Stable Diffusion LoRA model
 --sdloramult  Set the LoRA multiplier
 --sdvae       Set a custom VAE
@@ -370,6 +387,7 @@ In newer Kobold Lite versions, you can pick from 3 different UIs (not all are av
 - Classic: This is the default Kobold notepad look and feel, simple, clean, efficient, and available for all modes.
 - Messenger: This is an alternative UI for chat mode, which shows up as a messenger style chat between you and the AI.
 - Aesthetic: This is an alternative UI for chat and instruct mode, which allows great customization of text styles, colors, padding and inclusion of image portraits.
+- Corpo: This UI attempts to mimic the look and feel of Corporate AI Assistants such as ChatGPT.
 
 ### **What are samplers? How do I change or disable them? What are the best samplers?**  
 Samplers are basically how the AI determines the next token to choose, from the list all possible tokens. There are many different samplers with different properties, though you will generally only need a few. Good defaults to use are Top-P=0.92, RepPen=1.1, Temperature=0.7 and a sampler order of [6,0,1,3,4,2,5], leaving everything else disabled (default).  
@@ -383,6 +401,8 @@ Samplers are basically how the AI determines the next token to choose, from the 
 - Mirostat: Alternative sampling method that overrides other samplers. See mirostat section.
 - Min-P: An experimental alternative to Top-P that removes tokens under a certain probability. Set value to 0 to disable its effect.
 - DynaTemp: Dynamic Temperature Sampling is a variant of normal Temperature sampling where the temperature is allowed to automatically vary between two preset limits. Temperature is allowed to be automatically adjusted dynamically between DynaTemp ± DynaTempRange. Set DynaTemp Range to 0, or set min and max to the same value, to disable it.
+- DRY: DRY is a dynamic N-gram anti-repetition sampler, used as an alternative or together with Repetition Penalty. Only recommended for advanced users.
+- XTC:  XTC (Exclude Top Choices) sampler is creative writing sampler designed by the same author of DRY. It removes common tokens with high probability when there are many choices, allowing for more creative and flavorful text. To use it, increase xtc_probability above 0 (recommended values to try: xtc_threshold=0.15, xtc_probability=0.5)
 
 ### **What is sampler order? What is the best sampler order? I got a warning for bad suboptimal sampler orders.**  
 Sampler order controls the order in which the above samplers are applied in sequence, to the list of token candidates when choosing the next token. It is **STRONGLY** not advised to change this from the default of [6,0,1,3,4,2,5] as that can lead to very poor outputs.
