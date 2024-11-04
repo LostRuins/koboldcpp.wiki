@@ -54,7 +54,8 @@ This depends on the platform you are using, and what capabilities you want to us
 
 - MacOS (Precompiled Binary)
   - PyInstaller binaries for Modern ARM64 MacOS (M1, M2, M3) are now available! **[Simply download the MacOS binary](https://github.com/LostRuins/koboldcpp/releases/latest)**
-  - In a MacOS terminal window, set the file to executable `chmod +x koboldcpp-mac-arm64` and run it with `./koboldcpp-mac-arm64`.
+  - In a MacOS terminal window, set the file to executable with `chmod +x koboldcpp-mac-arm64` and run it with `./koboldcpp-mac-arm64`.
+  - In newer MacOS you may also have to whitelist it in security settings if it's blocked. [Here's a video guide](https://youtube.com/watch?v=NOW5dyA_JgY).
 
 - MacOS and Linux (Self Compile):  
   - To compile your binaries from source, clone the repo with `git clone https://github.com/LostRuins/koboldcpp.git`
