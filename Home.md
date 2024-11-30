@@ -206,16 +206,21 @@ Adding the `--showgui` flag allows the GUI to be shown even with command line fl
 You can pass a Kobold Lite JSON file with this parameter when launching the KoboldCpp server. The save file will automatically be served and loaded to any new Kobold Lite clients who connect to your server, effectively giving you a preconfigured story that you can easily share over the network.
 
 ### **What is `--chatcompletionsadapter`**  
-You can pass an optional ChatCompletions Adapter JSON file to force custom instruct tags when launching the KoboldCpp server. This is useful when using the OpenAI compatible Chat Completions API with third party clients. The adapter file takes the following JSON format.
+You can pass an optional ChatCompletions Adapter JSON file to force custom instruct tags when launching the KoboldCpp server. This is useful when using the OpenAI compatible Chat Completions API with third party clients. The adapter file takes the following JSON format, all fields are optional.
 
 ```
 {
+"max_length":512,
 "system_start":"str",
 "system_end":"str",
 "user_start":"str",
 "user_end":"str",
 "assistant_start":"str",
-"assistant_end":"str"
+"assistant_end":"str",
+"tools_start":"str",
+"tools_end":"str",
+"add_sd_negative_prompt":"str",
+"add_sd_prompt":"str",
 }
 ```
 
