@@ -16,6 +16,7 @@ Generally, **all up-to-date GGUF models are supported**, and KoboldCpp also incl
   - Image Generation: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) or [Deliberate V2](https://huggingface.co/Yntec/Deliberate2/resolve/main/Deliberate_v2.safetensors) or [Dreamshaper SDXL](https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/main/DreamShaperXL_Turbo_v2_1.safetensors)
   - Image Recognition MMproj: [Pick the correct one for your model architecture here](https://huggingface.co/koboldcpp/mmproj/tree/main)
   - Speech Recognition: [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
+  - Text-To-Speech: [TTS models for Narration](https://huggingface.co/koboldcpp/tts/tree/main)
   - This is just a list for noobs to get started! There are hundreds more GGUFs out there!
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
@@ -218,6 +219,7 @@ You can pass an optional ChatCompletions Adapter JSON file to force custom instr
 "add_sd_prompt":"str",
 }
 ```
+KoboldCpp comes with a few built in adapters included for convenience. The `AutoGuess.json` adapter will try to heuristically infer the correct instruct template to be used for the chat completions endpoint, based on the detected Jinja template from the model.
 
 ### **How to use `--onready`**  
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
@@ -237,6 +239,9 @@ How it works: when enabled, Smart Context can trigger once you approach max cont
 
 ### **What is ContextShift?**  
 Context Shifting is a better version of Smart Context that only works for GGUF models. This feature utilizes KV cache shifting to automatically remove old tokens from context and add new ones without requiring any reprocessing. So long as memory is not changed or edited and you don't use world info, you should be able to avoid almost all reprocessing between consecutive generations even at max context. This does not consume any additional context space, making it superior to SmartContext. Context Shifting is enabled by default, and will override `smartcontext` if both are enabled. Your outputs may be different with shifting enabled, but both seem equally coherent. To disable Context Shifting, use the flag `--noshift`. 
+
+### **What is FastForwarding?**  
+Fast forwarding is enabled by default, and allows the AI to skip reused tokens in the context that have already been processed in the previous turn. To disable Fast Forwarding, use the flag `--nofastforward`. 
  
 ### **How do I make the AI handle longer context than 2048? Also, the Kobold Lite max context slider only goes up to 2048 / My koboldcpp crashed while processing a long prompt / How do I increase context size?**  
 First, you need to allocate extra RAM for buffers when using extended context above 2048. Set `--contextsize` to the desired max context size you want to use, e.g. `--contextsize 4096` for a 4K context, or `--contextsize 8192` for 8K context limit. If you're using a GGUF model, your RoPE scaling should be automatically configured correctly. KoboldCpp supports a contextsize up to 16k for GGML models and 32k for GGUF models.  
@@ -263,7 +268,7 @@ _Update Oct 2023: lowvram is no longer triggered in the newest GGUF models. It i
 _Update Jan 2024: lowvram is now in use again. If enabled, it prevents the per-layer KV offloading to GPU, KV will not be offloaded at all if enabled._
 
 ### **What does Quantized Mat Mul (MMQ) do for CuBLAS**  
-`mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. However, for long prompts on new GPUs, cuBLAS is generally faster at the cost of slightly more VRAM (MMQ off).
+`mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. However, for long prompts on new GPUs, cuBLAS is generally faster at the cost of slightly more VRAM (MMQ off). In newer versions, it is enabled by default, and you must use `nommq` to disable it instead if unwanted.
 
 ### **What's the difference between row and layer split**  
 This only affects multi-GPU setups, and controls how the tensors are divided between your GPUs. The best way to gauge performance is to try both, but generally layer split should be best overall, while row split can help some older cards.
@@ -281,11 +286,25 @@ Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and http
 ### **Quantized KV Cache**  
 You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that quantized KV cache is only available if `--flashattention` is used, and is **NOT** compatible with Context Shifting, which will be disabled if `--quantkv` is used.
 
+### **Speculative Decoding (Draft Models)**  
+You can explore speculative decoding by loading a draft model. This is intended to be a smaller fast model with the same vocab as the big model, that tries to speed up inference by guessing tokens. Use `--draftmodel` to select the speculative decoding model.
+  - `--draftgpulayers` - Set number of layers to offload for speculative decoding draft model
+  - `--draftgpusplit` - GPU layer distribution ratio for draft model (default=same as main). Only works if using multi-GPUs.
+
+### **Overriding MoE models**  
+`--moeexperts` - Overwrite the number of experts to use in MoE models
+
 ### **What is Whisper?**  
 Whisper is a speech-to-text model that can be used for transcription and voice control within Kobold Lite. Load a Whisper GGML model with `--whispermodel`. In Kobold Lite, uses microphone when enabled in settings panel. You can use Push-To-Talk (PTT) or automatic Voice Activity Detection (VAD) aka Hands Free Mode, everything runs locally within your browser including resampling and wav format conversion, and interfaces directly with the KoboldCpp transcription endpoint.
 
+### **What is OuteTTS?**  
+Whisper is a text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. You can also use `--ttsgpu` to load them on the GPU instead.
+
 ### **Can I use SSL?**  
 You can now import your own SSL cert to use with KoboldCpp and serve it over HTTPS with `--ssl [cert.pem] [key.pem]` or via the GUI. The `.pem` files must be unencrypted, you can also generate them with OpenSSL, eg. `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 365 -config openssl.cnf -nodes` for your own self signed certificate.
+
+### **How can I see the data inside a GGUF file**  
+KoboldCpp now allows you to use `--analyze` on any GGUF file, which will display the metadata and tensor names, dimensions and types within that file.
 
 ### **Can I add authentication?**  
 You can add a password with the `--password` launch flag, which will require the user to request generations using an API key. You can also use a reverse proxy to provide it on the OpenAI API such as https://gitgud.io/khanon/oai-reverse-proxy
@@ -305,13 +324,13 @@ This may be a bug, and if so, you should report it. However, there are a few opt
 - Check your sampler order and sampler values. For more information, read the "Samplers" section of Kobold Lite below. Good defaults are Top-P=0.92, RepPen=1.1, Temperature=0.7 and a sampler order of [6,0,1,3,4,2,5].
 
 ### **My koboldcpp crashed whiled loading a model / WinError / I think I don't have AVX2 / Old CPU help / What is NoAvx2**  
-Some older devices do not have support for AVX2, which is a required instruction for fast inference. KoboldCpp has a fallback option for such users, No AVX2 mode. To use this, launch via the command line (see how to above) with the flag `--noavx2`. Alternatively, in the GUI, select the "Old CPU, no AVX2" preset, and AVX1 instructions will be used instead. If it still doesn't work, as a last resort, you can try enabling "Failsafe" mode, with the flags `--noavx2 --noblas --nommap` and see if that works. This is also selectable in the GUI (bottom option labelled Failsafe). Be aware that GPU support is not enabled for these modes and they will be significantly slower. 
+Some older devices do not have support for AVX2, which is a required instruction for fast inference. KoboldCpp has a fallback option for such users, No AVX2 mode. To use this, launch via the command line (see how to above) with the flag `--noavx2`. Alternatively, in the GUI, select the "Old CPU, no AVX2" preset, and AVX1 instructions will be used instead. If it still doesn't work, as a last resort, you can try enabling "Failsafe" mode, with the flags `--failsafe` and see if that works. This is also selectable in the GUI (bottom option labelled Failsafe). Be aware that GPU support is not enabled for these modes and they will be significantly slower. Failsafe mode disables all CPU intrinsics and GPU usage.
 
 ### **I saw some error message about not enough space in the scratch memory / context memory / failed allocation**  
 This is likely due to the context or scratch buffer size being insufficient for the current context. First, try reducing the max context size that you are using, and also try lowering `--blasbatchsize` to 128 or 64. If that still does not work, please file a bug report on Koboldcpp github.
 
 ### **Koboldcpp is not working on windows 7.**  
-Windows 7 is not a recommended OS to use for KoboldCpp. If you still want to use it, you must use one of the fallback "Old CPU" modes, e.g. `--noavx2` or "Failsafe Mode" with `--noavx2 --nommap --noblas` for it to work correctly, but it will be slow. You are recommended to upgrade your OS to Windows 10.
+Windows 7 is not a recommended OS to use for KoboldCpp. If you still want to use it, you must use one of the fallback "Old CPU" modes, e.g. `--noavx2` or "Failsafe Mode" with `--failsafe` for it to work correctly, but it will be slow. You are recommended to upgrade your OS to Windows 10.
 
 ### **My GGML model is detected as the wrong type/version**  
 This can happen if the model was incorrectly converted or quantized, or corrupted during download. Try downloading a fresh copy of the model. If it still fails, the version may be incorrectly detected - you can force it to a specific version with the `--forceversion` flag. Here is a reference of currently supported fileversions.
@@ -349,8 +368,8 @@ You can use `--benchmark`, which automatically runs a benchmark with your provid
 This flag can be to run KoboldCpp directly from the command line without running the server, the output of the prompt will be generated and printed into the terminal before exiting. When running with --prompt, all other console outputs are suppressed, except for that prompt's response which is piped directly to stdout. You can control the output length with --promptlimit. These 2 flags can also be combined with --benchmark, allowing benchmarking with a custom prompt and returning the response. Note that this mode is only intended for quick testing and simple usage, no sampler settings will be configurable.
 
 ### **Can I generate images with KoboldCpp?**  
-Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides an A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
-  - Just select a compatible SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdmodel`
+Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-diffusion.cpp. It provides a ComfyUI and A1111 compatible txt2img endpoint which you can use within the embedded Kobold Lite, or in many other compatible frontends such as SillyTavern. 
+  - Just select a compatible SD3, Flux, SD1.5 or SDXL `.safetensors` model to load, either through the GUI launcher or with `--sdmodel`
   - Note: VAEs and LoRAs should be baked inside the model itself, unless you specify them with `--sdvae`,`--sdvaeauto` or `--sdlora`. FP16 is recommended.
   - Supported flags:
 ```
@@ -361,7 +380,11 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdlora      If specified, tries to load a Stable Diffusion LoRA model
 --sdloramult  Set the LoRA multiplier
 --sdvae       Set a custom VAE
---sdvaeauto   Use built in fallback VAE
+--sdvaeauto   Use built in fallback VAE (TAESD)
+--sdnotile    Disable VAE tiling
+--sdt5xxl     For Flux and SD3, you need to load a T5-XXL language model as well. Some files bundle it with the main model.
+--sdclipl     For Flux and SD3, you need to load a Clip-L model as well. Some files bundle it with the main model.
+--sdclipg     For SD3, you need to load a Clip-L model as well. Some files bundle it with the main model.
 ```
   - For a quick example, [here are some known working Image Generation models you can try](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
@@ -407,6 +430,9 @@ Samplers are basically how the AI determines the next token to choose, from the 
 
 ### **What is sampler order? What is the best sampler order? I got a warning for bad suboptimal sampler orders.**  
 Sampler order controls the order in which the above samplers are applied in sequence, to the list of token candidates when choosing the next token. It is **STRONGLY** not advised to change this from the default of [6,0,1,3,4,2,5] as that can lead to very poor outputs.
+
+### **What are Logprobs? Can I view token probabilities?**  
+You can now use the built-in Token Probability Viewer to display token probabilities, based on returned logprobs. This allows you to visualize alternative possible tokens that the AI could have chosen for every token in the returned output.
 
 ### **What are custom presets?**  
 Presets are pre-configured sampler settings that have been contributed or collected over time to emulate specific writing styles or platforms. Some of them have sub-optimal configurations or sampler orders, but they should be considered artistic rather than practical - you will likely still get optimal results from the default preset.
@@ -497,7 +523,7 @@ This can happen when the model is poorly prompted, especially with 'Multiline Re
 This is the opposite problem to the above, sometimes the AI has many interesting things to say, but they get trimmed away because it responded across multiple lines or even multiple paragraphs. Enabling 'Multiline Replies' allow such responses to be used. Remember - the AI learns from examples. A boring prompt or dull messages from the user can lead to dull AI replies.
 
 ### **What is AI Vision?**  
-AI Vision is an attempt to provide multimodality by allow the model to recognize and interpret uploaded or generated images. This uses AI Horde or a local A1111 endpoint to perform image interrogation, similar to llava, although not as precise. Click on any image and you can enable it within Lite. This functionality is not provided by KCPP itself.
+AI Vision is an attempt to provide multimodality by allow the model to recognize and interpret uploaded or generated images. This uses AI Horde or a local A1111 endpoint to perform image interrogation, similar to LLaVa, although not as precise. Click on any image and you can enable it within Lite. This functionality is not provided by KCPP itself.
 
 ### **What file formats does Kobold Lite support?**  
 Kobold Lite supports many file formats, automatically determined when the file is loaded. These include:
@@ -557,7 +583,16 @@ The KoboldAI web API is the interface which downstream applications can communic
   - `/api/extra/true_max_context_length` to get the actual ctx length loaded from the launcher.
 
 ### **Is there an OpenAI API?**  
-Yes, as of v1.45.2, there is now a simple OpenAI compatible completions API, which you can access at `/v1/completions`. You're still recommended to use the Kobold API as it has many more settings.
+Yes, as of v1.45.2, there is now a simple OpenAI compatible completions API, which will allow KoboldCpp to be used with other projects that require an OpenAI API, you can access it at `/v1/completions` and `/v1/chat/completions` or view the [online API reference](https://lite.koboldai.net/koboldcpp_api). You're still recommended to use the Kobold API as it has many more settings.
+
+### **Is there an Ollama API?**  
+Yes, there is now a simple Ollama compatible API, which will allow KoboldCpp to be used with other projects that require Ollama specifically. For normal usage, this is NOT recommended, and only exists to provide unparalleled larger ecosystem compatibility.
+
+### **What is WebSearch**  
+When WebSearch is enabled, KoboldCpp now optionally functions as a WebSearch proxy with a new `/api/extra/websearch` endpoint, allowing your queries to be augmented with web searches. Works with all models, needs top be enabled both on Lite and on Kcpp with `--websearch` or in the GUI. The websearch is executed locally from the KoboldCpp instance, and is powered by DuckDuckGo.
+
+### **Can I Talk To or Search my Documents**  
+KoboldCpp offers a TextDB Document Lookup in KoboldAI Lite - This is a very rudimentary form of browser-based RAG. You can access it from the Context > TextDB tab. It's powered by a text-based minisearch engine, you can paste a very large text document which is chunked and stored into the database, and at runtime it will find relevant snippets to add to the context depending on the query/instruction you send to the AI. You can use the historical context as a document, or paste a custom text document to use. Note that this is NOT an embedding model, it uses lunr and minisearch for retrieval scoring instead. 
 
 ### **Are my chats private? What is with the Share button?**  
 KoboldCpp is capable of running fully locally offline without internet, and does not send your inputs to anywhere else. Generated content using the API is displayed in the terminal console, which is cleared when the application is closed. Likewise, Kobold Lite UI will store your content only locally within the browser, it is not sent to any other external server. KoboldCpp and Kobold Lite are fully open source with AGPLv3, and you can compile from source or review it on github.  
