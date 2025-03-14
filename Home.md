@@ -114,7 +114,7 @@ Just running with `--usecublas` or `--useclblast` or `--usevulkan` will perform 
 - 32 layers with LLAMA 7B
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
-You can specify `--gpulayers -1` and allow KoboldCpp to guess how many layers it should offload, though this is often not the most accurate.
+You can specify `--gpulayers -1` and allow KoboldCpp to guess how many layers it should offload, though this is often not the most accurate, and doesn't work accurately for multi-gpu setups. You are recommended to determine the optimal layer fit through trial and error for best results.
 
 ### **How can I run KoboldCpp on my android phone (Termux)?**  
 Inference directly on a mobile device is probably not optimal as it's likely to be slow and memory limited. Consider running it remotely instead, as described in the "Running remotely over network" section. If you still want to proceed, the best way on Android is to build and run KoboldCpp within Termux. Also, check out the guide below "Installing KoboldCpp on Android via Termux".
