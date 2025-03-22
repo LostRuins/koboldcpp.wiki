@@ -611,8 +611,8 @@ The "Share" button in Kobold Lite does not actually upload any data anywhere, ra
 
 ### Other established resources  
 [Local LLM guide from /lmg/, with good beginner models](https://rentry.org/local_LLM_guide)  
-[SillyTavern documentation regarding KoboldAI](https://docs.sillytavern.app/usage/api-connections/koboldai/)  
-[PygmalionAI documentation regarding KoboldAI](https://docs.pygmalion.chat/local-installation-(cpu)/pygcpp/#android)  
+[SillyTavern documentation regarding KoboldAI](https://docs.sillytavern.app/usage/api-connections/koboldcpp/)  
+[PygmalionAI documentation regarding KoboldAI](https://docs.pygmalion.chat/en/backend/kobold-cpp)  
 [KoboldAI Discord Server](https://koboldai.org/discord)  
 Also check out /lmg/, r/KoboldAI and r/LocalLLaMA/  
 
