@@ -285,7 +285,7 @@ Further reading: https://github.com/LostRuins/koboldcpp/discussions/514 and http
 `--flashattention` can be used to enable flash attention when running with CUDA/CuBLAS, which can be faster and more memory efficient.
 
 ### **Quantized KV Cache**  
-You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that quantized KV cache is only available if `--flashattention` is used, and is **NOT** compatible with Context Shifting, which will be disabled if `--quantkv` is used.
+You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that fully quantized KV cache is only available if `--flashattention` is used, otherwise only K cache can be quantized.
 
 ### **Speculative Decoding (Draft Models)**  
 You can explore speculative decoding by loading a draft model. This is intended to be a smaller fast model with the same vocab as the big model, that tries to speed up inference by guessing tokens. Use `--draftmodel` to select the speculative decoding model.
