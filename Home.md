@@ -486,7 +486,7 @@ This option controls the AI's usage of the End-Of-Stream Token, a special token 
 This option allows the placeholder tags `{{user}}` `{{char}}` `{{[INPUT]}}` and `{{[OUTPUT]}}` to be used by character card or scenario authors, which will be dynamically replaced with the correct value on runtime. For example, `{{char}}` will get replaced with the chatbot's selected nickname.
 
 ### **Thinking Tags**  
-In some modern reasoning models like Deepseek R1, the model performs a chain-of-thought process that outputs thinking steps before deriving a final answer. In Context > Tokens > Thinking, you can specify regex to handle output from reasoning models, to hide, remove, or ignore the Chain-Of-Thought tags like `<think>`.
+In some modern reasoning models like Deepseek R1, the model performs a chain-of-thought process that outputs thinking steps before deriving a final answer. In Settings > Tokens > Thinking, you can specify regex to handle output from reasoning models, to hide, remove, or ignore the Chain-Of-Thought tags like `<think>`.
 
 ### **Persist Autosave Session**  
 This option autosaves your story and settings, which will be restored the next time you start KoboldCpp again. However, to avoid data loss you are still recommended to manually export your saved story .json files from time to time.
