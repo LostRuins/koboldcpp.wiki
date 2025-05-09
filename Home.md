@@ -662,3 +662,5 @@ https://github.com/ycros/koboldcpp
 https://github.com/YellowRoseCx/koboldcpp-rocm  
 https://github.com/0cc4m/koboldcpp  
 https://github.com/SammCheese/koboldcpp  
+https://github.com/Nexesenex/croco.cpp  
+https://github.com/esolithe/esobold  
