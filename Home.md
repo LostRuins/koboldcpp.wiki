@@ -42,7 +42,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - [Download the latest koboldcpp.exe release here](https://github.com/LostRuins/koboldcpp/releases/latest)
   - Double click KoboldCPP.exe and select model OR run "KoboldCPP.exe --help" in CMD prompt to get command line arguments for more control.
   - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with CuBLAS or CLBlast for GPU acceleration.
-  - Select your GGUF or GGML model you downloaded earlier, and connect to the displayed URL once it finishes loading. 
+  - Select your GGUF or GGML model [you downloaded earlier](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file), and connect to the displayed URL once it finishes loading. 
 
 - Linux, Precompiled Binary or AutoInstall script (Easy):  
   - On Linux, we provide a `koboldcpp-linux-x64-cuda1150` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary (You may have to `chmod +x` it first).  
