@@ -585,7 +585,7 @@ The AI Horde is a crowdsourced distributed cluster of Image generation workers a
 - To share your own models and compute power over Horde using Koboldcpp:
   - Register for an [AI Horde API key](https://horde.koboldai.net/register).
   - Enable the Horde config from the GUI and fill in all details, or launch by setting `--hordekey`, `--hordemodelname` and `--hordeworkername` which will start a Horde worker for you that serves horde requests automatically in the background. 
-  - Exclude your `--hordekey` to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge).
+  - Exclude your `--hordekey` to continue using your own standalone Horde worker (e.g. Haidra Scribe / KAI Horde Bridge - Note that this is no longer recommended since KoboldCpp has a dedicated built in worker, you do not need to run a third party worker script.)
   - Supported Flags:
 ```
 --hordemodelname  Sets your AI Horde display model name.
