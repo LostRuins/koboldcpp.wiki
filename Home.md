@@ -315,6 +315,8 @@ KoboldCpp will then terminate the current instance and relaunch to a new config.
 ### **What is Whisper?**  
 Whisper is a speech-to-text model that can be used for transcription and voice control within Kobold Lite. Load a Whisper GGML model with `--whispermodel`. In Kobold Lite, uses microphone when enabled in settings panel. You can use Push-To-Talk (PTT) or automatic Voice Activity Detection (VAD) aka Hands Free Mode, everything runs locally within your browser including resampling and wav format conversion, and interfaces directly with the KoboldCpp transcription endpoint.
 
+If you're using OpenWebUI or other OpenAI-compatible clients that send /v1/audio/transcriptions in formats like webm/mp3 — you'll need to convert to WAV. [Here is a simple third party proxy script that does it](https://github.com/user-attachments/files/20555552/OPEN-WEBUI%2BKOBOLDCPP-DLYA-WHISPER-proxy.py.txt) written by @AliveDedSec
+
 ### **What is OuteTTS Text To Speech?**  
 OuteTTS is a text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
   - You can also use `--ttsgpu` to load them on the GPU instead.
