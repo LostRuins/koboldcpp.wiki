@@ -46,7 +46,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - Select your GGUF or GGML model [you downloaded earlier](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file), and connect to the displayed URL once it finishes loading. 
 
 - Linux, Precompiled Binary or AutoInstall script (Easy):  
-  - On Linux, we provide a `koboldcpp-linux-x64-cuda1150` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary (You may have to `chmod +x` it first).  
+  - On Linux, we provide a `koboldcpp-linux-x64` PyInstaller prebuilt binary on the **[releases](https://github.com/LostRuins/koboldcpp/releases/latest)** page for modern systems. Simply download and run the binary (You may have to `chmod +x` it first).  
   - Alternatively, you can also install koboldcpp to the current directory by running the following terminal command: `curl -fLo koboldcpp https://github.com/LostRuins/koboldcpp/releases/latest/download/koboldcpp-linux-x64 && chmod +x koboldcpp`. 
   - When you can't use the precompiled binary directly, we provide an automated build script which uses conda to obtain all dependencies, and generates (from source) a ready-to-use a pyinstaller binary for linux users. Simply execute the build script with `./koboldcpp.sh dist` and run the generated binary.
 
