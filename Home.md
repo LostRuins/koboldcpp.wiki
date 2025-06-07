@@ -633,7 +633,9 @@ KoboldCpp is capable of running fully locally offline without internet, and does
 
 If you use KoboldCpp with third party integrations or clients, they may have their own privacy considerations. When using Horde, your responses are sent between the volunteer and the user over the horde network and potentially can be read from either end, so do not send privacy sensitive information with Horde.
 
-The "Share" button in Kobold Lite does not actually upload any data anywhere, rather it compresses your entire story into a very long URL (which encoded the data within it), that can be reloaded on a different device using the web version of Kobold Lite.
+The "Share" button in Kobold Lite has multiple modes: 
+- TextData: Does not actually upload any data anywhere, rather it compresses your entire story into a very string (which encoded the data within it), that can be reloaded on a different device by reimporting it.
+- Web URL: Uploads the current story onto a public pastebin, and generates a short url that can be used to fetch it again. You can specify how long the upload lasts for. Anyone with the link will have access to download it.
 
 ### **Command Line Arguments Reference**  
 ```
