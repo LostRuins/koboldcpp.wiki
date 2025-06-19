@@ -18,7 +18,7 @@ Generally, **all up-to-date GGUF models are supported**. Note that there are **t
   - Speech Recognition: [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
   - Text-To-Speech: [TTS models for Narration](https://huggingface.co/koboldcpp/tts/tree/main)
   - This is just a list for noobs to get started! There are hundreds more GGUFs out there!
-  - [**All-in-one single-click Starter Pack!**](https://huggingface.co/koboldcpp/kcppt/resolve/main/starter-pack.kcppt): If you're too lazy and just want a template to try out **everything** in it, this comes with Gemma3-4B (text & vision), DeliberateV2 (image gen), arctic-snowflake-m (embedding model), OuteTTS (text-to-speech), and Whisper-Base (voice recognition). Recommended for 12gb GPUs and up. Feel free to edit and remove excess components.
+  - [**All-in-one single-click Starter Pack!**](https://huggingface.co/koboldcpp/kcppt/resolve/main/starter-pack.kcppt): If you're too lazy and just want a template to try out **everything** in it, this comes with Gemma3-4B (text & vision), DeliberateV2 (image gen), arctic-snowflake-m (embedding model), OuteTTS (text-to-speech), and Whisper-Base (voice recognition). Right click and save the `.kcppt` file to your PC and open it in KoboldCpp. Recommended for 12gb GPUs and up. Feel free to edit and remove excess components.
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
