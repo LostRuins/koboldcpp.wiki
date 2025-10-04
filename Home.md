@@ -1,6 +1,7 @@
 # The KoboldCpp FAQ and Knowledgebase
 [**NEED A GGUF MODEL? CLICK HERE AND READ!**](https://github.com/LostRuins/koboldcpp/wiki#what-models-does-koboldcpp-support-what-architectures-are-supported)  
 [**Completely Lost? Click here!**](https://github.com/LostRuins/koboldcpp/wiki#quick-start)  
+[**Check out our step-by-step guides here!**](https://github.com/LostRuins/koboldcpp/wiki#step-by-step-guides)  
 Welcome to the KoboldCpp knowledgebase! If you have issues with KoboldCpp, please check if your question is answered here or in one of the link reference first. If not, you can open an issue on Github, or contact us on our [KoboldAI Discord Server](https://koboldai.org/discord). You can find me there as Concedo, or just ask around (we have plenty of people around to help).
 
 ## Introduction
@@ -907,6 +908,16 @@ Administration Commands:
   --admindir [directory]
                         Specify a directory to look for .kcpps configs in, which can be used to swap models.
 ```
+
+---
+
+# Step-by-Step Guides
+
+This section provides step by step guides on common features of KoboldCpp.
+
+## Chatting with Qwen-Omni
+
+Coming soon
 
 ---
 
