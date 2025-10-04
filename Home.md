@@ -41,7 +41,7 @@ This depends on the platform you are using, and what capabilities you want to us
 - Windows, Using Prebuilt Executable (Easiest):  
   - [Download the latest koboldcpp.exe release here](https://github.com/LostRuins/koboldcpp/releases/latest)
   - Double click KoboldCPP.exe and select model OR run "KoboldCPP.exe --help" in CMD prompt to get command line arguments for more control.
-  - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with CuBLAS or CLBlast for GPU acceleration.
+  - Generally you don't have to change much besides the `Presets` and `GPU Layers`. Run with Cuda or Vulkan for GPU acceleration.
   - Select your GGUF or GGML model [you downloaded earlier](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file), and connect to the displayed URL once it finishes loading. 
 
 - Linux, Precompiled Binary or AutoInstall script (Easy):  
@@ -62,7 +62,7 @@ This depends on the platform you are using, and what capabilities you want to us
   - Note: for these you will need to obtain and link OpenCL and CLBlast libraries.
     - For Arch Linux: Install `cblas` and `clblast`.
     - For Debian: Install `libclblast-dev`.
-  - You can attempt a CuBLAS build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
+  - You can attempt a CUDA build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
   - For a full featured build, do `make LLAMA_VULKAN=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
   - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.gguf] [port]`
 - MacOS Notes:
@@ -92,7 +92,7 @@ This depends on the platform you are using, and what capabilities you want to us
 ## KoboldCpp General Usage and Troubleshooting  
 ### **I don't want to use the GUI launcher. How to use the command line terminal with extra parameters to launch koboldcpp?**  
 Here are some easy ways to start koboldcpp from the command line. Pick one that suits you best.  
-- Windows: Go to Start > Run (or WinKey+R) and input the full path of your koboldcpp.exe followed by the launch flags. e.g. `C:\mystuff\koboldcpp.exe --usecublas --gpulayers 10`. Alternatively, you can also create a desktop shortcut to the koboldcpp.exe file, and set the desired values in the `Properties > Target` box. Lastly, you can also start command prompt in your koboldcpp.exe directory (with `cmd`), and pass the desired flags to it from the terminal window.  
+- Windows: Go to Start > Run (or WinKey+R) and input the full path of your koboldcpp.exe followed by the launch flags. e.g. `C:\mystuff\koboldcpp.exe --usecuda --gpulayers 10`. Alternatively, you can also create a desktop shortcut to the koboldcpp.exe file, and set the desired values in the `Properties > Target` box. Lastly, you can also start command prompt in your koboldcpp.exe directory (with `cmd`), and pass the desired flags to it from the terminal window.  
 - Linux/OSX: Navigate to the koboldcpp directory, and build koboldcpp with `make` (as described in 'How do I compile KoboldCpp'). Then run the command `python3 koboldcpp.py --model (path to your model)`, plus whatever flags you need e.g. `--useclblast` or `--stream`
 
 ### **How do I see the available commands and how to use them?**  
@@ -110,7 +110,7 @@ Offloading layers to the GPU VRAM can help reduce RAM requirements, while a larg
 For number of layers to offload, see the section on GPU layer offloading.
 
 ### **What does GPU layer offloading do? How many layers can I offload?**  
-Just running with `--usecublas` or `--useclblast` or `--usevulkan` will perform prompt processing on the GPU, but combined with GPU offloading via `--gpulayers` takes it one step further by offloading individual layers to run on the GPU, for per-token inference as well, greatly speeding up inference. The number of layers you can offload to GPU vram depends on many factors, some of which are already mentioned above, and can also change depending on which backend (CUDA/CL/Metal) that you are using. For reference, at 2048 context in Q4_0, a 6GB Nvidia RTX 2060 can comfortably offload:
+Just running with `--usecuda` or `--usevulkan` will perform prompt processing on the GPU, but combined with GPU offloading via `--gpulayers` takes it one step further by offloading individual layers to run on the GPU, for per-token inference as well, greatly speeding up inference. The number of layers you can offload to GPU vram depends on many factors, some of which are already mentioned above, and can also change depending on which backend (CUDA/CL/Metal) that you are using. For reference, at 2048 context in Q4_0, a 6GB Nvidia RTX 2060 can comfortably offload:
 - 32 layers with LLAMA 7B
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
@@ -131,15 +131,15 @@ Inference directly on a mobile device is probably not optimal as it's likely to 
 - Connect to `http://localhost:5001` on your mobile browser
 - If you encounter any errors, make sure your packages are up-to-date with `pkg up`
 
-### **What are my options to make it go FASTER? (CuBLAS/CLblast/Metal/Accelerate/ROCm/Vulkan)**  
+### **What are my options to make it go FASTER? (CUDA/CLblast/Metal/Accelerate/ROCm/Vulkan)**  
 By default, launching with no parameters set will attempt to pick the best backend available, but this can be optimized.  
 Here are some options to Make It Fast:  
-- CuBLAS: Only for Nvidia GPUs. Launch with `--usecublas` to use this. Prepackaged for windows .exe users, but requires installing CUDA toolkit for all other platforms (see compiling with CUDA from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
-- CLblast: For most GPUs, including Nvidia, AMD, and Intel iGPUs. Launch with `--useclblast [platformID] [deviceID]` to use this. Prepackaged for windows .exe users, but requires installing CLBlast library for all other platforms (see compiling with CLBlast from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
+- CUDA: Only for Nvidia GPUs. Launch with `--usecuda` to use this. Prepackaged for windows .exe users, but requires installing CUDA toolkit for all other platforms (see compiling with CUDA from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
 - Metal: Only for Apple Silicon users (eg. Mac M2), GPU acceleration with Metal. Can be combined together with `--gpulayers`. See compiling with Metal from source.
 - Accelerate: Only for mac users, CPU only. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
 - ROCm: Not directly supported, but see [YellowRoseCx/koboldcpp-rocm](https://github.com/YellowRoseCx/koboldcpp-rocm) fork via HIPBLAS for AMD devices only. Alternatively, try the Vulkan option.
 - Vulkan: For most users, you can get very decent speeds by selecting the **Vulkan** option instead, which supports both Nvidia and AMD GPUs. Vulkan is a newer option that provides a good balance of speed and utility compared to the OpenCL backend.
+- CLblast (Deprecated): For most GPUs, including Nvidia, AMD, and Intel iGPUs. Launch with `--useclblast [platformID] [deviceID]` to use this. Prepackaged for windows .exe users, but requires installing CLBlast library for all other platforms (see compiling with CLBlast from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading. CLBlast is considered outdated and no longer recommended.
 - OpenBLAS (Removed): OpenBLAS was a BLAS acceleration library formerly used for prompt processing on the CPU. It has been deprecated and is no longer available. Instead, just use `--usecpu` to automatically launch in CPU mode, everything is handled automatically.
 
 ### **What values do I put for the `--useclblast [platform] [device]` command?**  
@@ -166,7 +166,7 @@ Set number of threads to be used for inference. The optimal number of threads to
 _Note: The flag `psutil_set_threads` has been deprecated and should not be used._
 
 ### **What is BLAS? What is blasbatchsize? How does it affect me?**  
-BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CuBLAS(Nvidia), CLBlast(OpenCL), or Vulkan(AMD and Nvidia). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation). Setting it to `-1` will disable batching, processing all tokens one at a time.
+BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CUDA(Nvidia), CLBlast(OpenCL), or Vulkan(AMD and Nvidia). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation). Setting it to `-1` will disable batching, processing all tokens one at a time.
 
 ### **What is Mirostat? How do I use it?**  
 Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P, if enabled it replaces your samplers with mirostat. Takes 3 parameters = [type(0/1/2), tau(5.0), eta(0.1)]. Mirostat can now also be set on a per-generation basis within the API.  
@@ -267,15 +267,15 @@ mmap, or memory-mapped file I/O, maps files or devices into memory. It is a meth
 mlock is a technique used to force a model to remain in RAM after it has been loaded. On some systems, especially when RAM is scarce, the OS may trigger memory swapping too frequently, reducing performance. Setting `--usemlock` will prevent that from happening. mlock is disabled by default.
 
 ### **How do I use multiple GPUs?**  
-Multi-GPU is only available when using CuBLAS. When not selecting a specific GPU ID after `--usecublas` (or selecting "All" in the GUI), weights will be distributed across all detected Nvidia GPUs automatically. You can change the ratio with the parameter `--tensor_split`, e.g. `--tensor_split 3 1` for a 75%/25% ratio.
+Multi-GPU is only available when using CUDA. When not selecting a specific GPU ID after `--usecuda` (or selecting "All" in the GUI), weights will be distributed across all detected Nvidia GPUs automatically. You can change the ratio with the parameter `--tensor_split`, e.g. `--tensor_split 3 1` for a 75%/25% ratio.
 
-### **What does lowvram do for CuBLAS**  
-lowvram can be added to `--usecublas` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers. 
+### **What does lowvram do for CUDA**  
+lowvram can be added to `--usecuda` to reduce VRAM usage at the cost of speed, by not offloading the scratch buffers and KV buffers. 
 _Update Oct 2023: lowvram is no longer triggered in the newest GGUF models. It is still currently preserved for compatibility purposes with older GGML models._
 _Update Jan 2024: lowvram is now in use again. If enabled, it prevents the per-layer KV offloading to GPU, KV will not be offloaded at all if enabled._
 
-### **What does Quantized Mat Mul (MMQ) do for CuBLAS**  
-`mmq` is an upstream feature can be added to `--usecublas` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. However, for long prompts on new GPUs, cuBLAS is generally faster at the cost of slightly more VRAM (MMQ off). In newer versions, it is enabled by default, and you must use `nommq` to disable it instead if unwanted.
+### **What does Quantized Mat Mul (MMQ) do for CUDA**  
+`mmq` is an upstream feature can be added to `--usecuda` to use quantized matrix multiplication in CUDA during prompt processing, instead of using cuBLAS for matrix multiplication. Experimentally this uses slightly less memory, and is slightly faster for Q4_0 but slower for K-quants. In newer versions, it is enabled by default, and you must use `nommq` to disable it instead if unwanted.
 
 ### **What's the difference between row and layer split**  
 This only affects multi-GPU setups, and controls how the tensors are divided between your GPUs. The best way to gauge performance is to try both, but generally layer split should be best overall, while row split can help some older cards.
@@ -285,8 +285,10 @@ LoRA is an adapter model that can be applied on top of the weights of an existin
 - For text models, you can select a lora with `--lora` and set the strength with `--loramult`. Text LoRAs are quite uncommon and seldom useful.
 - For image models, LoRAs are more common and widely used. Set it with `--sdlora` and adjust strength with `--sdloramult`
 
-### **What is LLaVA and mmproj**  
-`--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision capabilities, to perceive and react to images you send it. You can get projectors for some popular architectures [at this link](https://huggingface.co/koboldcpp/mmproj/tree/main), make sure you pick the correct projector for your architecture! (E.g. A Gemma3 12B model MUST pick the gemma3 12B mmproj gguf). Once loaded, it can be toggled by clicking on any image in Lite and selecting Multimodal Vision for AI Vision, then simply chat with the model normally and it will recognize whatever images you upload. You can adjust the maximum resolution of each image with `--visionmaxres`. To save VRAM, you can put the mmproj on the CPU instead with `--mmprojcpu ` at the cost of slower speed.
+### **What is mmproj (Vision and Audio)**  
+`--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision/audio capabilities, to perceive and react to images or sounds you send it. KoboldCpp supports a variety of options, for quick testing of vision and audio input, Qwen-Omni is recommended, you download the [base model](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/Qwen2.5-Omni-3B-Q4_K_M.gguf?download=true) and then the [mmproj](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/mmproj-Qwen2.5-Omni-3B-Q8_0.gguf?download=true) and load both. 
+
+You can get more projectors for some popular architectures [at this link](https://huggingface.co/koboldcpp/mmproj/tree/main), make sure you pick the correct projector for your architecture! (E.g. A Gemma3 12B model MUST pick the gemma3 12B mmproj gguf). Once loaded, it can be toggled by clicking on any image in Lite and selecting Multimodal Vision for AI Vision, then simply chat with the model normally and it will recognize whatever images you upload. You can adjust the maximum resolution of each image with `--visionmaxres`. To save VRAM, you can put the mmproj on the CPU instead with `--mmprojcpu ` at the cost of slower speed.
 
 ### **With Chat Completions, how do I control how many tokens the AI outputs?**  
 You can control the AI output length by setting the `max_tokens` field in the API request to `/v1/completions` and `/v1/chat/completions`. However, some third party clients do not set this field. In those cases, you can use the flag `--defaultgenamt` to controls the max amount of tokens generated by default if not specified.
@@ -320,8 +322,10 @@ Whisper is a speech-to-text model that can be used for transcription and voice c
 
 If you're using OpenWebUI or other OpenAI-compatible clients that send /v1/audio/transcriptions in formats like webm/mp3 — you'll need to convert to WAV. [Here is a simple third party proxy script that does it](https://github.com/user-attachments/files/20555552/OPEN-WEBUI%2BKOBOLDCPP-DLYA-WHISPER-proxy.py.txt) written by @AliveDedSec
 
-### **What is OuteTTS Text To Speech?**  
-OuteTTS is a text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
+### **What is Text To Speech?**  
+KoboldCpp supports two main text to speech options, OuteTTS and Kokoro. Parler and Dia are also supported but not recommended.
+- The recommended option is Kokoro, which is a single standalone TTS model that works very quickly with good quality. [Download it here](https://huggingface.co/koboldcpp/tts/resolve/main/Kokoro_no_espeak_Q4.gguf) and load it with `--ttsmodel`
+- OuteTTS is another text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
   - You can also use `--ttsgpu` to load them on the GPU instead.
   - Use `--ttsthreads` to set a custom thread count used.
   - Use `--ttsmaxlen` to limit the maximum amount of audio tokens that will be generated in output for a request.
@@ -435,6 +439,9 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 ```
   - For a quick example, [here are some known working Image Generation models you can try](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
+
+### **What about Image Editing?**  
+This can be done with the Flux Kontext model, which is a powerful image editing model based on Flux that can edit images using natural language. Easily replace backgrounds, edit text, or add extra items into your images. You can [download a ready-to-use kcppt template here](https://huggingface.co/koboldcpp/kcppt/resolve/main/Flux-Kontext.kcppt), simply load it into KoboldCpp and all necessary model files will be downloaded on launch. Then open StableUI at http://localhost:5001/sdui, add your prompt, reference images and generate. Alternatively, you can use any normal SDXL image model and do editing with the Img2Img and inpainting tools in StableUI.
 
 ## Kobold Lite Web UI
 
