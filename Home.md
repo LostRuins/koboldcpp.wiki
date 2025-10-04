@@ -84,7 +84,7 @@ This depends on the platform you are using, and what capabilities you want to us
     - Make the KoboldCpp project using the instructions above.
   
 - Android: 
-  - Please refer to the "Installing KoboldCpp on Android via Termux" guide below.
+  - Please refer to the "Installing KoboldCpp on Android via Termux" guide below. For easy setup, simply install Termux and run the `android_install.sh` script, which will guide you step by step.
   
 - WSL:
   - You could, but why would you want to? The basic `make` should work without issues with build essentials. Finding appropriate libraries for GPU acceleration may be difficult.
@@ -259,6 +259,7 @@ RoPE scaling (via `--ropeconfig`) is a novel technique capable of extending the 
 The default is `--ropeconfig 1.0 10000`, 1x unscaled. There are 2 scaling modes, which can be combined if desired.  
 - Linear Scaling, set with the 'frequency scale`, the first parameter of `--ropeconfig`, e.g. for 2x linear scale, use `--ropeconfig 0.5 10000`, for 4x, use `--ropeconfig 0.25 10000`.
 - NTK-Aware Scaling, set with 'frequency base`, the second parameter of `--ropeconfig`, e.g. `--ropeconfig 1.0 32000` for approx 2x scale, or `--ropeconfig 1.0 82000` for approx 4x scale. Experiment to find optimal values. If `--ropeconfig` is not set, NTK-Aware scaling is the default, automatically set based off your `--contextsize` value.
+- You can also use `--overridenativecontext` to adjust the default "trained context" of a model, allowing automatic scaling to be done based on the new value.
 
 ### **What is mmap**  
 mmap, or memory-mapped file I/O, maps files or devices into memory. It is a method of reducing the amount of RAM needed for loading the model, as parts can be read from disk into RAM on demand. You can enable it with `--usemmap`
@@ -286,7 +287,7 @@ LoRA is an adapter model that can be applied on top of the weights of an existin
 - For image models, LoRAs are more common and widely used. Set it with `--sdlora` and adjust strength with `--sdloramult`
 
 ### **What is mmproj (Vision and Audio)**  
-`--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision/audio capabilities, to perceive and react to images or sounds you send it. KoboldCpp supports a variety of options, for quick testing of vision and audio input, Qwen-Omni is recommended, you download the [base model](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/Qwen2.5-Omni-3B-Q4_K_M.gguf?download=true) and then the [mmproj](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/mmproj-Qwen2.5-Omni-3B-Q8_0.gguf?download=true) and load both. 
+`--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision/audio capabilities, to perceive and react to images or sounds you send it. KoboldCpp supports a variety of options, for quick testing of vision and audio input, Qwen-Omni is recommended, you download the [base model](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/Qwen2.5-Omni-3B-Q4_K_M.gguf?download=true) and then the [mmproj](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/mmproj-Qwen2.5-Omni-3B-Q8_0.gguf?download=true) and load both. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files.
 
 You can get more projectors for some popular architectures [at this link](https://huggingface.co/koboldcpp/mmproj/tree/main), make sure you pick the correct projector for your architecture! (E.g. A Gemma3 12B model MUST pick the gemma3 12B mmproj gguf). Once loaded, it can be toggled by clicking on any image in Lite and selecting Multimodal Vision for AI Vision, then simply chat with the model normally and it will recognize whatever images you upload. You can adjust the maximum resolution of each image with `--visionmaxres`. To save VRAM, you can put the mmproj on the CPU instead with `--mmprojcpu ` at the cost of slower speed.
 
@@ -312,6 +313,7 @@ You can explore speculative decoding by loading a draft model. This is intended 
 
 ### **Overriding MoE models**  
 `--moeexperts` - Overwrite the number of experts to use in MoE models
+`--moecpu` - Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU, e.g. `--moecpu 999 --gpulayers 999` will keep ALL shared MoE layers on GPU while everything else is on CPU. If no value is provided, applies to all layers. This helps improve MoE speeds when partial offloading, as the heavily used shared tensors are kept on the GPU while the less used MoE ones can be kept in RAM. This can also be manually replicated with `--overridetensors` but this is a faster way to do it.
 
 ### **What is Admin mode? Can I switch models at runtime?**  
 You can switch models, settings and configs at runtime. This also allows for remote model swapping. Launch with `--admin` to enable this feature, and also provide `--admindir` containing `.kcpps` launch configs. Optionally, provide `--adminpassword` to secure admin functions. You will be able to swap between any model's config at runtime from the Admin panel in Lite. You can prepare `.kcpps` configs for different layers, backends, models, etc.
@@ -324,7 +326,7 @@ If you're using OpenWebUI or other OpenAI-compatible clients that send /v1/audio
 
 ### **What is Text To Speech?**  
 KoboldCpp supports two main text to speech options, OuteTTS and Kokoro. Parler and Dia are also supported but not recommended.
-- The recommended option is Kokoro, which is a single standalone TTS model that works very quickly with good quality. [Download it here](https://huggingface.co/koboldcpp/tts/resolve/main/Kokoro_no_espeak_Q4.gguf) and load it with `--ttsmodel`
+- The recommended option is Kokoro, which is a single standalone TTS model that works very quickly with good quality. [Download it here](https://huggingface.co/koboldcpp/tts/resolve/main/Kokoro_no_espeak_Q4.gguf) and load it with `--ttsmodel`. You can then enable narration in KoboldAI Lite, or simply generate speech with "Add File".
 - OuteTTS is another text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
   - You can also use `--ttsgpu` to load them on the GPU instead.
   - Use `--ttsthreads` to set a custom thread count used.
@@ -346,6 +348,7 @@ Shared KoboldCpp instances are inherently safe as the do not allow users to acce
   - Set a `--password` to prevent unauthorized generations
   - Set `--maxrequestsize` to limit the maximum size of incoming requests which may be exploited to overload the server
   - Set `--ratelimit` to prevent spamming by controlling how frequently each IP address can send a request
+  - Set `--genlimit` to limit the maximum allowed generation length over the API per request
 
 ### **The program just closes and nothing is shown.**  
 The program probably crashed, but the terminal closed too quickly to read the output. You should relaunch koboldcpp via the command prompt/terminal, and read the error message printed on the console. To do this, refer to the section "How to use the command line/terminal".
@@ -410,7 +413,7 @@ This can happen if the model was incorrectly converted or quantized, or corrupte
 You can use `--benchmark`, which automatically runs a benchmark with your provided settings, outputting run parameters, timing and speed information as well as testing for coherence, and exiting on completion. You can provide a filename e.g. `--benchmark result.csv` and it will write CSV formatted data appended to that file.
 
 ### **What is `--prompt`**  
-This flag can be to run KoboldCpp directly from the command line without running the server, the output of the prompt will be generated and printed into the terminal before exiting. When running with --prompt, all other console outputs are suppressed, except for that prompt's response which is piped directly to stdout. You can control the output length with --promptlimit. These 2 flags can also be combined with --benchmark, allowing benchmarking with a custom prompt and returning the response. Note that this mode is only intended for quick testing and simple usage, no sampler settings will be configurable.
+This flag can be to run KoboldCpp directly from the command line without running the server, the output of the prompt will be generated and printed into the terminal before exiting. When running with --prompt, all other console outputs are suppressed, except for that prompt's response which is piped directly to stdout. You can control the output length with --genlimit. These 2 flags can also be combined with --benchmark, allowing benchmarking with a custom prompt and returning the response. Note that this mode is only intended for quick testing and simple usage, no sampler settings will be configurable.
 
 ### **Can I chat with KoboldCpp interactively from the Command Line / Command Prompt directly?**  
 The flag `--cli` launches KoboldCpp with an interactive command line interface without running the server, allowing you to use it without a GUI, just like  llama.cpp. Simply run it with --cli to enter terminal mode, where you can chat interactively using the command line shell.
@@ -422,20 +425,22 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
   - Note: VAEs and LoRAs should be baked inside the model itself, unless you specify them with `--sdvae`,`--sdvaeauto` or `--sdlora`. FP16 is recommended.
   - Supported flags:
 ```
---sdmodel         Specify a stable diffusion model to enable image generation.
---sdthreads       Use a different number of threads for image generation if specified. 
---sdquant         If specified, loads the model quantized to save memory.
---sdclamped       If specified, limit generation steps and resolution settings for shared use. Optionally allows setting max size.
---sdclampedsoft   If specified, limit max image size to curb memory usage. Less strict than `--sdclamped`, as it limits by total resolution.
---sdlora          If specified, tries to load a Stable Diffusion LoRA model
---sdloramult      Set the LoRA multiplier
---sdvae           Set a custom VAE
---sdvaeauto       Use built in fallback VAE (TAESD)
---sdtiledvae      Adjust the automatic VAE tiling trigger for images above this size. 0 disables VAE tiling.
---sdt5xxl         For Flux and SD3, you need to load a T5-XXL language model as well. Some files bundle it with the main model.
---sdclip1         For Flux and SD3, you need to load a Clip-L model as well. Some files bundle it with the main model.
---sdclip2         For SD3, you need to load a Clip-G model as well. Some files bundle it with the main model.
---sdphotomaker    Load a Photomaker model along with another SDXL model, allowing you to do face cloning.
+--sdmodel           Specify a stable diffusion model to enable image generation.
+--sdthreads         Use a different number of threads for image generation if specified. 
+--sdquant           If specified, loads the model quantized to save memory. Accepts a parameter [0/1/2] that specifies quantization level.
+--sdclamped         If specified, limit generation steps and resolution settings for shared use. Optionally allows setting max size.
+--sdclampedsoft     If specified, limit max image size to curb memory usage. Less strict than `--sdclamped`, as it limits by total resolution.
+--sdlora            If specified, tries to load a Stable Diffusion LoRA model
+--sdloramult        Set the LoRA multiplier
+--sdvae             Set a custom VAE
+--sdvaeauto         Use built in fallback VAE (TAESD)
+--sdtiledvae        Adjust the automatic VAE tiling trigger for images above this size. 0 disables VAE tiling.
+--sdt5xxl           For Flux and SD3, you need to load a T5-XXL language model as well. Some files bundle it with the main model.
+--sdclip1           For Flux and SD3, you need to load a Clip-L model as well. Some files bundle it with the main model.
+--sdclip2           For SD3, you need to load a Clip-G model as well. Some files bundle it with the main model.
+--sdphotomaker      Load a Photomaker model along with another SDXL model, allowing you to do face cloning.
+--sdflashattention  Enables flash attention for image generation.
+--sdconvdirect      Toggles Conv direct. Generally not needed.
 ```
   - For a quick example, [here are some known working Image Generation models you can try](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
@@ -516,7 +521,7 @@ This option controls the AI's usage of the End-Of-Stream Token, a special token 
 This option allows the placeholder tags `{{user}}` `{{char}}` `{{[INPUT]}}` and `{{[OUTPUT]}}` to be used by character card or scenario authors, which will be dynamically replaced with the correct value on runtime. For example, `{{char}}` will get replaced with the chatbot's selected nickname.
 
 ### **Thinking Tags**  
-In some modern reasoning models like Deepseek R1, the model performs a chain-of-thought process that outputs thinking steps before deriving a final answer. In Settings > Tokens > Thinking, you can specify regex to handle output from reasoning models, to hide, remove, or ignore the Chain-Of-Thought tags like `<think>`.
+In some modern reasoning models like Deepseek R1, the model performs a chain-of-thought process that outputs thinking steps before deriving a final answer. In Settings > Tokens > Thinking, you can specify regex to handle output from reasoning models, to hide, remove, or ignore the Chain-Of-Thought tags like `<think>`. It's easiest to toggle thinking by changing the Instruct tags in the Settings Presets panel.
 
 ### **Persist Autosave Session**  
 This option autosaves your story and settings, which will be restored the next time you start KoboldCpp again. However, to avoid data loss you are still recommended to manually export your saved story .json files from time to time.
