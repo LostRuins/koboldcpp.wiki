@@ -913,9 +913,15 @@ Administration Commands:
 
 # Step-by-Step Guides
 
-This section provides step by step guides on common features of KoboldCpp.
+This section provides step by step guides on using common features of KoboldCpp.
 
-## Chatting with Qwen-Omni
+## Multimodal Chatting with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
+
+## Image Generation with Dreamshaper and Deliberate (Image Generation)
+
+## Creating narrations with Kokoro (Text-To-Speech)
+
+## Speech recognition and voice input with Whisper (Speech-To-Text)
 
 Coming soon
 
