@@ -642,8 +642,8 @@ You can try `--nocertify` mode which allows you to disable SSL certificate check
 ### **What is SillyTavern? What is Pygmalion? What is Agnaistic? How do I use them?**  
 SillyTavern and Agnaistic are third-party frontend user interfaces that specialize in interaction with chat/roleplay with AI characters. They include support for KoboldCpp as a backend, via the KoboldAI API. Pygmalion is a community that focuses on using AI for chat, they also have created their own finetuned chat model. In the 'Other established resources' references below you can find documentation for using Pygmalion and SillyTavern together with KoboldCpp.
 
-### **How can I use the Kobold API? Is there an API reference? How does the KoboldCpp API differ from the KoboldAI United API?**  
-The KoboldAI web API is the interface which downstream applications can communicate with KoboldCpp. The full KoboldCpp API reference can be found at https://lite.koboldai.net/koboldcpp_api as well as within the program by visiting `http://localhost:5001/api`. 
+### **How can I use the Kobold API? Is there an API reference or API documentation? How does the KoboldCpp API differ from the KoboldAI United API?**  
+The KoboldAI web API is the interface which downstream applications can communicate with KoboldCpp. The full KoboldCpp Swagger API reference can be found at https://lite.koboldai.net/koboldcpp_api as well as within the program by visiting `http://localhost:5001/api`. 
 - In general, the most important endpoint is `/api/v1/generate`, which is the endpoint used to send prompts and receive responses from the AI. 
 - Other useful endpoints are `/api/v1/model`, `/api/v1/config/max_length` and `/api/v1/config/max_context_length`
 - In addition, KoboldCpp also implements a few additional endpoints not found in the original KoboldAI API, these include 
@@ -915,13 +915,21 @@ Administration Commands:
 
 This section provides step by step guides on using common features of KoboldCpp.
 
-## Multimodal Chatting with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
+## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
+
+## Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
 
 ## Image Generation with Dreamshaper and Deliberate (Image Generation)
 
-## Creating narrations with Kokoro (Text-To-Speech)
+## Creating narrations with Kokoro (Text-To-Speech, Narration)
 
-## Speech recognition and voice input with Whisper (Speech-To-Text)
+## Speech recognition and voice input with Whisper (Speech-To-Text, Audio Transcriptions)
+
+## Vibe coding a HTML webpage
+
+## Chatting with a Tavern AI Character Card
+
+## Co-writing a novel with the AI
 
 Coming soon
 
