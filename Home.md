@@ -375,7 +375,7 @@ This is likely due to the context or scratch buffer size being insufficient for 
 Windows 7 is not a recommended OS to use for KoboldCpp. If you still want to use it, you must use one of the fallback "Old CPU" modes, e.g. `--noavx2` or "Failsafe Mode" with `--failsafe` for it to work correctly, but it will be slow. You are recommended to upgrade your OS to Windows 10.
 
 ### **I have issues with the GUI launcher**  
-The GUI launcher uses Python TKinter, so ensure that works correctly on your system. For self setups, you might need to install the `customtkinter` package. On linux, you might need to install Zenity or YAD for a better file picker UI. 
+The GUI launcher uses Python TKinter, so ensure that works correctly on your system. For self setups, you might need to install the `customtkinter` package. On Linux, you might need to install Zenity or YAD for a better file picker UI. On Linux with Wayland, you will encounter issues with fractional scaling above 100%, please disable it in your Linux graphics settings.
 
 ### **I have issues with the Web Browser launching**  
 KoboldCpp can be configured to open a web browser window after loading, from the GUI or by settings `--launch`. If this fails, simply open any browser to `http://localhost:5001` by default instead. Launching a web browser on Linux may require `xdg-open` to be installed on the system.
