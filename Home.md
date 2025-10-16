@@ -918,6 +918,29 @@ This section provides step by step guides on using common features of KoboldCpp.
 ## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
 
 ## Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
+In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to process vision and audio content. This demo will require at least 8GB RAM and 5GB disk space, and is ideal for beginners or those with low spec devices.
+1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
+2. Get both the [Qwen 2.5 Omni 3B model](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/Qwen2.5-Omni-3B-Q4_K_M.gguf), as well as the [Mmproj multimodal projector](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/mmproj-Qwen2.5-Omni-3B-Q8_0.gguf)
+3. Launch KoboldCpp GUI Launcher, and go to the Loaded Files tab. Load the base GGUF model into "**Text Model**" and the mmproj GGUF into "**MMProj File**". You can adjust the backend or layers next time, but for newbies it's fine to leave all other settings as default, and click **Launch**.  
+<img width="500" height="528" alt="image" src="https://github.com/user-attachments/assets/0c5a14ff-ac48-43a8-962b-4b4fb9e35e66" />  
+
+4. KoboldCpp will begin loading. When done, it will launch a KoboldAI Lite browser window to [http://localhost:5001](http://localhost:5001). You may pick whichever theme you like - use Corpo for a ChatGPT feel, Aesthetic for a customizable chatbot style, or Classic for a simple and clean UI. You can always change it in the settings later. For now, I will show it on Classic theme.  
+<img width="300" height="214" alt="image" src="https://github.com/user-attachments/assets/74b381f6-4861-4016-8fc3-9ce15274119d" />  
+
+5. Let's verify the model is loaded and working. Send a simple message by typing in the input box "Who are you?", send it, and the AI should reply. Now you have a basic AI assistant which you can chat anything with!  
+<img width="400" height="254" alt="image" src="https://github.com/user-attachments/assets/9bedf37e-00da-45f6-ae1d-db35a3373d40" />  
+
+6. Now let's give the AI something to see. Let's use the [Lena test image, which you can get here](https://upload.wikimedia.org/wikipedia/en/7/7d/Lenna_%28test_image%29.png). Save it to your PC, go back to KoboldAI Lite, and click "**Add File**" to insert the image. _TIP: You can also use the clipboard or copy and paste the image directly into the text inputbox!_  
+<img width="363" height="43" alt="image" src="https://github.com/user-attachments/assets/838d235d-d313-4cbc-bed6-ac92c0e93e4a" /><br>
+<img width="425" height="429" alt="image" src="https://github.com/user-attachments/assets/ace3ed52-41dd-482e-962a-365f26ef47d5" />
+
+7. If correctly loaded, the image should appear with an "Eye" icon which means vision is enabled for it. Now you can ask the AI anything about the image!    
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/9a18d077-ec53-486b-a03e-98dccf7cad6c" />
+
+8. Using the same method, you can also give the AI audio to listen to. [You can get a test sound file here](https://upload.wikimedia.org/wikipedia/commons/0/01/Hello%2C_everyone%21.ogg). Use "**Add File**" to insert it in the same manner, a clip with a ear icon will appear indicating Audio Recognition is being used, then you can talk to the AI about it.  
+<img width="589" height="221" alt="image" src="https://github.com/user-attachments/assets/88a1495d-9fac-4f0f-87a3-c94946de4400" />
+
+9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds, you are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
 
 ## Image Generation with Dreamshaper and Deliberate (Image Generation)
 
