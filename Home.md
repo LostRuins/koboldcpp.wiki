@@ -940,7 +940,7 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 8. Using the same method, you can also give the AI audio to listen to. [You can get a test sound file here](https://upload.wikimedia.org/wikipedia/commons/0/01/Hello%2C_everyone%21.ogg). Use "**Add File**" to insert it in the same manner, a clip with a ear icon will appear indicating Audio Recognition is being used, then you can talk to the AI about it.  
 <img width="589" height="221" alt="image" src="https://github.com/user-attachments/assets/88a1495d-9fac-4f0f-87a3-c94946de4400" />
 
-9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds, you are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
+9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files. You are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
 
 ## Image Generation with Dreamshaper and Deliberate (Image Generation)
 
