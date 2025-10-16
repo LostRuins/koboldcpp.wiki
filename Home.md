@@ -948,7 +948,13 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 
 ## Speech recognition and voice input with Whisper (Speech-To-Text, Audio Transcriptions)
 
-## Vibe coding a HTML webpage
+## Vibe coding a HTML webpage  
+In this guide, we will be using the Gemma3 12B or 4B model to assist us with Vibe Coding a simple HTML webpage. This demo is ideal for beginners starting with KoboldCpp.
+1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
+2. You have a choice on which model to use. 
+  - For Low-Spec devices or those running on CPU only, use [Gemma3-4B-Instruct](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf)
+  - For those with a better GPU, use [Gemma3-12B-Instruct](https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf)
+3. Launch KoboldCpp GUI Launcher, and select the model you downloaded into the **Text Model** field, and click **Launch**.  
 
 ## Chatting with a Tavern AI Character Card
 
