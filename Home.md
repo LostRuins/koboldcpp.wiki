@@ -974,7 +974,7 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 
 9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files. You are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
 
-## Image Generation with Dreamshaper and Deliberate (Image Generation)
+## Image Generation with Dreamshaper and Deliberate (Image Generation, Stable Diffusion)
 
 ## Creating narrations with Kokoro (Text-To-Speech, Narration)
 
@@ -983,8 +983,6 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 ## Chatting with a Tavern AI Character Card
 
 ## Co-writing a novel with the AI
-
-## Generating AI images with Stable Diffusion PicX Real
 
 Coming soon
 
