@@ -981,7 +981,8 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 ## Image Generation with PicX Real (Image Generation, Stable Diffusion)
 KoboldCpp supports generating images using common image generation models such as Stable Diffusion, SDXL, Flux, Chroma, Kontext, Qwen Image and even video generation with WAN. For a beginner, let's start off with a simple all-in-one model. In future, more advanced models can come in multiple parts and require multiple files to work, but for now we shall use a Stable Diffusion 1.5 based model called **PicX Real**. 
 1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
-2. Download the ["PicX Real" which you can find here](https://huggingface.co/fp16-guy/PicX_real/resolve/main/picX_real.safetensors) image generator model. Go to the "**Image Gen**" tab and pick the image gen model we downloaded. If you have very little VRAM, you can set the "Compress Weights" to q4 or q8, which will quantize the weights to take less space. **Launch** when ready. _TIP: It's possible to use **both an Image Generation model and a Text Generation model** together if you have enough memory to load them both._  
+2. Download the ["PicX Real" image gen model which you can find here](https://huggingface.co/fp16-guy/PicX_real/resolve/main/picX_real.safetensors). Go to the "**Image Gen**" tab and pick the image gen model we downloaded. If you have very little VRAM, you can set the "Compress Weights" to q4 or q8, which will quantize the weights to take less space. **Launch** when ready.  
+_TIP: It's possible to use **both an Image Generation model and a Text Generation model** together if you have enough memory to load them both._  
 <img width="500" height="446" alt="image" src="https://github.com/user-attachments/assets/4ea56e91-8981-4915-b11d-1ded5e0c558d" />  
 
 3. You can generate images in KoboldAI Lite (along with your chats) or standalone using the bundled Stable UI (SDUI). I will show both methods.
@@ -996,7 +997,7 @@ KoboldCpp supports generating images using common image generation models such a
 7. Next, we will try Stable UI (SDUI). You can launch it at [http://localhost:5001/sdui](http://localhost:5001/sdui). The UI should be very similar to software like Forge or Automatic1111, simply type in your prompt, adjust settings, and generate. 
 <img width="600" height="349" alt="image" src="https://github.com/user-attachments/assets/6bbf6968-d4a5-4fd1-9821-9096298416dd" />
 
-8. When using more advanced models, make sure you have all the required component models! A common one is the T5 text encoder, or custom Clip models and VAEs. 
+8. When using more advanced models, make sure you have all the required component models! A common one is the T5 text encoder, or custom Clip models and VAEs. In general, only SD1.5 and SDXL models come all-in-one, everything else will require multiple models.
 
 ## Creating narrations with Kokoro (Text-To-Speech, Narration)
 
