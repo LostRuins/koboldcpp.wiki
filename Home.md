@@ -14,7 +14,7 @@ Generally, **all up-to-date GGUF models are supported**. Note that there are **t
 - The best place to get GGUF text models is **Huggingface**. For image models, **CivitAI** has a good selection. Here are some to get you started.
   - A quick and easy text model to start with is [L3-8B-Stheno-v3.2](https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q4_K_S.gguf) (smaller and weaker) or [Tiefighter 13B](https://huggingface.co/KoboldAI/LLaMA2-13B-Tiefighter-GGUF/resolve/main/LLaMA2-13B-Tiefighter.Q4_K_S.gguf) (old but very versatile model) or [Gemma-3-27B Abliterated](https://huggingface.co/mlabonne/gemma-3-27b-it-abliterated-GGUF/resolve/main/gemma-3-27b-it-abliterated.q4_k_m.gguf) (largest and most powerful).
   - Other good text generation models to try are [Fimbulvetr-11B-v2](https://huggingface.co/mradermacher/Fimbulvetr-11B-v2-GGUF/resolve/main/Fimbulvetr-11B-v2.Q4_K_S.gguf), as well as [Llama3.1-8B-Abliterated](https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf), and [Beepo 22B](https://huggingface.co/concedo/Beepo-22B-GGUF/resolve/main/Beepo-22B-Q4_K_S.gguf)  (large decent uncensored model). If you just want the smallest model to test (or for mobile users and old PCs), you can use [Gemma3-1B](https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf) or [Gemma3-4B](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf?download=true)
-  - Image Generation: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) or [Deliberate V2](https://huggingface.co/Yntec/Deliberate2/resolve/main/Deliberate_v2.safetensors) or [Dreamshaper SDXL](https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/main/DreamShaperXL_Turbo_v2_1.safetensors)
+  - Image Generation: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) or [Deliberate V2](https://huggingface.co/Yntec/Deliberate2/resolve/main/Deliberate_v2.safetensors), [PicX Real](https://huggingface.co/fp16-guy/PicX_real/resolve/main/picX_real.safetensors) or [Dreamshaper SDXL](https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/main/DreamShaperXL_Turbo_v2_1.safetensors)
   - Image Recognition MMproj: [Pick the correct one for your model architecture here](https://huggingface.co/koboldcpp/mmproj/tree/main)
   - Speech Recognition: [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
   - Text-To-Speech: [TTS models for Narration](https://huggingface.co/koboldcpp/tts/tree/main)
@@ -697,7 +697,7 @@ options:
   --config [filename]   Load settings from a .kcpps file. Other arguments will be ignored
   --threads [threads], -t [threads]
                         Use a custom number of threads if specified. Otherwise, uses an amount based on CPU cores
-  --usecuda [[lowvram|normal] [main GPU ID] [mmq|nommq] [rowsplit] ...], --usecublas [[lowvram|normal] [main GPU ID] [mmq|nommq] [rowsplit] ...], --usehipblas [[lowvram|normal] [main GPU ID] [mmq|nommq] [rowsplit] ...]
+  --usecuda [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usecublas [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usehipblas [[main GPU ID] [mmq|nommq] [rowsplit] ...]
                         Use CUDA for GPU Acceleration. Requires CUDA. Enter a number afterwards to select and use 1 GPU. Leaving no number will use   
                         all GPUs.
   --usevulkan [[Device IDs] ...]
@@ -721,11 +721,11 @@ Advanced Commands:
   --analyze [filename]  Reads the metadata, weight types and tensor names in any GGUF file.
   --maingpu [Device ID], --main-gpu [Device ID], -mg [Device ID]
                         Only used in a multi-gpu setup. Sets the index of the main GPU that will be used.
-  --blasbatchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batch-size {-1,16,32,64,128,256,512,1024,2048,4096}, -b {-1,16,32,64,128,256,512,1024,2048,4096}
-                        Sets the batch size used in BLAS processing (default 512). Setting it to -1 disables BLAS mode, but keeps other benefits      
-                        like GPU offload.
-  --blasthreads [threads], --threads-batch [threads]
-                        Use a different number of threads during BLAS if specified. Otherwise, has the same value as --threads
+  --blasbatchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batch-size {-1,16,32,64,128,256,512,1024,2048,4096}, -b {-1,16,32,64,128,256,512,1024,2048,4096}
+                        Sets the batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other
+                        benefits like GPU offload.
+  --blasthreads [threads], --batchthreads [threads], --threadsbatch [threads], --threads-batch [threads]
+                        Use a different number of threads during batching if specified. Otherwise, has the same value as --threads
   --lora [lora_filename] [[lora_filename] ...]
                         GGUF models only, applies a lora file on top of model.
   --loramult [amount]   Multiplier for the Text LORA model to be applied.
@@ -800,6 +800,8 @@ Advanced Commands:
                         Select an optional ChatCompletions Adapter JSON file to force custom instruct tags.
   --flashattention, --flash-attn, -fa
                         Enables flash attention.
+  --lowvram, -nkvo, --no-kv-offload
+                        If supported by the backend, do not offload KV to GPU (lowvram mode). Not recommended, will be slow.
   --quantkv [quantization level 0/1/2]
                         Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4. Requires Flash Attention for full effect, otherwise only K       
                         cache is quantized.
@@ -878,6 +880,8 @@ Image Generation Commands:
                         Multiplier for the image LORA model to be applied.
   --sdtiledvae [maxres]
                         Adjust the automatic VAE tiling trigger for images above this size. 0 disables vae tiling.
+  --sdgendefaults {"parameter":"value",...}
+                        Sets default parameters for image generation, as a JSON string.
 
 Whisper Transcription Commands:
   --whispermodel [filename]
@@ -974,7 +978,25 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 
 9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files. You are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
 
-## Image Generation with Dreamshaper and Deliberate (Image Generation, Stable Diffusion)
+## Image Generation with PicX Real (Image Generation, Stable Diffusion)
+KoboldCpp supports generating images using common image generation models such as Stable Diffusion, SDXL, Flux, Chroma, Kontext, Qwen Image and even video generation with WAN. For a beginner, let's start off with a simple all-in-one model. In future, more advanced models can come in multiple parts and require multiple files to work, but for now we shall use a Stable Diffusion 1.5 based model called **PicX Real**. 
+1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
+2. Download the ["PicX Real" which you can find here](https://huggingface.co/fp16-guy/PicX_real/resolve/main/picX_real.safetensors) image generator model. Go to the "**Image Gen**" tab and pick the image gen model we downloaded. If you have very little VRAM, you can set the "Compress Weights" to q4 or q8, which will quantize the weights to take less space. **Launch** when ready. _TIP: It's possible to use **both an Image Generation model and a Text Generation model** together if you have enough memory to load them both._  
+<img width="500" height="446" alt="image" src="https://github.com/user-attachments/assets/4ea56e91-8981-4915-b11d-1ded5e0c558d" />  
+
+3. You can generate images in KoboldAI Lite (along with your chats) or standalone using the bundled Stable UI (SDUI). I will show both methods.
+4. For KoboldAI Lite, let's do classic mode. Once KoboldCpp is launched, open a browser to [http://localhost:5001](http://localhost:5001). Simply press the "**Add File**" button, and select "**Generate Image (From Prompt)**"  
+<img width="392" height="302" alt="image" src="https://github.com/user-attachments/assets/854c8a45-90a8-4d56-b9df-fa77c2b17fd3" />  
+
+5. Type in a prompt "Cat wearing a hat" and press OK. The image will start generating. Once it's done, it should appear in the UI!  
+<img width="400" height="260" alt="image" src="https://github.com/user-attachments/assets/9245f83b-cbb4-4121-b480-0de1162a6040" />
+
+6. If you have a text generation model loaded, you can also generate text along with your images, and images with your text. For example, you could write a story, then click "Generate Image (Automatic)" and it would make an image to fit your story or chat session!
+
+7. Next, we will try Stable UI (SDUI). You can launch it at [http://localhost:5001/sdui](http://localhost:5001/sdui). The UI should be very similar to software like Forge or Automatic1111, simply type in your prompt, adjust settings, and generate. 
+<img width="600" height="349" alt="image" src="https://github.com/user-attachments/assets/6bbf6968-d4a5-4fd1-9821-9096298416dd" />
+
+8. When using more advanced models, make sure you have all the required component models! A common one is the T5 text encoder, or custom Clip models and VAEs. 
 
 ## Creating narrations with Kokoro (Text-To-Speech, Narration)
 
