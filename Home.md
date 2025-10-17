@@ -954,11 +954,26 @@ In this guide, we will be using the Gemma3 12B or 4B model to assist us with Vib
 2. You have a choice on which model to use. 
   - For Low-Spec devices or those running on CPU only, use [Gemma3-4B-Instruct](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf)
   - For those with a better GPU, use [Gemma3-12B-Instruct](https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf)
-3. Launch KoboldCpp GUI Launcher, and select the model you downloaded into the **Text Model** field, and click **Launch**.  
+3. Launch KoboldCpp GUI Launcher, and select the model you downloaded into the **Text Model** field, and click **Launch**. For this demo, I will use Gemma3-12B.  You can adjust the backend or layers next time, but for newbies it's fine to leave all other settings as default, and click **Launch**. 
+<img width="500" height="326" alt="image" src="https://github.com/user-attachments/assets/e7775f87-3e9f-42d9-9678-894af99f8329" />  
+
+4. KoboldCpp will begin loading. When done, it will launch a KoboldAI Lite browser window to [http://localhost:5001](http://localhost:5001). You may pick whichever theme you like - use Corpo for a ChatGPT feel, Aesthetic for a customizable chatbot style, or Classic for a simple and clean UI. You can always change it in the settings later. For now, I will show it on Corpo UI theme.  
+<img width="300" height="214" alt="image" src="https://github.com/user-attachments/assets/74b381f6-4861-4016-8fc3-9ce15274119d" />  
+
+5. Once the AI is loaded, you can send it a message with your request. Here, I will ask the AI `Please give me the HTML code to a simple promotional page for my rock band "The Kobolds"`, then click the arrow to send the message. The AI will begin to generate.  
+<img width="600" height="597" alt="image" src="https://github.com/user-attachments/assets/f61c6c3c-64a8-4cbb-873b-8b2ef35d6f43" />  
+
+6. Sometimes, the reply is very long. **If the AI has not finished the response, click the arrow submit button to continue the incomplete message**. TIP: If you want to make the AI permit longer replies, you can adjust the "**Max Output**" slider in settings.
+
+7. Once the response is done and you are satisfied, click the **Copy To Clipboard** button 📋 on the top right corner of the generated code. Or, you can just select all the code in the box. Open Notepad, paste it inside and save it as a new HTML file such as *demo.html*, and you can open it in a browser!
+<img width="600" height="638" alt="image" src="https://github.com/user-attachments/assets/1d57fe99-6519-432e-a872-e6b9d171f09c" />
+
 
 ## Chatting with a Tavern AI Character Card
 
 ## Co-writing a novel with the AI
+
+## Generating AI images with Stable Diffusion PicX Real
 
 Coming soon
 
