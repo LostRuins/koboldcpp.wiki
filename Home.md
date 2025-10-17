@@ -916,6 +916,38 @@ Administration Commands:
 This section provides step by step guides on using common features of KoboldCpp.
 
 ## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
+In this guide, we will be using the Gemma3 12B or 4B model as an AI Assistant for a ChatGPT replacement. This demo is ideal for beginners starting with KoboldCpp.
+1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
+2. You have a choice on which model to use. 
+  - For Low-Spec devices or those running on CPU only, use [Gemma3-4B-Instruct](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf)
+  - For those with a better GPU, use [Gemma3-12B-Instruct](https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf)
+3. Launch KoboldCpp GUI Launcher, and select the model you downloaded into the **Text Model** field, and click **Launch**. For this demo, I will use Gemma3-12B.  You can adjust the backend or layers next time, but for newbies it's fine to leave all other settings as default, and click **Launch**. 
+<img width="500" height="326" alt="image" src="https://github.com/user-attachments/assets/e7775f87-3e9f-42d9-9678-894af99f8329" />  
+
+4. KoboldCpp will begin loading. When done, it will launch a KoboldAI Lite browser window to [http://localhost:5001](http://localhost:5001). You may pick whichever theme you like - use Corpo for a ChatGPT feel, Aesthetic for a customizable chatbot style, or Classic for a simple and clean UI. You can always change it in the settings later. For now, I will show it on Corpo UI theme.  
+<img width="300" height="214" alt="image" src="https://github.com/user-attachments/assets/74b381f6-4861-4016-8fc3-9ce15274119d" />  
+
+5. Once the AI is loaded, we can set a system prompt or memory message. This defines the AI's behavior and allows you to control it's personality. You can set this in 2 places, **System Prompt** in settings (which persists when you start a new session) or **Context Memory** which will be cleared when you start a new session. For now, let's put it in "**Memory**", which you can access with the **Context** button in Classic UI, or in the **(+)** panel in Corpo UI.
+<img width="403" height="329" alt="image" src="https://github.com/user-attachments/assets/3270758c-8da9-48e8-9b3f-e86f4b02776b" />
+
+6. Click "Add Instruction" in the Memory field, enter some instructions for the AI, e.g. "You are a funny robot named BobBot. Always respond with a lot of jokes." 
+<img width="261" height="204" alt="image" src="https://github.com/user-attachments/assets/2645e2c9-fbfb-45b2-8e0b-263a86dff71e" />
+
+6. Now you can send it a message with your request or simply chat with the AI. You can easily undo, redo or edit any part of past responses, or send follow up messages.
+<img width="611" height="340" alt="image" src="https://github.com/user-attachments/assets/8d5dfaee-02f5-40f5-abea-fd2564682317" />
+
+
+## Vibe coding a HTML webpage  
+In this guide, we will be using the Gemma3 12B or 4B model to assist us with Vibe Coding a simple HTML webpage. This guide picks up from the previous guide, so if you need help setting up KoboldCpp, please follow steps 1 to 4 in the [previous section](https://github.com/LostRuins/koboldcpp/wiki#basic-text-model-usage-for-chatgpt-refugees-text-generation-system-prompts-memory).
+
+1. Once the AI is loaded, you can send it a message with your request. Here, I will ask the AI `Please give me the HTML code to a simple promotional page for my rock band "The Kobolds"`, then click the arrow to send the message. The AI will begin to generate.  
+<img width="600" height="597" alt="image" src="https://github.com/user-attachments/assets/f61c6c3c-64a8-4cbb-873b-8b2ef35d6f43" />  
+
+2. Sometimes, the reply is very long. **If the AI has not finished the response, click the arrow submit button to continue the incomplete message**. TIP: If you want to make the AI permit longer replies, you can adjust the "**Max Output**" slider in settings.
+
+3. Once the response is done and you are satisfied, click the **Copy To Clipboard** button 📋 on the top right corner of the generated code. Or, you can just select all the code in the box. Open Notepad, paste it inside and save it as a new HTML file such as *demo.html*, and you can open it in a browser!
+<img width="600" height="638" alt="image" src="https://github.com/user-attachments/assets/1d57fe99-6519-432e-a872-e6b9d171f09c" />
+
 
 ## Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
 In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to process vision and audio content. This demo will require at least 8GB RAM and 5GB disk space, and is ideal for beginners or those with low spec devices.
@@ -947,27 +979,6 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 ## Creating narrations with Kokoro (Text-To-Speech, Narration)
 
 ## Speech recognition and voice input with Whisper (Speech-To-Text, Audio Transcriptions)
-
-## Vibe coding a HTML webpage  
-In this guide, we will be using the Gemma3 12B or 4B model to assist us with Vibe Coding a simple HTML webpage. This demo is ideal for beginners starting with KoboldCpp.
-1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
-2. You have a choice on which model to use. 
-  - For Low-Spec devices or those running on CPU only, use [Gemma3-4B-Instruct](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf)
-  - For those with a better GPU, use [Gemma3-12B-Instruct](https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf)
-3. Launch KoboldCpp GUI Launcher, and select the model you downloaded into the **Text Model** field, and click **Launch**. For this demo, I will use Gemma3-12B.  You can adjust the backend or layers next time, but for newbies it's fine to leave all other settings as default, and click **Launch**. 
-<img width="500" height="326" alt="image" src="https://github.com/user-attachments/assets/e7775f87-3e9f-42d9-9678-894af99f8329" />  
-
-4. KoboldCpp will begin loading. When done, it will launch a KoboldAI Lite browser window to [http://localhost:5001](http://localhost:5001). You may pick whichever theme you like - use Corpo for a ChatGPT feel, Aesthetic for a customizable chatbot style, or Classic for a simple and clean UI. You can always change it in the settings later. For now, I will show it on Corpo UI theme.  
-<img width="300" height="214" alt="image" src="https://github.com/user-attachments/assets/74b381f6-4861-4016-8fc3-9ce15274119d" />  
-
-5. Once the AI is loaded, you can send it a message with your request. Here, I will ask the AI `Please give me the HTML code to a simple promotional page for my rock band "The Kobolds"`, then click the arrow to send the message. The AI will begin to generate.  
-<img width="600" height="597" alt="image" src="https://github.com/user-attachments/assets/f61c6c3c-64a8-4cbb-873b-8b2ef35d6f43" />  
-
-6. Sometimes, the reply is very long. **If the AI has not finished the response, click the arrow submit button to continue the incomplete message**. TIP: If you want to make the AI permit longer replies, you can adjust the "**Max Output**" slider in settings.
-
-7. Once the response is done and you are satisfied, click the **Copy To Clipboard** button 📋 on the top right corner of the generated code. Or, you can just select all the code in the box. Open Notepad, paste it inside and save it as a new HTML file such as *demo.html*, and you can open it in a browser!
-<img width="600" height="638" alt="image" src="https://github.com/user-attachments/assets/1d57fe99-6519-432e-a872-e6b9d171f09c" />
-
 
 ## Chatting with a Tavern AI Character Card
 
