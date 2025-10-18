@@ -1020,7 +1020,7 @@ KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as c
 <img width="550" height="258" alt="image" src="https://github.com/user-attachments/assets/f0bab9e2-def8-472a-a72e-06173583ff2c" />
 <img width="300" height="187" alt="image" src="https://github.com/user-attachments/assets/a896d0f7-2083-431e-b029-ba09f532b0d8" />
 
-4.If you like, you can set your Chat Persona name in **Settings > Your Name**. I will name myself "**Charles**". Also, feel free to adjust UI styles under **Aesthetic **settings.
+4. If you like, you can set your Chat Persona name in **Settings > Your Name**. I will name myself "**Charles**". Also, feel free to adjust UI styles under **Aesthetic **settings.  
 <img width="400" height="182" alt="image" src="https://github.com/user-attachments/assets/accb22f5-3e46-44e9-924e-e8bf255f1904" />
 
 5. You can begin chatting with the AI! Most character cards are already fully configured and work well out of the box.  
