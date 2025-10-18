@@ -918,6 +918,11 @@ Administration Commands:
 # Step-by-Step Guides
 
 This section provides step by step guides on using common features of KoboldCpp.
+- [Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)](https://github.com/LostRuins/koboldcpp/wiki#basic-text-model-usage-for-chatgpt-refugees-text-generation-system-prompts-memory)
+- [Vibe coding a HTML webpage](https://github.com/LostRuins/koboldcpp/wiki#vibe-coding-a-html-webpage)
+- [Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)](https://github.com/LostRuins/koboldcpp/wiki#multimodal-usage-with-qwen-omni-text-generation-vision-recognition-audio-recogition)
+- [Image Generation with PicX Real (Image Generation, Stable Diffusion)](https://github.com/LostRuins/koboldcpp/wiki#image-generation-with-picx-real-image-generation-stable-diffusion)
+- [Chatting with a Tavern AI Character Card](https://github.com/LostRuins/koboldcpp/wiki#chatting-with-a-tavern-ai-character-card)
 
 ## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
 In this guide, we will be using the Gemma3 12B or 4B model as an AI Assistant for a ChatGPT replacement. This demo is ideal for beginners starting with KoboldCpp.
@@ -1004,6 +1009,25 @@ _TIP: It's possible to use **both an Image Generation model and a Text Generatio
 ## Speech recognition and voice input with Whisper (Speech-To-Text, Audio Transcriptions)
 
 ## Chatting with a Tavern AI Character Card
+KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as coding and adventure games. However, one very popular use case is doing **Roleplays with Chatbots**. In this guide we will setup a simple chatbot persona and have a conversation with it. This guide picks up from the previous guide, so if you need help setting up KoboldCpp, please follow steps 1 to 4 in the [previous section](https://github.com/LostRuins/koboldcpp/wiki#basic-text-model-usage-for-chatgpt-refugees-text-generation-system-prompts-memory).
+
+1. The most popular way chatbots are shared is via **SillyTavern Character Cards**. These are self-contained files that describe the personality, behavior and mannerisms of an AI character during roleplay, and can provide an immersive and colorful experience. You can get character cards from many sites such as [chub.ai](https://chub.ai), [aicharactercards.com](https://aicharactercards.com) and more. KoboldAI Lite also supports importing characters directly from these sites, or any compatible SillyTavern AI Character Card. 
+
+2. For this demo, we'll use the **Lara Lightland character**, who is a scientist working on portals. [You can get the card here](https://chub.ai/characters/shaolan98/lara-lightland), or save it directly off this page (Right Click + Save As): 
+<img width="200" height="300" alt="main_lara-lightland_spec_v2" src="https://github.com/user-attachments/assets/96d567c8-541e-4088-96bc-f72ac40da0c9" />  
+
+3. Once the AI is loaded, we will use the Aesthetic UI theme. Then, click **Save/Load > Open File** and navigate to your downloaded character card, and import it. When importing, you will be given a choice to use Chat or Instruct mode, the best choice is dependent on the model, but for this demo let's use Chat mode.  
+<img width="550" height="258" alt="image" src="https://github.com/user-attachments/assets/f0bab9e2-def8-472a-a72e-06173583ff2c" />
+<img width="300" height="187" alt="image" src="https://github.com/user-attachments/assets/a896d0f7-2083-431e-b029-ba09f532b0d8" />
+
+4.If you like, you can set your Chat Persona name in **Settings > Your Name**. I will name myself "**Charles**". Also, feel free to adjust UI styles under **Aesthetic **settings.
+<img width="400" height="182" alt="image" src="https://github.com/user-attachments/assets/accb22f5-3e46-44e9-924e-e8bf255f1904" />
+
+5. You can begin chatting with the AI! Most character cards are already fully configured and work well out of the box.  
+<img width="600" height="560" alt="image" src="https://github.com/user-attachments/assets/9f22580c-1f17-4c12-a66b-55e3dea845fb" />
+
+6. If you need to adjust or edit the card, you can do so in "**Memory**" section, which you can access with the **Context** button in Classic UI, or in the **(+)** panel in Corpo UI.
+<img width="403" height="329" alt="image" src="https://github.com/user-attachments/assets/3270758c-8da9-48e8-9b3f-e86f4b02776b" />
 
 ## Co-writing a novel with the AI
 
