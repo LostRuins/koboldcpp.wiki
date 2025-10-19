@@ -1031,7 +1031,9 @@ KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as c
 
 ## Co-writing a novel with the AI
 
-Coming soon
+## Using the KoboldCpp and OpenAI Compatible API via a python script
+
+More Guides Coming soon
 
 ---
 
