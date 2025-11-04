@@ -643,7 +643,8 @@ You can try `--nocertify` mode which allows you to disable SSL certificate check
 SillyTavern and Agnaistic are third-party frontend user interfaces that specialize in interaction with chat/roleplay with AI characters. They include support for KoboldCpp as a backend, via the KoboldAI API. Pygmalion is a community that focuses on using AI for chat, they also have created their own finetuned chat model. In the 'Other established resources' references below you can find documentation for using Pygmalion and SillyTavern together with KoboldCpp.
 
 ### **How can I use the Kobold API? Is there an API reference or API documentation? How does the KoboldCpp API differ from the KoboldAI United API?**  
-The KoboldAI web API is the interface which downstream applications can communicate with KoboldCpp. The full KoboldCpp Swagger API reference can be found at https://lite.koboldai.net/koboldcpp_api as well as within the program by visiting `http://localhost:5001/api`. 
+The KoboldAI web API is the interface which downstream applications can communicate with KoboldCpp. The full KoboldCpp Swagger API reference can be found at [https://lite.koboldai.net/koboldcpp_api](https://lite.koboldai.net/koboldcpp_api) as well as within the program by visiting `http://localhost:5001/api`. 
+- For a simple python example, [check out this script which uses the KoboldCpp API](https://github.com/LostRuins/koboldcpp/blob/concedo/examples/api_example.py).
 - In general, the most important endpoint is `/api/v1/generate`, which is the endpoint used to send prompts and receive responses from the AI. 
 - Other useful endpoints are `/api/v1/model`, `/api/v1/config/max_length` and `/api/v1/config/max_context_length`
 - In addition, KoboldCpp also implements a few additional endpoints not found in the original KoboldAI API, these include 
@@ -654,9 +655,10 @@ The KoboldAI web API is the interface which downstream applications can communic
   - `/api/extra/generate/check` to get the partially completed text for an in-progress generation
   - `/api/extra/tokencount` to tokenize and accurately measure how many tokens any string has.
   - `/api/extra/true_max_context_length` to get the actual ctx length loaded from the launcher.
+- You can also use the OpenAI Chat Completions compatible API as mentioned below. 
 
 ### **Is there an OpenAI API?**  
-Yes, as of v1.45.2, there is now a simple OpenAI compatible completions API, which will allow KoboldCpp to be used with other projects that require an OpenAI API, you can access it at `/v1/completions` and `/v1/chat/completions` or view the [online API reference](https://lite.koboldai.net/koboldcpp_api). You're still recommended to use the Kobold API as it has many more settings.
+Yes, there is now a simple OpenAI compatible completions and chat completions API, which will allow KoboldCpp to be used with other projects that require an OpenAI API, you can access it at `/v1/completions` and `/v1/chat/completions`. You can access OpenAI documentation for [Completions API](https://platform.openai.com/docs/api-reference/completions) and [Chat Completions API](https://platform.openai.com/docs/api-reference/chat), or view the [KoboldCpp online API reference](https://lite.koboldai.net/koboldcpp_api). 
 
 ### **Is there an Ollama API?**  
 Yes, there is now a simple Ollama compatible API, which will allow KoboldCpp to be used with other projects that require Ollama specifically. For normal usage, this is NOT recommended, and only exists to provide unparalleled larger ecosystem compatibility.
