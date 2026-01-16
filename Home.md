@@ -701,21 +701,25 @@ options:
   --threads [threads], -t [threads]
                         Use a custom number of threads if specified. Otherwise, uses an amount based on CPU cores
   --usecuda [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usecublas [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usehipblas [[main GPU ID] [mmq|nommq] [rowsplit] ...]
-                        Use CUDA for GPU Acceleration. Requires CUDA. Enter a number afterwards to select and use 1 GPU. Leaving no number will use   
-                        all GPUs.
+                        Use CUDA for GPU Acceleration. Requires CUDA. Enter a number afterwards to select and use 1 GPU. Leaving no number    
+                        will use all GPUs.
   --usevulkan [[Device IDs] ...]
-                        Use Vulkan for GPU Acceleration. Can optionally specify one or more GPU Device ID (e.g. --usevulkan 0), leave blank to        
-                        autodetect.
+                        Use Vulkan for GPU Acceleration. Can optionally specify one or more GPU Device ID (e.g. --usevulkan 0), leave blank   
+                        to autodetect.
   --useclblast {0,1,2,3,4,5,6,7,8} {0,1,2,3,4,5,6,7,8}
-                        Use CLBlast for GPU Acceleration. Must specify exactly 2 arguments, platform ID and device ID (e.g. --useclblast 1 0).        
+                        Use CLBlast for GPU Acceleration. Must specify exactly 2 arguments, platform ID and device ID (e.g. --useclblast 1    
+                        0).
   --usecpu              Do not use any GPU acceleration (CPU Only)
   --contextsize [256 to 262144], --ctx-size [256 to 262144], -c [256 to 262144]
-                        Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts. (default 8192).    
+                        Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts. (default   
+                        8192).
   --gpulayers [[GPU layers]], --gpu-layers [[GPU layers]], --n-gpu-layers [[GPU layers]], -ngl [[GPU layers]]
-                        Set number of layers to offload to GPU when using GPU. Requires GPU. Set to -1 to try autodetect, set to 0 to disable GPU     
-                        offload.
-  --tensor_split [Ratios] [[Ratios] ...], --tensorsplit [Ratios] [[Ratios] ...], --tensor-split [Ratios] [[Ratios] ...], -ts [Ratios] [[Ratios] ...]  
-                        For CUDA and Vulkan only, ratio to split tensors across multiple GPUs, space-separated list of proportions, e.g. 7 3
+                        Set number of layers to offload to GPU when using GPU. Requires GPU. Set to -1 to try autodetect, set to 0 to
+                        disable GPU offload.
+  --tensor_split [Ratios] [[Ratios] ...], --tensorsplit [Ratios] [[Ratios] ...], --tensor-split [Ratios] [[Ratios] ...], -ts [Ratios] [[Ratios] ...]
+                        For CUDA and Vulkan only, ratio to split tensors across multiple GPUs, space-separated list of proportions, e.g. 7 3  
+  --autofit, --fit, -fit
+                        Automatically attempt to fit the model in the best possible way. Overrides everything else. Experimental.
   --showgui             Always show the GUI instead of launching the model right away when loading settings from a .kcpps file.
   --skiplauncher        Doesn't display or use the GUI launcher. Overrides showgui.
 
@@ -724,9 +728,9 @@ Advanced Commands:
   --analyze [filename]  Reads the metadata, weight types and tensor names in any GGUF file.
   --maingpu [Device ID], --main-gpu [Device ID], -mg [Device ID]
                         Only used in a multi-gpu setup. Sets the index of the main GPU that will be used.
-  --blasbatchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batch-size {-1,16,32,64,128,256,512,1024,2048,4096}, -b {-1,16,32,64,128,256,512,1024,2048,4096}
-                        Sets the batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other
-                        benefits like GPU offload.
+  --batchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --blasbatchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batch-size {-1,16,32,64,128,256,512,1024,2048,4096}, -b {-1,16,32,64,128,256,512,1024,2048,4096}
+                        Sets the batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps       
+                        other benefits like GPU offload.
   --blasthreads [threads], --batchthreads [threads], --threadsbatch [threads], --threads-batch [threads]
                         Use a different number of threads during batching if specified. Otherwise, has the same value as --threads
   --lora [lora_filename] [[lora_filename] ...]
@@ -735,17 +739,18 @@ Advanced Commands:
   --noshift, --no-context-shift
                         If set, do not attempt to Trim and Shift the GGUF context.
   --nofastforward       If set, do not attempt to fast forward GGUF context (always reprocess). Will also enable noshift
-  --useswa              If set, allows Sliding Window Attention (SWA) KV Cache, which saves memory but cannot be used with context shifting.
+  --useswa              If set, allows Sliding Window Attention (SWA) KV Cache, which saves memory but cannot be used with context shifting.  
+  --smartcache [limit]  Enables intelligent context switching by saving KV cache snapshots to RAM. Requires fast forwarding.
   --ropeconfig [rope-freq-scale] [[rope-freq-base] ...]
-                        If set, uses customized RoPE scaling from configured frequency scale and frequency base (e.g. --ropeconfig 0.25 10000).       
-                        Otherwise, uses NTK-Aware scaling set automatically based on context size. For linear rope, simply set the freq-scale and     
-                        ignore the freq-base
+                        If set, uses customized RoPE scaling from configured frequency scale and frequency base (e.g. --ropeconfig 0.25       
+                        10000). Otherwise, uses NTK-Aware scaling set automatically based on context size. For linear rope, simply set the    
+                        freq-scale and ignore the freq-base
   --overridenativecontext [trained context]
                         Overrides the native trained context of the loaded model with a custom value to be used for Rope scaling.
   --usemmap             If set, uses mmap to load model.
   --usemlock, --mlock   Enables mlock, preventing the RAM used to load the model from being paged out. Not usually recommended.
   --noavx2              Do not use AVX2 instructions, a slower compatibility mode for older devices.
-  --failsafe            Use failsafe mode, extremely slow CPU only compatibility mode that should work on all devices. Can be combined with
+  --failsafe            Use failsafe mode, extremely slow CPU only compatibility mode that should work on all devices. Can be combined with   
                         useclblast if your device supports OpenCL.
   --debugmode [DEBUGMODE]
                         Shows additional debug info in the terminal.
@@ -754,63 +759,65 @@ Advanced Commands:
   --benchmark [[filename]]
                         Do not start server, instead run benchmarks. If filename is provided, appends results to provided file.
   --prompt [prompt], -p [prompt]
-                        Passing a prompt string triggers a direct inference, loading the model, outputs the response to stdout and exits. Can be      
-                        used alone or with benchmark.
-  --cli                 Does not launch KoboldCpp HTTP server. Instead, enables KoboldCpp from the command line, accepting interactive console input  
-                        and displaying responses to the terminal.
+                        Passing a prompt string triggers a direct inference, loading the model, outputs the response to stdout and exits.     
+                        Can be used alone or with benchmark.
+  --cli                 Does not launch KoboldCpp HTTP server. Instead, enables KoboldCpp from the command line, accepting interactive        
+                        console input and displaying responses to the terminal.
   --genlimit [token limit], --promptlimit [token limit]
-                        Sets the maximum number of generated tokens, it will restrict all generations to this or lower. Also usable with --prompt or  
-                        --benchmark.
+                        Sets the maximum number of generated tokens, it will restrict all generations to this or lower. Also usable with      
+                        --prompt or --benchmark.
   --multiuser [limit]   Runs in multiuser mode, which queues incoming requests instead of blocking them.
   --multiplayer         Hosts a shared multiplayer session that others can join.
   --websearch           Enable the local search engine proxy so Web Searches can be done.
-  --remotetunnel        Uses Cloudflare to create a remote tunnel, allowing you to access koboldcpp remotely over the internet even behind a
+  --remotetunnel        Uses Cloudflare to create a remote tunnel, allowing you to access koboldcpp remotely over the internet even behind a  
                         firewall.
-  --highpriority        Experimental flag. If set, increases the process CPU priority, potentially speeding up generation. Use caution.
-  --foreground          Windows only. Sends the terminal to the foreground every time a new prompt is generated. This helps avoid some idle slowdown  
-                        issues.
+  --highpriority        Experimental flag. If set, increases the process CPU priority, potentially speeding up generation. Use caution.       
+  --foreground          Windows only. Sends the terminal to the foreground every time a new prompt is generated. This helps avoid some idle   
+                        slowdown issues.
   --preloadstory [savefile]
-                        Configures a prepared story json save file to be hosted on the server, which frontends (such as KoboldAI Lite) can access
-                        over the API.
+                        Configures a prepared story json save file to be hosted on the server, which frontends (such as KoboldAI Lite) can    
+                        access over the API.
   --savedatafile [savefile]
-                        If enabled, creates or opens a persistent database file on the server, that allows users to save and load their data
+                        If enabled, creates or opens a persistent database file on the server, that allows users to save and load their data  
                         remotely. A new file is created if it does not exist.
-  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled when        
-                        running a horde worker.
+  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled     
+                        when running a horde worker.
   --ssl [cert_pem] [[key_pem] ...]
-                        Allows all content to be served over SSL instead. A valid UNENCRYPTED SSL cert and key .pem files must be provided
-  --nocertify           Allows insecure SSL connections. Use this if you have cert errors and need to bypass certificate restrictions.
+                        Allows all content to be served over SSL instead. A valid UNENCRYPTED SSL cert and key .pem files must be provided    
+  --nocertify           Allows insecure SSL connections. Use this if you have cert errors and need to bypass certificate restrictions.        
   --mmproj [filename]   Select a multimodal projector file for vision models like LLaVA.
   --mmprojcpu, --no-mmproj-offload
                         Force CLIP for Vision mmproj always on CPU.
   --visionmaxres [max px]
                         Clamp MMProj vision maximum allowed resolution. Allowed values are between 512 to 2048 px (default 1024).
   --draftmodel [filename], --model-draft [filename], -md [filename]
-                        Load a small draft model for speculative decoding. It will be fully offloaded. Vocab must match the main model.
+                        Load a small draft model for speculative decoding. It will be fully offloaded. Vocab must match the main model.       
   --draftamount [tokens], --draft-max [tokens], --draft-n [tokens]
                         How many tokens to draft per chunk before verifying results
   --draftgpulayers [layers], --gpu-layers-draft [layers], --n-gpu-layers-draft [layers], -ngld [layers]
                         How many layers to offload to GPU for the draft model (default=full offload)
   --draftgpusplit [Ratios] [[Ratios] ...]
-                        GPU layer distribution ratio for draft model (default=same as main). Only works if multi-GPUs selected for MAIN model and     
-                        tensor_split is set!
-  --password [API key]  Enter a password required to use this instance. This key will be required for all text endpoints. Image endpoints are not     
-                        secured.
+                        GPU layer distribution ratio for draft model (default=same as main). Only works if multi-GPUs selected for MAIN       
+                        model and tensor_split is set!
+  --password [API key]  Enter a password required to use this instance. This key will be required for all text endpoints. Image endpoints     
+                        are not secured.
   --ratelimit [seconds]
-                        If enabled, rate limit generative request by IP address. Each IP can only send a new request once per X seconds.
+                        If enabled, rate limit generative request by IP address. Each IP can only send a new request once per X seconds.      
   --ignoremissing       Ignores all missing non-essential files, just skipping them instead.
   --chatcompletionsadapter [filename]
                         Select an optional ChatCompletions Adapter JSON file to force custom instruct tags.
+  --jinja               Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool      
+                        calls are done without jinja.
+  --jinja_tools, --jinja-tools, --jinjatools
+                        Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool      
+                        calls are done with jinja.
   --flashattention, --flash-attn, -fa
                         Enables flash attention.
   --lowvram, -nkvo, --no-kv-offload
                         If supported by the backend, do not offload KV to GPU (lowvram mode). Not recommended, will be slow.
   --quantkv [quantization level 0/1/2]
-                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4. Requires Flash Attention for full effect, otherwise only K       
-                        cache is quantized.
-  --forceversion [version]
-                        If the model file format detection fails (e.g. rogue modified model) you can set this to override the detected format (enter  
-                        desired version, e.g. 401 for GPTNeoX-Type2).
+                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4. Requires Flash Attention for full effect, otherwise      
+                        only K cache is quantized.
   --smartcontext        Reserving a portion of context to try processing less frequently. Outdated. Not recommended.
   --unpack destination  Extracts the file contents of the KoboldCpp binary into a target directory.
   --exportconfig [filename]
@@ -821,22 +828,31 @@ Advanced Commands:
   --moeexperts [num of experts]
                         How many experts to use for MoE models (default=follow gguf)
   --moecpu [[layers affected]], --n-cpu-moe [[layers affected]], -ncmoe [[layers affected]]
-                        Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU. If no value is provided, applies to all layers.   
+                        Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU. If no value is provided, applies to all   
+                        layers.
   --defaultgenamt DEFAULTGENAMT
-                        How many tokens to generate by default, if not specified. Must be smaller than context size. Usually, your frontend GUI will  
-                        override this.
+                        How many tokens to generate by default, if not specified. Must be smaller than context size. Usually, your frontend   
+                        GUI will override this.
   --nobostoken          Prevents BOS token from being added at the start of any prompt. Usually NOT recommended for most models.
-  --enableguidance      Enables the use of Classifier-Free-Guidance, which allows the use of negative prompts. Has performance and memory impact.     
+  --enableguidance      Enables the use of Classifier-Free-Guidance, which allows the use of negative prompts. Has performance and memory     
+                        impact.
   --maxrequestsize [size in MB]
-                        Specify a max request payload size. Any requests to the server larger than this size will be dropped. Do not change if        
-                        unsure.
+                        Specify a max request payload size. Any requests to the server larger than this size will be dropped. Do not change   
+                        if unsure.
   --overridekv [name=type:value], --override-kv [name=type:value]
-                        Advanced option to override a metadata by key, same as in llama.cpp. Mainly for debugging, not intended for general use.      
-                        Types: int, float, bool, str
-  --overridetensors [tensor name pattern=buffer type], --override-tensor [tensor name pattern=buffer type], -ot [tensor name pattern=buffer type]     
-                        Advanced option to override tensor backend selection, same as in llama.cpp.
-  --singleinstance      Allows this KoboldCpp instance to be shut down by any new instance requesting the same port, preventing duplicate servers     
-                        from clashing on a port.
+                        Override metadata value by key. Separate multiple values with commas. Format is name=type:value. Types: int, float,   
+                        bool, str
+  --overridetensors [tensor name pattern=buffer type], --override-tensor [tensor name pattern=buffer type], -ot [tensor name pattern=buffer type]
+                        Override selected backend for specific tensors matching tensor_name_regex_pattern=buffer_type, same as in llama.cpp.  
+  --singleinstance      Allows this KoboldCpp instance to be shut down by any new instance requesting the same port, preventing duplicate     
+                        servers from clashing on a port.
+  --pipelineparallel    Enable Pipeline Parallelism for faster multigpu speeds but using more memory, only active for multigpu.
+  --gendefaults {"parameter":"value",...}
+                        Sets extra default parameters for some fields in API requests, as a JSON string.
+  --gendefaultsoverwrite
+                        Allow the gendefaults parameters to overwrite the original value in API payloads.
+  --mcpfile [mcp json file]
+                        Specify path to mcp.json which contains the Cladue Desktop compatible MCP server config.
 
 Horde Worker Commands:
   --hordemodelname [name]
@@ -845,35 +861,36 @@ Horde Worker Commands:
                         Sets your AI Horde worker name.
   --hordekey [apikey]   Sets your AI Horde API key.
   --hordemaxctx [amount]
-                        Sets the maximum context length your worker will accept from an AI Horde job. If 0, matches main context limit.
+                        Sets the maximum context length your worker will accept from an AI Horde job. If 0, matches main context limit.       
   --hordegenlen [amount]
                         Sets the maximum number of tokens your worker will generate from an AI horde job.
 
 Image Generation Commands:
   --sdmodel [filename]  Specify an image generation safetensors or gguf model to enable image generation.
   --sdthreads [threads]
-                        Use a different number of threads for image generation if specified. Otherwise, has the same value as --threads.
+                        Use a different number of threads for image generation if specified. Otherwise, has the same value as --threads.      
   --sdclamped [[maxres]]
-                        If specified, limit generation steps and image size for shared use. Accepts an extra optional parameter that indicates        
-                        maximum resolution (eg. 768 clamps to 768x768, min 512px, disabled if 0).
+                        If specified, limit generation steps and image size for shared use. Accepts an extra optional parameter that
+                        indicates maximum resolution (eg. 768 clamps to 768x768, min 512px, disabled if 0).
   --sdclampedsoft [maxres]
-                        If specified, limit max image size to curb memory usage. Similar to --sdclamped, but less strict, allows trade-offs between   
-                        width and height (e.g. 640 would allow 640x640, 512x768 and 768x512 images). Total resolution cannot exceed 1MP.
+                        If specified, limit max image size to curb memory usage. Similar to --sdclamped, but less strict, allows trade-offs   
+                        between width and height (e.g. 640 would allow 640x640, 512x768 and 768x512 images). Total resolution cannot exceed   
+                        1MP.
   --sdt5xxl [filename]  Specify a T5-XXL safetensors model. Leave blank if prebaked or unused.
   --sdclip1 [filename], --sdclipl [filename]
-                        Specify first safetensors Clip model (SD3 or Flux Clip-L, WAN or QwenImg vision). Leave blank if prebaked or unused.
+                        Specify first safetensors Clip model (SD3 or Flux Clip-L, WAN or QwenImg vision). Leave blank if prebaked or unused.  
   --sdclip2 [filename], --sdclipg [filename]
                         Specify second safetensors Clip model (SD3 Clip-G). Leave blank if prebaked or unused.
   --sdphotomaker [filename]
-                        PhotoMaker is a model that allows face cloning. Specify a PhotoMaker safetensors model which will be applied replacing        
-                        img2img. SDXL models only. Leave blank if unused.
+                        PhotoMaker is a model that allows face cloning. Specify a PhotoMaker safetensors model which will be applied
+                        replacing img2img. SDXL models only. Leave blank if unused.
   --sdflashattention    Enables Flash Attention for image generation.
   --sdoffloadcpu        Offload image weights in RAM to save VRAM, swap into VRAM when needed.
   --sdvaecpu            Force VAE to CPU only for image generation.
   --sdclipgpu           Put CLIP and T5 to GPU for image generation. Otherwise, CLIP will use CPU.
   --sdconvdirect {off,vaeonly,full}
-                        Enables Conv2D Direct. May improve performance or reduce memory usage. Might crash if not supported by the backend. Can be    
-                        'off' (default) to disable, 'full' to turn it on for all operations, or 'vaeonly' to enable only for the VAE.
+                        Enables Conv2D Direct. May improve performance or reduce memory usage. Might crash if not supported by the backend.   
+                        Can be 'off' (default) to disable, 'full' to turn it on for all operations, or 'vaeonly' to enable only for the VAE.  
   --sdvae [filename]    Specify an image generation safetensors VAE which replaces the one in the model.
   --sdvaeauto           Uses a built-in VAE via TAE SD, which is very fast, and fixed bad VAEs.
   --sdquant [[quantization level 0/1/2]]
@@ -883,8 +900,6 @@ Image Generation Commands:
                         Multiplier for the image LORA model to be applied.
   --sdtiledvae [maxres]
                         Adjust the automatic VAE tiling trigger for images above this size. 0 disables vae tiling.
-  --sdgendefaults {"parameter":"value",...}
-                        Sets default parameters for image generation, as a JSON string.
 
 Whisper Transcription Commands:
   --whispermodel [filename]
@@ -911,7 +926,8 @@ Embeddings Model Commands:
 Administration Commands:
   --admin               Enables admin mode, allowing you to unload and reload different configurations or models.
   --adminpassword [password]
-                        Require a password to access admin functions. You are strongly advised to use one for publically accessible instances!        
+                        Require a password to access admin functions. You are strongly advised to use one for publically accessible
+                        instances!
   --admindir [directory]
                         Specify a directory to look for .kcpps configs in, which can be used to swap models.
 ```
@@ -926,6 +942,7 @@ This section provides step by step guides on using common features of KoboldCpp.
 - [Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)](https://github.com/LostRuins/koboldcpp/wiki#multimodal-usage-with-qwen-omni-text-generation-vision-recognition-audio-recogition)
 - [Image Generation with PicX Real (Image Generation, Stable Diffusion)](https://github.com/LostRuins/koboldcpp/wiki#image-generation-with-picx-real-image-generation-stable-diffusion)
 - [Chatting with a Tavern AI Character Card](https://github.com/LostRuins/koboldcpp/wiki#chatting-with-a-tavern-ai-character-card)
+- [Setting up MCP tool calling](https://github.com/LostRuins/koboldcpp/wiki#mcp-tool-calling)
 
 ## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
 In this guide, we will be using the Gemma3 12B or 4B model as an AI Assistant for a ChatGPT replacement. This demo is ideal for beginners starting with KoboldCpp.
@@ -1031,6 +1048,42 @@ KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as c
 
 6. If you need to adjust or edit the card, you can do so in "**Memory**" section, which you can access with the **Context** button in Classic UI, or in the **(+)** panel in Corpo UI.
 <img width="403" height="329" alt="image" src="https://github.com/user-attachments/assets/3270758c-8da9-48e8-9b3f-e86f4b02776b" />
+
+## MCP Tool Calling
+As of KoboldCpp 1.106, MCP tool calling is now fully supported and can be used as a drop-in replacement for Claude Desktop. MCP tool calling greatly extends the capabilities of KoboldCpp, allowing easy integration with the **thousands of MCP servers out there** capable of performing many various tasks like playing music, organizing your files, reading system info and writing to databases.
+
+What is MCP? MCP stands for Model Context Protocol, an open standard designed to allow AI agents to connect with and interact with external data sources, applications, and tools in real time. In this guide, we'll setup a [simple MCP server](https://github.com/modelcontextprotocol/servers/) that allows your AI to read files and search the internet.
+
+**DISCLAIMER: Running ANY MCP SERVER gives it full access to your system. Their scripts will be able to modify and make changes to your files. Be sure to only run servers you trust!**
+
+1. First, [download the latest version of KoboldCpp here](https://github.com/LostRuins/koboldcpp/releases/latest). **Pick the correct version for your OS and GPU**.
+2. (Skip this step if you already have necessary dependencies) MCP Servers are often Python uvx or Node.JS based. For this example you'll need to install Node.JS (for NPX). You can grab it from [https://nodejs.org](https://nodejs.org) or follow the [Claude Desktop docs here](https://modelcontextprotocol.io/docs/develop/connect-local-servers) for more details. The rest of the guide assumes you have npm/npx installed.
+3. KoboldCpp accepts a `mcp.json` config files compatible with Claude Desktop. This file contains all the MCP servers to be started. You can connect both HTTP and STDIO based MCP servers. We'll use the [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) example server along with [EXA search MCP](https://mcp.exa.ai/mcp), a remote HTTP free MCP server provided by EXA AI. 
+
+Here's the `mcp.json` file template you can use. Change the filesystem path to a folder you want the AI to access (the example uses my Desktop folder). **Remember, you can use any mcp.json file compatible with Claude Desktop** if you have used that before - format is the same.
+```
+{
+  "mcpServers": {
+    "filesystem_mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Users/your_username/Desktop"
+      ]
+    },
+    "exaone_search_mcp": {
+        "url": "https://mcp.exa.ai/mcp"
+    }
+  }
+}
+```
+Save this as mcp.json
+3. Grab a capable tool calling model. For this example I recommend using [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf).
+4. Launch koboldcpp and load the mcp.json and the model.
+<img width="713" height="605" alt="image" src="https://github.com/user-attachments/assets/8d17e8e3-3129-45cc-8ac5-7fa5f30dc746" />
+
+
 
 ## Co-writing a novel with the AI
 
