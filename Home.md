@@ -1060,7 +1060,7 @@ What is MCP? MCP stands for Model Context Protocol, an open standard designed to
 2. (Skip this step if you already have necessary dependencies) MCP Servers are often Python uvx or Node.JS based. For this example you'll need to install Node.JS (for NPX). You can grab it from [https://nodejs.org](https://nodejs.org) or follow the [Claude Desktop docs here](https://modelcontextprotocol.io/docs/develop/connect-local-servers) for more details. The rest of the guide assumes you have npm/npx installed.
 3. KoboldCpp accepts a `mcp.json` config files compatible with Claude Desktop. This file contains all the MCP servers to be started. You can connect both HTTP and STDIO based MCP servers. We'll use the [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) example server along with [EXA search MCP](https://mcp.exa.ai/mcp), a remote HTTP free MCP server provided by EXA AI. 
 
-Here's the `mcp.json` file template you can use. Change the filesystem path to a folder you want the AI to access (the example uses my Desktop folder). **Remember, you can use any mcp.json file compatible with Claude Desktop** if you have used that before - format is the same.
+Here's the `mcp.json` file template you can use. Change the filesystem path to a folder you want the AI to access (the example uses my Desktop folder, be careful what you let the AI access!). **Remember, you can use any mcp.json file compatible with Claude Desktop** if you have used that before - format is the same.
 ```
 {
   "mcpServers": {
@@ -1079,11 +1079,19 @@ Here's the `mcp.json` file template you can use. Change the filesystem path to a
 }
 ```
 Save this as mcp.json
-3. Grab a capable tool calling model. For this example I recommend using [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf).
-4. Launch koboldcpp and load the mcp.json and the model.
+3. Grab a capable tool calling model. For this example I recommend using [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf).  
+4. Launch koboldcpp and load the mcp.json and the model.  
 <img width="713" height="605" alt="image" src="https://github.com/user-attachments/assets/8d17e8e3-3129-45cc-8ac5-7fa5f30dc746" />
 
+5. Once KoboldCpp is launched, you should see the MCP servers being initialized. Pay attention to any errors that may occur, and ensure they are launched correctly.  
+<img width="441" height="70" alt="image" src="https://github.com/user-attachments/assets/3f395c14-548e-47f3-a99b-0fb6a7a04a9a" />  
 
+6. Now launch KoboldAI Lite, open settings and enable tool calling, then fetch the tools, you should see the combined tools from both servers being loaded. You can toggle off or on any tools you want to allow the AI to have.  
+<img width="661" height="664" alt="image" src="https://github.com/user-attachments/assets/fcb79717-9452-4811-9f91-0dfd80373fce" />
+
+7. Now, you can ask the AI anything about the files on your desktop! If you enabled "Manually Approve Tools", you'll be asked to approve any tool calls. Otherwise, they will be executed automatically. 
+<img width="921" height="344" alt="image" src="https://github.com/user-attachments/assets/78fcc171-fb39-4be2-be8b-0f26c20c28b5" />
+<img width="785" height="569" alt="image" src="https://github.com/user-attachments/assets/9ed8875a-627c-4674-8e6f-29bc6b2fc433" />
 
 ## Co-writing a novel with the AI
 
