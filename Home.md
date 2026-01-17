@@ -1060,7 +1060,7 @@ What is MCP? MCP stands for Model Context Protocol, an open standard designed to
 2. (Skip this step if you already have necessary dependencies) MCP Servers are often Python uvx or Node.JS based. For this example you'll need to install Node.JS (for NPX). You can grab it from [https://nodejs.org](https://nodejs.org) or follow the [Claude Desktop docs here](https://modelcontextprotocol.io/docs/develop/connect-local-servers) for more details. The rest of the guide assumes you have npm/npx installed.
 3. KoboldCpp accepts a `mcp.json` config files compatible with Claude Desktop. This file contains all the MCP servers to be started. You can connect both HTTP and STDIO based MCP servers. We'll use the [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) example server along with [EXA search MCP](https://mcp.exa.ai/mcp), a remote HTTP free MCP server provided by EXA AI. 
 
-Here's the `mcp.json` file template you can use. Change the filesystem path to a folder you want the AI to access (the example uses my Desktop folder, be careful what you let the AI access!). **Remember, you can use any mcp.json file compatible with Claude Desktop** if you have used that before - format is the same.
+Here's the `mcp.json` file template you can use. Change the filesystem path to a folder you want the AI to access (the example uses my Desktop folder, be careful what you let the AI access!). **Remember, you can use any mcp.json file compatible with Claude Desktop** if you have used that before - format is the same. Modify and save this file to your PC as `mcp.json`
 ```
 {
   "mcpServers": {
