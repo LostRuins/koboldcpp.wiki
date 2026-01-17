@@ -1097,6 +1097,19 @@ Modify and save this file to your PC as `mcp.json`
 8. The AI will pick the appropriate tool to use depending on the scenario, and KoboldCpp will route the request to the correct MCP server  
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/0259fe73-c384-4b05-9347-26cee5c3d4a6" />
 
+9. Need another example server? Try this config for a time conversion MCP server (requires python and uv)
+```
+{
+  "mcpServers": {    
+    "time": {
+      "command": "uvx",
+      "args": ["mcp-server-time"]
+    }
+  }
+}
+```
+
+10. That's it! For an example on how to [write your own MCP server, check this out](https://github.com/LostRuins/koboldcpp/blob/concedo/examples/demo_mcp.py)
 
 ## Co-writing a novel with the AI
 
