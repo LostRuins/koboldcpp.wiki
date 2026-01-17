@@ -963,19 +963,19 @@ In this guide, we will be using the Gemma3 12B or 4B model as an AI Assistant fo
 <img width="261" height="204" alt="image" src="https://github.com/user-attachments/assets/2645e2c9-fbfb-45b2-8e0b-263a86dff71e" />
 
 6. Now you can send it a message with your request or simply chat with the AI. You can easily undo, redo or edit any part of past responses, or send follow up messages.
-<img width="611" height="340" alt="image" src="https://github.com/user-attachments/assets/8d5dfaee-02f5-40f5-abea-fd2564682317" />
+<img width="460" height="256" alt="image" src="https://github.com/user-attachments/assets/8d5dfaee-02f5-40f5-abea-fd2564682317" />
 
 
 ## Vibe coding a HTML webpage  
 In this guide, we will be using the Gemma3 12B or 4B model to assist us with Vibe Coding a simple HTML webpage. This guide picks up from the previous guide, so if you need help setting up KoboldCpp, please follow steps 1 to 4 in the [previous section](https://github.com/LostRuins/koboldcpp/wiki#basic-text-model-usage-for-chatgpt-refugees-text-generation-system-prompts-memory).
 
 1. Once the AI is loaded, you can send it a message with your request. Here, I will ask the AI `Please give me the HTML code to a simple promotional page for my rock band "The Kobolds"`, then click the arrow to send the message. The AI will begin to generate.  
-<img width="600" height="597" alt="image" src="https://github.com/user-attachments/assets/f61c6c3c-64a8-4cbb-873b-8b2ef35d6f43" />  
+<img width="400" height="398" alt="image" src="https://github.com/user-attachments/assets/f61c6c3c-64a8-4cbb-873b-8b2ef35d6f43" />  
 
 2. Sometimes, the reply is very long. **If the AI has not finished the response, click the arrow submit button to continue the incomplete message**. TIP: If you want to make the AI permit longer replies, you can adjust the "**Max Output**" slider in settings.
 
 3. Once the response is done and you are satisfied, click the **Copy To Clipboard** button 📋 on the top right corner of the generated code. Or, you can just select all the code in the box. Open Notepad, paste it inside and save it as a new HTML file such as *demo.html*, and you can open it in a browser!
-<img width="600" height="638" alt="image" src="https://github.com/user-attachments/assets/1d57fe99-6519-432e-a872-e6b9d171f09c" />
+<img width="400" height="426" alt="image" src="https://github.com/user-attachments/assets/1d57fe99-6519-432e-a872-e6b9d171f09c" />
 
 
 ## Multimodal usage with Qwen-Omni (Text Generation, Vision Recognition, Audio Recogition)
@@ -999,7 +999,7 @@ In this guide, we will be using the Qwen 2.5 Omni 3B model as an AI assistant to
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/9a18d077-ec53-486b-a03e-98dccf7cad6c" />
 
 8. Using the same method, you can also give the AI audio to listen to. [You can get a test sound file here](https://upload.wikimedia.org/wikipedia/commons/0/01/Hello%2C_everyone%21.ogg). Use "**Add File**" to insert it in the same manner, a clip with a ear icon will appear indicating Audio Recognition is being used, then you can talk to the AI about it.  
-<img width="589" height="221" alt="image" src="https://github.com/user-attachments/assets/88a1495d-9fac-4f0f-87a3-c94946de4400" />
+<img width="400" height="150" alt="image" src="https://github.com/user-attachments/assets/88a1495d-9fac-4f0f-87a3-c94946de4400" />
 
 9. That concludes this simple demo. You can ask the AI follow up questions, but note that the AI will get confused if you give it too many images and sounds. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files. You are recommended to save the session and start afresh again with "**New Session**" to avoid this issue.
 
@@ -1020,7 +1020,7 @@ _TIP: It's possible to use **both an Image Generation model and a Text Generatio
 6. If you have a text generation model loaded, you can also generate text along with your images, and images with your text. For example, you could write a story, then click "Generate Image (Automatic)" and it would make an image to fit your story or chat session!
 
 7. Next, we will try Stable UI (SDUI). You can launch it at [http://localhost:5001/sdui](http://localhost:5001/sdui). The UI should be very similar to software like Forge or Automatic1111, simply type in your prompt, adjust settings, and generate. 
-<img width="600" height="349" alt="image" src="https://github.com/user-attachments/assets/6bbf6968-d4a5-4fd1-9821-9096298416dd" />
+<img width="400" height="233" alt="image" src="https://github.com/user-attachments/assets/6bbf6968-d4a5-4fd1-9821-9096298416dd" />
 
 8. When using more advanced models, make sure you have all the required component models! A common one is the T5 text encoder, or custom Clip models and VAEs. In general, only SD1.5 and SDXL models come all-in-one, everything else will require multiple models.
 
@@ -1034,7 +1034,7 @@ KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as c
 1. The most popular way chatbots are shared is via **SillyTavern Character Cards**. These are self-contained files that describe the personality, behavior and mannerisms of an AI character during roleplay, and can provide an immersive and colorful experience. You can get character cards from many sites such as [chub.ai](https://chub.ai), [aicharactercards.com](https://aicharactercards.com) and more. KoboldAI Lite also supports importing characters directly from these sites, or any compatible SillyTavern AI Character Card. 
 
 2. For this demo, we'll use the **Lara Lightland character**, who is a scientist working on portals. [You can get the card here](https://chub.ai/characters/shaolan98/lara-lightland), or save it directly off this page (Right Click + Save As): 
-<img width="200" height="300" alt="main_lara-lightland_spec_v2" src="https://github.com/user-attachments/assets/96d567c8-541e-4088-96bc-f72ac40da0c9" />  
+<img width="200" height="300" alt="image" src="https://github.com/user-attachments/assets/96d567c8-541e-4088-96bc-f72ac40da0c9" />  
 
 3. Once the AI is loaded, we will use the Aesthetic UI theme. Then, click **Save/Load > Open File** and navigate to your downloaded character card, and import it. When importing, you will be given a choice to use Chat or Instruct mode, the best choice is dependent on the model, but for this demo let's use Chat mode.  
 <img width="550" height="258" alt="image" src="https://github.com/user-attachments/assets/f0bab9e2-def8-472a-a72e-06173583ff2c" />
@@ -1044,7 +1044,7 @@ KoboldCpp and KoboldAI Lite can be used for a wide variety of purposes such as c
 <img width="400" height="182" alt="image" src="https://github.com/user-attachments/assets/accb22f5-3e46-44e9-924e-e8bf255f1904" />
 
 5. You can begin chatting with the AI! Most character cards are already fully configured and work well out of the box.  
-<img width="600" height="560" alt="image" src="https://github.com/user-attachments/assets/9f22580c-1f17-4c12-a66b-55e3dea845fb" />
+<img width="400" height="373" alt="image" src="https://github.com/user-attachments/assets/9f22580c-1f17-4c12-a66b-55e3dea845fb" />
 
 6. If you need to adjust or edit the card, you can do so in "**Memory**" section, which you can access with the **Context** button in Classic UI, or in the **(+)** panel in Corpo UI.
 <img width="403" height="329" alt="image" src="https://github.com/user-attachments/assets/3270758c-8da9-48e8-9b3f-e86f4b02776b" />
@@ -1081,17 +1081,17 @@ Here's the `mcp.json` file template you can use. Change the filesystem path to a
 Save this as mcp.json
 3. Grab a capable tool calling model. For this example I recommend using [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3VL-8B-Instruct-Q4_K_M.gguf).  
 4. Launch koboldcpp and load the mcp.json and the model.  
-<img width="713" height="605" alt="image" src="https://github.com/user-attachments/assets/8d17e8e3-3129-45cc-8ac5-7fa5f30dc746" />
+<img width="460" height="390" alt="image" src="https://github.com/user-attachments/assets/8d17e8e3-3129-45cc-8ac5-7fa5f30dc746" />
 
 5. Once KoboldCpp is launched, you should see the MCP servers being initialized. Pay attention to any errors that may occur, and ensure they are launched correctly.  
 <img width="441" height="70" alt="image" src="https://github.com/user-attachments/assets/3f395c14-548e-47f3-a99b-0fb6a7a04a9a" />  
 
 6. Now launch KoboldAI Lite, open settings and enable tool calling, then fetch the tools, you should see the combined tools from both servers being loaded. You can toggle off or on any tools you want to allow the AI to have.  
-<img width="661" height="664" alt="image" src="https://github.com/user-attachments/assets/fcb79717-9452-4811-9f91-0dfd80373fce" />
+<img width="460" height="460" alt="image" src="https://github.com/user-attachments/assets/fcb79717-9452-4811-9f91-0dfd80373fce" />
 
 7. Now, you can ask the AI anything about the files on your desktop! If you enabled "Manually Approve Tools", you'll be asked to approve any tool calls. Otherwise, they will be executed automatically. 
-<img width="921" height="344" alt="image" src="https://github.com/user-attachments/assets/78fcc171-fb39-4be2-be8b-0f26c20c28b5" />
-<img width="785" height="569" alt="image" src="https://github.com/user-attachments/assets/9ed8875a-627c-4674-8e6f-29bc6b2fc433" />
+<img width="460" height="172" alt="image" src="https://github.com/user-attachments/assets/78fcc171-fb39-4be2-be8b-0f26c20c28b5" />
+<img width="460" height="334" alt="image" src="https://github.com/user-attachments/assets/9ed8875a-627c-4674-8e6f-29bc6b2fc433" />
 
 ## Co-writing a novel with the AI
 
