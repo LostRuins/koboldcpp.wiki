@@ -1109,7 +1109,7 @@ Modify and save this file to your PC as `mcp.json`
 }
 ```
 
-10. That's it! For an example on how to [write your own MCP server, check this out](https://github.com/LostRuins/koboldcpp/blob/concedo/examples/demo_mcp.py)
+10. That's it! For an example on how to [write your own MCP server using FastMCP, check this out](https://github.com/LostRuins/koboldcpp/blob/concedo/examples/demo_mcp.py)
 
 ## Co-writing a novel with the AI
 
