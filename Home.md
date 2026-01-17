@@ -1091,7 +1091,11 @@ Save this as mcp.json
 
 7. Now, you can ask the AI anything about the files on your desktop! If you enabled "Manually Approve Tools", you'll be asked to approve any tool calls. Otherwise, they will be executed automatically. 
 <img width="460" height="172" alt="image" src="https://github.com/user-attachments/assets/78fcc171-fb39-4be2-be8b-0f26c20c28b5" />
-<img width="460" height="334" alt="image" src="https://github.com/user-attachments/assets/9ed8875a-627c-4674-8e6f-29bc6b2fc433" />
+<img width="460" height="334" alt="image" src="https://github.com/user-attachments/assets/9ed8875a-627c-4674-8e6f-29bc6b2fc433" />  
+
+8. The AI will pick the appropriate tool to use depending on the scenario, and KoboldCpp will route the request to the correct MCP server  
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/0259fe73-c384-4b05-9347-26cee5c3d4a6" />
+
 
 ## Co-writing a novel with the AI
 
