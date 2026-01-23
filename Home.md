@@ -60,12 +60,8 @@ This depends on the platform you are using, and what capabilities you want to us
   - To compile your binaries from source, clone the repo with `git clone https://github.com/LostRuins/koboldcpp.git`
   - A makefile is provided, simply run `make`.
   - Optional Vulkan: Link your own install of Vulkan SDK manually with `make LLAMA_VULKAN=1`
-  - Optional CLBlast: Link your own install of CLBlast manually with `make LLAMA_CLBLAST=1`
-  - Note: for these you will need to obtain and link OpenCL and CLBlast libraries.
-    - For Arch Linux: Install `cblas` and `clblast`.
-    - For Debian: Install `libclblast-dev`.
   - You can attempt a CUDA build with `make LLAMA_CUBLAS=1` or using the provided CMake file, you will need CUDA toolkit installed.
-  - For a full featured build, do `make LLAMA_VULKAN=1 LLAMA_CLBLAST=1 LLAMA_CUBLAS=1`
+  - For a full featured build, do `make LLAMA_VULKAN=1 LLAMA_CUBLAS=1`
   - After all binaries are built, you can run the python script with the command `koboldcpp.py [ggml_model.gguf] [port]`
 - MacOS Notes:
   - You may want to compile with `make LLAMA_METAL=1`, and enable it afterwards by passing --gpulayers (number)
@@ -78,11 +74,9 @@ This depends on the platform you are using, and what capabilities you want to us
     - If you want to generate the .exe file, make sure you have the python module PyInstaller installed with pip (`pip install PyInstaller`). Then run the script `make_pyinstaller.bat`
     - The koboldcpp.exe file will be at your dist folder.
   - **Building with CUDA**: Visual Studio, CMake and CUDA Toolkit is required. Clone the repo, then open the CMake file and compile it in Visual Studio. Copy the `koboldcpp_cublas.dll` generated into the same directory as the `koboldcpp.py` file. If you are bundling executables, you may need to include CUDA dynamic libraries (such as `cublasLt64_11.dll` and `cublas64_11.dll`) in order for the executable to work correctly on a different PC.
-  - **Replacing Libraries (Not Recommended)**: If you wish to use your own version of the additional Windows libraries (OpenCL, CLBlast, Vulkan), you can do it with:
-    - OpenCL - tested with https://github.com/KhronosGroup/OpenCL-SDK . If you wish to compile it, follow the repository instructions. You will need vcpkg.
-    - CLBlast - tested with https://github.com/CNugteren/CLBlast . If you wish to compile it you will need to reference the OpenCL files. It will only generate the ".lib" file if you compile using MSVC.
+  - **Replacing Libraries (Not Recommended)**: If you wish to use your own version of the additional Windows libraries (Vulkan), you can do it with:
     - Move the respectives .lib files to the /lib folder of your project, overwriting the older files.
-    - Also, replace the existing versions of the corresponding .dll files located in the project directory root (e.g. clblast.dll).
+    - Also, replace the existing versions of the corresponding .dll files located in the project directory root.
     - Make the KoboldCpp project using the instructions above.
   
 - Android: 
@@ -95,7 +89,7 @@ This depends on the platform you are using, and what capabilities you want to us
 ### **I don't want to use the GUI launcher. How to use the command line terminal with extra parameters to launch koboldcpp?**  
 Here are some easy ways to start koboldcpp from the command line. Pick one that suits you best.  
 - Windows: Go to Start > Run (or WinKey+R) and input the full path of your koboldcpp.exe followed by the launch flags. e.g. `C:\mystuff\koboldcpp.exe --usecuda --gpulayers 10`. Alternatively, you can also create a desktop shortcut to the koboldcpp.exe file, and set the desired values in the `Properties > Target` box. Lastly, you can also start command prompt in your koboldcpp.exe directory (with `cmd`), and pass the desired flags to it from the terminal window.  
-- Linux/OSX: Navigate to the koboldcpp directory, and build koboldcpp with `make` (as described in 'How do I compile KoboldCpp'). Then run the command `python3 koboldcpp.py --model (path to your model)`, plus whatever flags you need e.g. `--useclblast` or `--stream`
+- Linux/OSX: Navigate to the koboldcpp directory, and build koboldcpp with `make` (as described in 'How do I compile KoboldCpp'). Then run the command `python3 koboldcpp.py --model (path to your model)`, plus whatever flags you need e.g. `--usevulkan`
 
 ### **How do I see the available commands and how to use them?**  
 You can launch KoboldCpp from the command line with the `--help` parameter to view the available command list. See the section on "How to use the command line terminal"
@@ -133,7 +127,7 @@ Inference directly on a mobile device is probably not optimal as it's likely to 
 - Connect to `http://localhost:5001` on your mobile browser
 - If you encounter any errors, make sure your packages are up-to-date with `pkg up`
 
-### **What are my options to make it go FASTER? (CUDA/CLblast/Metal/Accelerate/ROCm/Vulkan)**  
+### **What are my options to make it go FASTER? (CUDA/Metal/Accelerate/ROCm/Vulkan)**  
 By default, launching with no parameters set will attempt to pick the best backend available, but this can be optimized.  
 Here are some options to Make It Fast:  
 - CUDA: Only for Nvidia GPUs. Launch with `--usecuda` to use this. Prepackaged for windows .exe users, but requires installing CUDA toolkit for all other platforms (see compiling with CUDA from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading.
@@ -141,11 +135,8 @@ Here are some options to Make It Fast:
 - Accelerate: Only for mac users, CPU only. Automatically supported if you build on a mac. If BLAS is slowing you down, try `--noblas`.
 - ROCm: Not directly supported, but see [YellowRoseCx/koboldcpp-rocm](https://github.com/YellowRoseCx/koboldcpp-rocm) fork via HIPBLAS for AMD devices only. Alternatively, try the Vulkan option.
 - Vulkan: For most users, you can get very decent speeds by selecting the **Vulkan** option instead, which supports both Nvidia and AMD GPUs. Vulkan is a newer option that provides a good balance of speed and utility compared to the OpenCL backend.
-- CLblast (Deprecated): For most GPUs, including Nvidia, AMD, and Intel iGPUs. Launch with `--useclblast [platformID] [deviceID]` to use this. Prepackaged for windows .exe users, but requires installing CLBlast library for all other platforms (see compiling with CLBlast from source, OSX/Mac section). Can be combined together with `--gpulayers` for even faster GPU offloading. CLBlast is considered outdated and no longer recommended.
+- CLblast (Removed): CLBlast has been deprecated and removed. CLBlast is considered outdated and no longer recommended.
 - OpenBLAS (Removed): OpenBLAS was a BLAS acceleration library formerly used for prompt processing on the CPU. It has been deprecated and is no longer available. Instead, just use `--usecpu` to automatically launch in CPU mode, everything is handled automatically.
-
-### **What values do I put for the `--useclblast [platform] [device]` command?**  
-The two values to use represent the Platform ID and Device ID of your target GPU. For most systems, it will be 0 and 0 for the default GPU, e.g. `--useclblast 0 0`, but if you have more than 1 GPU, you can also try `--useclblast 1 0` and `--useclblast 0 1` with trial and error (it will print out the name of each selected device). When launching with CLBlast, the list of available GPUs and their IDs will then be printed in sequence to the terminal, which you can use as a reference. Also, another way to get the actual value to use is with the command line program `clinfo`, which will display the platform and device IDs for all your GPUs.
 
 ### **How do I run KoboldCpp on a different device than my PC over the network? Remote play?**  
 There are multiple ways to use KoboldCpp on a different device over the network.  
@@ -168,7 +159,7 @@ Set number of threads to be used for inference. The optimal number of threads to
 _Note: The flag `psutil_set_threads` has been deprecated and should not be used._
 
 ### **What is BLAS? What is blasbatchsize? How does it affect me?**  
-BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CUDA(Nvidia), CLBlast(OpenCL), or Vulkan(AMD and Nvidia). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation). Setting it to `-1` will disable batching, processing all tokens one at a time.
+BLAS (Basic Linear Algebra Subprograms) is what is used to perform large matrix to matrix multiplication, which is needed for accelerated prompt processing. There are multiple backends this can be done with, such as CUDA(Nvidia), or Vulkan(AMD and Nvidia). The `--blasbatchsize` indicates the number of tokens in a single batch to be processed at once. Usually, you do not need to change this value (defaults to 512 for llama and 256 otherwise), but you can try lower values such as 128 for devices with less memory, at the expense of lower prompt processing speeds. BLAS is not used during stochastic sampling (generation). Setting it to `-1` will disable batching, processing all tokens one at a time.
 
 ### **What is Mirostat? How do I use it?**  
 Mirostat is a newer sampling method that adjusts the value of k in top-k decoding to keep the perplexity within a specific range. In this way, it avoids two common problems in text generation: the boredom trap, in which the generated text becomes repetitive, and the perplexity trap, in which the generated text loses coherence. It can be used as a replacement for more classic samplers like Top-P, if enabled it replaces your samplers with mirostat. Takes 3 parameters = [type(0/1/2), tau(5.0), eta(0.1)]. Mirostat can now also be set on a per-generation basis within the API.  
@@ -706,9 +697,6 @@ options:
   --usevulkan [[Device IDs] ...]
                         Use Vulkan for GPU Acceleration. Can optionally specify one or more GPU Device ID (e.g. --usevulkan 0), leave blank   
                         to autodetect.
-  --useclblast {0,1,2,3,4,5,6,7,8} {0,1,2,3,4,5,6,7,8}
-                        Use CLBlast for GPU Acceleration. Must specify exactly 2 arguments, platform ID and device ID (e.g. --useclblast 1    
-                        0).
   --usecpu              Do not use any GPU acceleration (CPU Only)
   --contextsize [256 to 262144], --ctx-size [256 to 262144], -c [256 to 262144]
                         Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts. (default   
@@ -750,8 +738,7 @@ Advanced Commands:
   --usemmap             If set, uses mmap to load model.
   --usemlock, --mlock   Enables mlock, preventing the RAM used to load the model from being paged out. Not usually recommended.
   --noavx2              Do not use AVX2 instructions, a slower compatibility mode for older devices.
-  --failsafe            Use failsafe mode, extremely slow CPU only compatibility mode that should work on all devices. Can be combined with   
-                        useclblast if your device supports OpenCL.
+  --failsafe            Use failsafe mode, extremely old CPU compatibility mode that should work on all devices.
   --debugmode [DEBUGMODE]
                         Shows additional debug info in the terminal.
   --onready [shell command]
@@ -780,7 +767,7 @@ Advanced Commands:
   --savedatafile [savefile]
                         If enabled, creates or opens a persistent database file on the server, that allows users to save and load their data  
                         remotely. A new file is created if it does not exist.
-  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled     
+  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled
                         when running a horde worker.
   --ssl [cert_pem] [[key_pem] ...]
                         Allows all content to be served over SSL instead. A valid UNENCRYPTED SSL cert and key .pem files must be provided    
@@ -853,6 +840,8 @@ Advanced Commands:
                         Allow the gendefaults parameters to overwrite the original value in API payloads.
   --mcpfile [mcp json file]
                         Specify path to mcp.json which contains the Cladue Desktop compatible MCP server config.
+  --device <dev1,dev2,..>, -dev <dev1,dev2,..>
+                        Set llama.cpp compatible device selection override. Comma separated. Overrides normal device choices.
 
 Horde Worker Commands:
   --hordemodelname [name]
@@ -884,6 +873,8 @@ Image Generation Commands:
   --sdphotomaker [filename]
                         PhotoMaker is a model that allows face cloning. Specify a PhotoMaker safetensors model which will be applied
                         replacing img2img. SDXL models only. Leave blank if unused.
+  --sdupscaler [filename]
+                        You can use ESRGAN as an upscaling model to resize images. Leave blank if unused.
   --sdflashattention    Enables Flash Attention for image generation.
   --sdoffloadcpu        Offload image weights in RAM to save VRAM, swap into VRAM when needed.
   --sdvaecpu            Force VAE to CPU only for image generation.
@@ -892,7 +883,7 @@ Image Generation Commands:
                         Enables Conv2D Direct. May improve performance or reduce memory usage. Might crash if not supported by the backend.   
                         Can be 'off' (default) to disable, 'full' to turn it on for all operations, or 'vaeonly' to enable only for the VAE.  
   --sdvae [filename]    Specify an image generation safetensors VAE which replaces the one in the model.
-  --sdvaeauto           Uses a built-in VAE via TAE SD, which is very fast, and fixed bad VAEs.
+  --sdvaeauto           Uses a built-in tiny VAE via TAE SD, which is very fast, and fixed bad VAEs.
   --sdquant [[quantization level 0/1/2]]
                         If specified, loads the model quantized to save memory. 0=off, 1=q8, 2=q4
   --sdlora [filename]   Specify an image generation LORA safetensors model to be applied.
