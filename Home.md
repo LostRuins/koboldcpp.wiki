@@ -111,7 +111,10 @@ Just running with `--usecuda` or `--usevulkan` will perform prompt processing on
 - 32 layers with LLAMA 7B
 - 18 layers with LLAMA 13B
 - 8 layers with LLAMA 30B
-You can specify `--gpulayers -1` and allow KoboldCpp to guess how many layers it should offload, though this is often not the most accurate, and doesn't work accurately for multi-gpu setups. You are recommended to determine the optimal layer fit through trial and error for best results.
+You can specify `--gpulayers -1` and allow KoboldCpp to guess how many layers it should offload, though this is often not the most accurate, and doesn't work accurately for multi-gpu setups. You are recommended to determine the optimal layer fit through trial and error for best results. In new versions, the autofit will be triggered with `-1` layers which automatically handles all layer estimations.
+
+### **What does `--autofit` do?**  
+Using `--autofit` makes KoboldCpp automatically try to give the a good fit for a specified text model on your GPU. It will set the appropriate layers, MoE tensor overrides and tensor splits to try and use an optimal amount of memory. It's also enabled if you set `--gpulayers` to `-1` and do not set any incompatible flags (Autofit is not compatible with manual tensor overrides, tensor splits or `--moecpu`).
 
 ### **How can I run KoboldCpp on my android phone (Termux)?**  
 Inference directly on a mobile device is probably not optimal as it's likely to be slow and memory limited. Consider running it remotely instead, as described in the "Running remotely over network" section. If you still want to proceed, the best way on Android is to build and run KoboldCpp within Termux. Also, check out the guide below "Installing KoboldCpp on Android via Termux".
@@ -222,6 +225,12 @@ You can pass an optional ChatCompletions Adapter JSON file to force custom instr
 ```
 KoboldCpp comes with a few built in adapters included for convenience. The `AutoGuess.json` adapter will try to heuristically infer the correct instruct template to be used for the chat completions endpoint, based on the detected Jinja template from the model.
 
+### **What is `--jinja` and `--jinjatools`**  
+Some models require very specific instruct tags and instruct templates to work correctly. Using the `--jinja` flag will enable this template to be used directly with a jinja parser in Chat Completions mode. If `--jinjatools` is provided, the template will be used for tool calls as well, replacing KoboldCpp's universal tool calling.
+
+### **What is `--smartcache`**  
+This is a feature that allows intelligent context switching by saving KV cache snapshots to RAM. When used, it will record "save states" of your conversation session when you change to a different one (or for RNN models, at some intervals). Then when it detects an old snapshot can be reused, it will load that snapshot, saving effort reprocessing the entire prompt again. Uses more memory based on the number of cache slots used, which can be defined by `--smartcache X` for X slots.
+
 ### **How to use `--onready`**  
 This is an advanced parameter intended for script or command line usage. You can pass a terminal command (e.g. start a python script) to be executed after Koboldcpp has finished loading. This runs as a subprocess, and can be useful for starting cloudflare tunnels, displaying URLs etc.
 
@@ -293,6 +302,7 @@ GGUF embedding models can now be loaded with `--embeddingsmodel` and accessed fr
 
 ### **Flash Attention**  
 `--flashattention` can be used to enable flash attention when running with Vulkan or CUDA, which can be more memory efficient especially at large context sizes. It's also supported on image generation using `--sdflashattention`
+- Update: Flash attention is now enabled **by default** and can be disabled with `--noflashattention` instead.
 
 ### **Sliding Window Attention (SWA)**  
 Sliding Window Attention mode uses much less memory for the KV cache, use `--useswa` to enable. Note: SWA mode is not compatible with ContextShifting, and may result in degraded output when used with FastForwarding.
@@ -428,6 +438,7 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdloramult        Set the LoRA multiplier
 --sdvae             Set a custom VAE
 --sdvaeauto         Use built in fallback VAE (TAESD)
+--sdvaecpu          Runs the VAE on CPU, will be slower but can fix issues.
 --sdtiledvae        Adjust the automatic VAE tiling trigger for images above this size. 0 disables VAE tiling.
 --sdt5xxl           For Flux and SD3, you need to load a T5-XXL language model as well. Some files bundle it with the main model.
 --sdclip1           For Flux and SD3, you need to load a Clip-L model as well. Some files bundle it with the main model.
@@ -435,12 +446,14 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdphotomaker      Load a Photomaker model along with another SDXL model, allowing you to do face cloning.
 --sdflashattention  Enables flash attention for image generation.
 --sdconvdirect      Toggles Conv direct. Generally not needed.
+--sdoffloadcpu      Swaps away components from GPU memory when not in-use. Useful if you have low VRAM.
+--sdclipcpu         Runs CLIP or text encoding models on the GPU instead, can be faster.
 ```
   - For a quick example, [here are some known working Image Generation models you can try](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
 
 ### **What about Image Editing?**  
-This can be done with the Flux Kontext model, which is a powerful image editing model based on Flux that can edit images using natural language. Easily replace backgrounds, edit text, or add extra items into your images. You can [download a ready-to-use kcppt template here](https://huggingface.co/koboldcpp/kcppt/resolve/main/Flux-Kontext.kcppt), simply load it into KoboldCpp and all necessary model files will be downloaded on launch. Then open StableUI at http://localhost:5001/sdui, add your prompt, reference images and generate. Alternatively, you can use any normal SDXL image model and do editing with the Img2Img and inpainting tools in StableUI.
+This can be done with the Flux Kontext, Flux Klein, and Qwen Image Edit models. They are powerful image editing models that can edit images using natural language. Easily replace backgrounds, edit text, or add extra items into your images. For a quick test with Flux Kontext, you can [download a ready-to-use kcppt template here](https://huggingface.co/koboldcpp/kcppt/resolve/main/Flux-Kontext.kcppt), simply load it into KoboldCpp and all necessary model files will be downloaded on launch. Then open StableUI at http://localhost:5001/sdui, add your prompt, reference images and generate. Alternatively, you can use any normal SDXL image model and do editing with the Img2Img and inpainting tools in StableUI.
 
 ## Kobold Lite Web UI
 
@@ -569,6 +582,8 @@ Stop Sequences are a set of specially designated tokens or phrases that should m
 - Back - This functions like an Undo button, reversing the most recent action or AI response.
 - Redo - This is a Redo button, which reverses the 'Back' button and restores deleted text from history.
 - Retry - This button retries your most recent action or message, useful if you don't like the AI response and want something different.
+- Branch - This button allows you to create parallel 'Branches' in your session, which duplicates the current conversation which then becomes an independent divergent conversation history. It can be used to explore alternative responses or paths.
+- Add File - This is used to attach media to the AI, such as uploading images and audio. You can also use it to generate images, audio and text-to-speech if you have the models for them loaded and they are enabled in settings.
 - Edit - This is not a button but a checkbox toggle. When enabled, you'll be able to retroactively modify any part of your existing story, or the response from the AI.
 
 ### **My chat mode is malfunctioning. How do I stop the AI from replying as myself?**  
@@ -597,6 +612,9 @@ Kobold Lite supports many file formats, automatically determined when the file i
 - Oobabooga charaacter and story exports
 - Agnai and Tavern world info formats
 - Raw text files
+
+### **What are Usermods?**
+- Usermods are custom chunks of third-party user-provided javascript that can be added to modify your KoboldAI Lite experience. It can replace functions or monkey patch them, or modify the browser client itself. A sample script is provided for your convenience.
 
 ### **Where can I find the source code for Kobold Lite? What about the online version?**  
 The source code for Kobold Lite is under AGPLv3, and [can be found here](https://github.com/LostRuins/lite.koboldai.net).
@@ -664,7 +682,7 @@ KoboldCpp offers a TextDB Document Lookup in KoboldAI Lite - This is a very rudi
 
 ### **What does --overridekv and --overridetensors do?**  
 They are launcher flags which work in the same way as llama.cpp's `--override-kv` and `--override-tensor` flags.
-`--overridekv` allows you to specify a single metadata property to be overwritten. Input format is `keyname=type:value`
+`--overridekv` allows you to specify a single metadata property to be overwritten. Input format is `keyname=type:value`. You can also specify multiple values separated by commas
 `--overridetensors` allow you to place tensors matching a pattern onto a specific backend. Input format is `tensornamepattern=buffertype`
 
 ### **Are my chats private? What is with the Share button?**  
