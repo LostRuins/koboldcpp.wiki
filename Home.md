@@ -148,7 +148,7 @@ There are multiple ways to use KoboldCpp on a different device over the network.
 1. If on a different LAN (Windows or Linux) - Use a Cloudflared tunnel. After launching KoboldCpp with default port 5001, run the `Remote-Link.cmd` included in the repo, which will create a cloudflared tunnel. Then just open your mobile browser to the displayed trycloudflare URL. In newer versions of KoboldCpp, there's a helper command to do all that for you, simply use `--remotetunnel` and it will proceed to setup a tunnel with a usable URL.
 2. If on a different LAN (Any, Public) - Use the AI Horde. KoboldCpp comes with an embedded AI Horde worker (see section on Horde). You can start a worker, and then connect to it via the web version of Kobold Lite at https://lite.koboldai.net
 3. If on same LAN - If you're on the same Wifi network, you can probably connect over LAN by navigating to the local IP of the host device (the PC running koboldcpp). For example, http://192.168.1.85:5001 or similar, check your LAN IP address. If that fails, try using the `--host` option with your LAN IP. If you setup port forwarding to a public IP, then it will be accessible over the internet as well.
-4. There is a [Colab Notebook](https://github.com/LostRuins/koboldcpp/blob/concedo/colab.ipynb) included here. It should work out of the box. use it at your own risk.
+4. There is a [Colab Notebook](https://github.com/LostRuins/koboldcpp/blob/concedo/colab.ipynb) included here. It should work out of the box, and is powered by Google Cloud GPUs. use it at your own risk.
 
 ### **What port does Koboldcpp use? How do I change the port that koboldcpp uses?**  
 By default KoboldCpp uses port 5001, but this can be changed with the `--port` launch parameter. You would connect your browser locally to that port for the UI or API, in the format http://localhost:port (e.g. http://localhost:5001). If the connection does not work, check your wifi or firewall settings, or try using a different port.
@@ -292,6 +292,7 @@ This only affects multi-GPU setups, and controls how the tensors are divided bet
 LoRA is an adapter model that can be applied on top of the weights of an existing model to modify them, adjusting their output similar to the finetuning process. An alternative is to merge the LoRA into the model before converting the end result into GGUF format for optimal quality.
 - For text models, you can select a lora with `--lora` and set the strength with `--loramult`. Text LoRAs are quite uncommon and seldom useful.
 - For image models, LoRAs are more common and widely used. Set it with `--sdlora` and adjust strength with `--sdloramult`
+- `--sdlora` now supports specifying directories as well. All the image LoRAs there will be loadable at runtime by using the LoRA syntax in your image generation prompt in the form `<lora:filename:multiplier>`.
 
 ### **What is mmproj (Vision and Audio)**  
 `--mmproj` can be used to load a multimodal projector onto a model (e.g. LLaVA), allowing the model to have AI vision/audio capabilities, to perceive and react to images or sounds you send it. KoboldCpp supports a variety of options, for quick testing of vision and audio input, Qwen-Omni is recommended, you download the [base model](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/Qwen2.5-Omni-3B-Q4_K_M.gguf?download=true) and then the [mmproj](https://huggingface.co/ggml-org/Qwen2.5-Omni-3B-GGUF/resolve/main/mmproj-Qwen2.5-Omni-3B-Q8_0.gguf?download=true) and load both. Multiple images and audio files can be used together, though be aware that you will need a high context especially for large audio files.
@@ -312,7 +313,7 @@ GGUF embedding models can now be loaded with `--embeddingsmodel` and accessed fr
 Sliding Window Attention mode uses much less memory for the KV cache, use `--useswa` to enable. Note: SWA mode is not compatible with ContextShifting, and may result in degraded output when used with FastForwarding.
 
 ### **Quantized KV Cache**  
-You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that fully quantized KV cache is only available if `--flashattention` is used, otherwise only K cache can be quantized.
+You can now utilize the Quantized KV Cache feature in KoboldCpp with `--quantkv [level]`, where `level 0=f16, 1=q8, 2=q4`. Note that fully quantized KV cache is only available if flash attention is used, otherwise only K cache can be quantized.
 
 ### **Speculative Decoding (Draft Models)**  
 You can explore speculative decoding by loading a draft model. This is intended to be a smaller fast model with the same vocab as the big model, that tries to speed up inference by guessing tokens. Use `--draftmodel` to select the speculative decoding model.
@@ -327,19 +328,30 @@ You can explore speculative decoding by loading a draft model. This is intended 
 You can switch models, settings and configs at runtime. This also allows for remote model swapping. Launch with `--admin` to enable this feature, and also provide `--admindir` containing `.kcpps` launch configs. Optionally, provide `--adminpassword` to secure admin functions. You will be able to swap between any model's config at runtime from the Admin panel in Lite. You can prepare `.kcpps` configs for different layers, backends, models, etc.
 KoboldCpp will then terminate the current instance and relaunch to a new config.
 
+### **What is Router mode? How can I hotswap models?**  
+Automatic model and config hotswapping is finally available in the OpenAI Compatible API. Note that this functions differently from the llama.cpp version, it's more like llama-swap, allowing you to perform full config-reloads similar to the existing admin endpoint, but also within the existing request and response via a reverse proxy. Requires admin mode enabled. Enable it with --routermode. Streaming is supported with a small delay. You can hotswap between models within each OpenAI API request by using router mode, which can be enabled with `--routermode` (requires admin mode). When router mode is enabled, sending a request referencing a different model will automatically unload the current model, load the desired model and then completely the request, all within the same response. 
+
+### **Can I unload models automatically after some idle time?**  
+You can set an idle timeout with `--adminunloadtimeout`. This unloads the existing config (unloading all models) after a specified number of seconds. Works best with router mode to allow for auto reloading. Can also manually reload with admin endpoint.
+
+
 ### **What is Whisper?**  
 Whisper is a speech-to-text model that can be used for transcription and voice control within Kobold Lite. Load a Whisper GGML model with `--whispermodel`. In Kobold Lite, uses microphone when enabled in settings panel. You can use Push-To-Talk (PTT) or automatic Voice Activity Detection (VAD) aka Hands Free Mode, everything runs locally within your browser including resampling and wav format conversion, and interfaces directly with the KoboldCpp transcription endpoint.
 
 If you're using OpenWebUI or other OpenAI-compatible clients that send /v1/audio/transcriptions in formats like webm/mp3 — you'll need to convert to WAV. [Here is a simple third party proxy script that does it](https://github.com/user-attachments/files/20555552/OPEN-WEBUI%2BKOBOLDCPP-DLYA-WHISPER-proxy.py.txt) written by @AliveDedSec
 
 ### **What is Text To Speech?**  
-KoboldCpp supports two main text to speech options, OuteTTS and Kokoro. Parler and Dia are also supported but not recommended.
-- The recommended option is Kokoro, which is a single standalone TTS model that works very quickly with good quality. [Download it here](https://huggingface.co/koboldcpp/tts/resolve/main/Kokoro_no_espeak_Q4.gguf) and load it with `--ttsmodel`. You can then enable narration in KoboldAI Lite, or simply generate speech with "Add File".
-- OuteTTS is another text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
+KoboldCpp supports three main text to speech options, Qwen3TTS, OuteTTS and Kokoro. Parler and Dia are also supported but not recommended.
+- The recommended option for weak GPUs is Kokoro, which is a single standalone TTS model that works very quickly with good quality. [Download it here](https://huggingface.co/koboldcpp/tts/resolve/main/Kokoro_no_espeak_Q4.gguf) and load it with `--ttsmodel`. You can then enable narration in KoboldAI Lite, or simply generate speech with "Add File".
+- For powerful GPUs, Qwen3TTS is the best option. It's recommended to use the **Vulkan** backend with `--ttsgpu` to run it. You can get the Qwen3TTS GGUFs here: [Qwen3TTS 1.7B Model](https://huggingface.co/koboldcpp/tts/resolve/main/Qwen3-TTS-12Hz-1.7B-Base-q8_0.gguf) and [Qwen3TTS WavTokenizer](https://huggingface.co/koboldcpp/tts/blob/main/qwen3-tts-tokenizer-q8_0.gguf), which you should load with `--ttsmodel` and `--ttswavtokenizer` respectively. 0.6B models are also available on our huggingface. Lastly, if you want to use voice cloning, select a directory containing sample .wav files with `--ttsdir` (only qwen3tts can voice clone), you can then use the voice samples to make voice clones by selecting that voice in your request.
+- OuteTTS is another older text-to-speech model that can be used for narration by generating audio within Kobold Lite. You need two models, an OuteTTS GGUF and a WavTokenizer GGUF which you can find [here](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file). Once downloaded, load them in the Audio tab or using `--ttsmodel` and `--ttswavtokenizer`. 
   - You can also use `--ttsgpu` to load them on the GPU instead.
   - Use `--ttsthreads` to set a custom thread count used.
   - Use `--ttsmaxlen` to limit the maximum amount of audio tokens that will be generated in output for a request.
   - Check the API documentation to see how to change speakers or use voice cloning.
+
+### **Can I generate music within KoboldCpp?**  
+As of v1.110, Music Generation is now possible inside KoboldCpp using the AceStep 1.5 model. Requires 4 files (AceStep LM, diffusion, embedder and VAE which are found https://huggingface.co/koboldcpp/music/tree/main), but for your convenience you can load the [.kcppt template for 6GB users](https://huggingface.co/koboldcpp/music/resolve/main/ace-step-sftturbo-6GB-1.7B.kcppt). A music gen GUI has also been added and is available at http://localhost:5001/musicui
 
 ### **Can I use SSL?**  
 You can now import your own SSL cert to use with KoboldCpp and serve it over HTTPS with `--ssl [cert.pem] [key.pem]` or via the GUI. The `.pem` files must be unencrypted, you can also generate them with OpenSSL, eg. `openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 365 -config openssl.cnf -nodes` for your own self signed certificate.
@@ -609,6 +621,9 @@ KoboldCpp can be set to handle opening `.kcpps` and `.gguf` files by default whe
 [KoboldAI United](https://github.com/henk717/KoboldAI) is the current actively developed version of KoboldAI, while [KoboldAI Client](https://github.com/KoboldAI/KoboldAI-Client) is the classic/legacy (Stable) version of KoboldAI that is no longer actively developed.  
 KoboldCpp maintains compatibility with both UIs, that can be accessed via the `AI/Load Model > Online Services > KoboldAI API` menu, and providing the URL generated after launching KoboldCpp.  
 
+### **What GUIs are available or provided for KoboldCpp**  
+By default, KoboldCpp bundles the KoboldAI Lite Web UI which can be found at http://localhost:5001, this UI is capable of accessing almost all KoboldCpp features and is recommended as a first option. For those who prefer a more corporate looking UI, we bundle the llama.cpp GUI as well at http://localhost:5001/lcpp/ which runs in parallel. For music generation, we provide a Music Gen UI at http://localhost:5001/musicui. For image generation, StableUI is bundled at http://localhost:5001/sdui. Lastly, KoboldCpp can also be connected to by third party UIs such as SillyTavern, through the OpenAI and Ollama compatible APIs exposed.
+
 ### **What is Horde? How do I use it? How do I share my model with Horde?**  
 The AI Horde is a crowdsourced distributed cluster of Image generation workers and Text generation workers, where people can share their own processing power to generate images and text for other users. KoboldCpp now comes included with an embedded *lightweight Horde Worker* which allows anyone to share their ggml models with the AI Horde without downloading additional dependences apart from KoboldCpp.
 - To use Horde as an end-user, you can go to https://lite.koboldai.net
@@ -660,6 +675,9 @@ KoboldCpp offers a TextDB Document Lookup in KoboldAI Lite - This is a very rudi
 
 ### **What is the `--gendefaults` and `--gendefaultsoverwrite` flags?**  
 You can insert additional generation parameters from the KoboldCpp backend using the `--gendefaults` flag, which accepts a JSON dictionary. For example, doing `--gendefaults "{\"temperature\":0.9}"` will apply a 0.9 temperature if unspecified. If `--gendefaultsoverwrite` is set, then it will override any values sent by the API, effectively forcing this parameter for all requests.
+
+### **Where do models I specify by URL get downloaded?**  
+By default, all models downloaded via a URL will be stored in the same directory as your KoboldCpp.exe or binary file. You can set a different directory with `--downloaddir`
 
 ### **What does --overridekv and --overridetensors do?**  
 They are launcher flags which work in the same way as llama.cpp's `--override-kv` and `--override-tensor` flags.
