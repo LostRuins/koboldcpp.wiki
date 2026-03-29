@@ -437,7 +437,7 @@ Yes, KoboldCpp now natively supports Local Image Generation, thanks to stable-di
 --sdflashattention  Enables flash attention for image generation.
 --sdconvdirect      Toggles Conv direct. Generally not needed.
 --sdoffloadcpu      Swaps away components from GPU memory when not in-use. Useful if you have low VRAM.
---sdclipcpu         Runs CLIP or text encoding models on the GPU instead, can be faster.
+--sdclipgpu         Runs CLIP or text encoding models on the GPU instead, can be faster.
 ```
   - For a quick example, [here are some known working Image Generation models you can try](https://github.com/LostRuins/koboldcpp/wiki#getting-an-ai-model-file)
   - If you're running a shared server, it's recommended to use both `--sdclamped` and `--sdquant` to avoid running out of memory.
