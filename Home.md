@@ -326,7 +326,11 @@ You can explore speculative decoding by loading a draft model. This is intended 
 
 ### **What is Admin mode? Can I switch models at runtime?**  
 You can switch models, settings and configs at runtime. This also allows for remote model swapping. Launch with `--admin` to enable this feature, and also provide `--admindir` containing `.kcpps` launch configs. Optionally, provide `--adminpassword` to secure admin functions. You will be able to swap between any model's config at runtime from the Admin panel in Lite. You can prepare `.kcpps` configs for different layers, backends, models, etc.
-KoboldCpp will then terminate the current instance and relaunch to a new config.
+KoboldCpp will then terminate the current instance and relaunch to a new config.  
+
+<img width="506" height="425" alt="image" src="https://github.com/user-attachments/assets/ac772307-db51-4175-9ab1-22d175af02f4" />  
+
+After launching in Admin mode, you get an extra button in KoboldAI Lite that will allow you to easily swap between .kcpps configs. If you select two configs, they will be combined during load.
 
 ### **What is Router mode? How can I hotswap models?**  
 Automatic model and config hotswapping is finally available in the OpenAI Compatible API. Note that this functions differently from the llama.cpp version, it's more like llama-swap, allowing you to perform full config-reloads similar to the existing admin endpoint, but also within the existing request and response via a reverse proxy. Requires admin mode enabled. Enable it with --routermode. Streaming is supported with a small delay. You can hotswap between models within each OpenAI API request by using router mode, which can be enabled with `--routermode` (requires admin mode). When router mode is enabled, sending a request referencing a different model will automatically unload the current model, load the desired model and then completely the request, all within the same response. 
