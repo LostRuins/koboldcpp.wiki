@@ -807,7 +807,7 @@ Advanced Commands:
                         GPU layer distribution ratio for draft model (default=same as main). Only works if multi-GPUs selected for MAIN model and
                         tensor_split is set!
   --password [API key]  Enter a password required to use this instance. This key will be required for all text endpoints. Image endpoints are not
-                        secured.
+                        secured. Can also be set with env var KOBOLDCPP_PASSWORD
   --ratelimit [seconds]
                         If enabled, rate limit generative request by IP address. Each IP can only send a new request once per X seconds.
   --ignoremissing       Ignores all missing non-essential files, just skipping them instead.
@@ -818,13 +818,15 @@ Advanced Commands:
   --jinja_tools, --jinja-tools, --jinjatools
                         Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool calls are done    
                         with jinja.
+  --jinja_kwargs {"parameter":"value",...}, --jinja-kwargs {"parameter":"value",...}, --jinjakwargs {"parameter":"value",...}, --chat-template-kwargs {"parameter":"value",...}
+                        Set additiona fields for Jinja JSON template parser, must be a valid JSON object.
   --noflashattention, --no-flash-attn, -nofa
                         Disables flash attention.
   --lowvram, -nkvo, --no-kv-offload
                         If supported by the backend, do not offload KV to GPU (lowvram mode). Not recommended, will be slow.
   --quantkv [quantization level 0/1/2]
-                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4. Requires Flash Attention for full effect, otherwise only K cache is   
-                        quantized.
+                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4, 3=bf16. Requires Flash Attention for full effect, otherwise only K    
+                        cache is quantized.
   --smartcontext        Reserving a portion of context to try processing less frequently. Outdated. Not recommended.
   --unpack destination  Extracts the file contents of the KoboldCpp binary into a target directory.
   --exportconfig [filename]
@@ -952,13 +954,16 @@ Embeddings Model Commands:
 Administration Commands:
   --admin               Enables admin mode, allowing you to unload and reload different configurations or models.
   --adminpassword [password]
-                        Require a password to access admin functions. You are strongly advised to use one for publically accessible instances!
+                        Require a password to access admin functions. You are strongly advised to use one for publically accessible instances! Can also    
+                        be set with env var KOBOLDCPP_ADMINPASSWORD
   --admindir [directory]
                         Specify a directory to look for .kcpps configs in, which can be used to swap models.
   --adminunloadtimeout ADMINUNLOADTIMEOUT
                         Set an idle timeout in seconds after which KoboldCpp will automatically unload the current model.
   --routermode          Router mode uses a reverse proxy router, allowing you to easily hotswap models and configs within a single request. Requires       
                         admin mode.
+  --autoswapmode        Autoswap mode builds on router mode to allow switching of model types within the same config automatically. Requires admin mode    
+                        and router mode. All models desired must be defined within the same config.
 ```
 
 ---
