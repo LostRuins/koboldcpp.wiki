@@ -714,19 +714,20 @@ options:
   --threads [threads], -t [threads]
                         Use a custom number of threads if specified. Otherwise, uses an amount based on CPU cores
   --usecuda [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usecublas [[main GPU ID] [mmq|nommq] [rowsplit] ...], --usehipblas [[main GPU ID] [mmq|nommq] [rowsplit] ...]
-                        Use CUDA for GPU Acceleration. Requires CUDA. Enter a number afterwards to select and use 1 GPU. Leaving no number will use all    
-                        GPUs.
+                        Use CUDA for GPU Acceleration. Requires CUDA. Enter a number afterwards to select and use 1 GPU. Leaving no number will   
+                        use all GPUs.
   --usevulkan [[Device IDs] ...]
-                        Use Vulkan for GPU Acceleration. Can optionally specify one or more GPU Device ID (e.g. --usevulkan 0), leave blank to
+                        Use Vulkan for GPU Acceleration. Can optionally specify one or more GPU Device ID (e.g. --usevulkan 0), leave blank to    
                         autodetect.
   --usecpu              Do not use any GPU acceleration (CPU Only)
   --contextsize [256 to 262144], --ctx-size [256 to 262144], -c [256 to 262144]
-                        Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts. (default 8192).
+                        Controls the memory allocated for maximum context size, only change if you need more RAM for big contexts. (default       
+                        8192).
   --gpulayers [[GPU layers]], --gpu-layers [[GPU layers]], --n-gpu-layers [[GPU layers]], -ngl [[GPU layers]]
-                        Set number of layers to offload to GPU when using GPU. Requires GPU. Set to -1 to try autodetect, set to 0 to disable GPU
-                        offload.
-  --tensor_split [Ratios] [[Ratios] ...], --tensorsplit [Ratios] [[Ratios] ...], --tensor-split [Ratios] [[Ratios] ...], -ts [Ratios] [[Ratios] ...]       
-                        For CUDA and Vulkan only, ratio to split tensors across multiple GPUs, space-separated list of proportions, e.g. 7 3
+                        Set number of layers to offload to GPU when using GPU. Requires GPU. Set to -1 to try autodetect, set to 0 to disable     
+                        GPU offload.
+  --tensor_split [Ratios] [[Ratios] ...], --tensorsplit [Ratios] [[Ratios] ...], --tensor-split [Ratios] [[Ratios] ...], -ts [Ratios] [[Ratios] ...]
+                        For CUDA and Vulkan only, ratio to split tensors across multiple GPUs, space-separated list of proportions, e.g. 7 3      
   --autofit, --fit, -fit
                         Automatically attempt to fit the model in the best possible way. Overrides everything else. Experimental.
   --showgui             Always show the GUI instead of launching the model right away when loading settings from a .kcpps file.
@@ -738,8 +739,8 @@ Advanced Commands:
   --maingpu [Device ID], --main-gpu [Device ID], -mg [Device ID]
                         Only used in a multi-gpu setup. Sets the index of the main GPU that will be used.
   --batchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --blasbatchsize {-1,16,32,64,128,256,512,1024,2048,4096}, --batch-size {-1,16,32,64,128,256,512,1024,2048,4096}, -b {-1,16,32,64,128,256,512,1024,2048,4096}
-                        Sets the batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other benefits     
-                        like GPU offload.
+                        Sets the batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other     
+                        benefits like GPU offload.
   --blasthreads [threads], --batchthreads [threads], --threadsbatch [threads], --threads-batch [threads]
                         Use a different number of threads during batching if specified. Otherwise, has the same value as --threads
   --lora [lora_filename] [[lora_filename] ...]
@@ -748,12 +749,12 @@ Advanced Commands:
   --noshift, --no-context-shift
                         If set, do not attempt to Trim and Shift the GGUF context.
   --nofastforward       If set, do not attempt to fast forward GGUF context (always reprocess). Will also enable noshift
-  --useswa              If set, allows Sliding Window Attention (SWA) KV Cache, which saves memory but cannot be used with context shifting.
+  --useswa              If set, allows Sliding Window Attention (SWA) KV Cache, which saves memory but cannot be used with context shifting.      
   --smartcache [limit]  Enables intelligent context switching by saving KV cache snapshots to RAM. Requires fast forwarding.
   --ropeconfig [rope-freq-scale] [[rope-freq-base] ...]
-                        If set, uses customized RoPE scaling from configured frequency scale and frequency base (e.g. --ropeconfig 0.25 10000).
-                        Otherwise, uses NTK-Aware scaling set automatically based on context size. For linear rope, simply set the freq-scale and ignore   
-                        the freq-base
+                        If set, uses customized RoPE scaling from configured frequency scale and frequency base (e.g. --ropeconfig 0.25 10000).   
+                        Otherwise, uses NTK-Aware scaling set automatically based on context size. For linear rope, simply set the freq-scale     
+                        and ignore the freq-base
   --overridenativecontext [trained context]
                         Overrides the native trained context of the loaded model with a custom value to be used for Rope scaling.
   --usemmap             If set, uses mmap to load model.
@@ -767,30 +768,31 @@ Advanced Commands:
   --benchmark [[filename]]
                         Do not start server, instead run benchmarks. If filename is provided, appends results to provided file.
   --prompt [prompt], -p [prompt]
-                        Passing a prompt string triggers a direct inference, loading the model, outputs the response to stdout and exits. Can be used      
-                        alone or with benchmark.
-  --cli                 Does not launch KoboldCpp HTTP server. Instead, enables KoboldCpp from the command line, accepting interactive console input and   
-                        displaying responses to the terminal.
+                        Passing a prompt string triggers a direct inference, loading the model, outputs the response to stdout and exits. Can be  
+                        used alone or with benchmark.
+  --cli                 Does not launch KoboldCpp HTTP server. Instead, enables KoboldCpp from the command line, accepting interactive console    
+                        input and displaying responses to the terminal.
   --genlimit [token limit], --promptlimit [token limit]
-                        Sets the maximum number of generated tokens, it will restrict all generations to this or lower. Also usable with --prompt or       
-                        --benchmark.
+                        Sets the maximum number of generated tokens, it will restrict all generations to this or lower. Also usable with
+                        --prompt or --benchmark.
   --multiuser [limit]   Runs in multiuser mode, which queues incoming requests instead of blocking them.
   --multiplayer         Hosts a shared multiplayer session that others can join.
   --websearch           Enable the local search engine proxy so Web Searches can be done.
-  --remotetunnel        Uses Cloudflare to create a remote tunnel, allowing you to access koboldcpp remotely over the internet even behind a firewall.     
+  --remotetunnel        Uses Cloudflare to create a remote tunnel, allowing you to access koboldcpp remotely over the internet even behind a      
+                        firewall.
   --highpriority        Experimental flag. If set, increases the process CPU priority, potentially speeding up generation. Use caution.
-  --foreground          Windows only. Sends the terminal to the foreground every time a new prompt is generated. This helps avoid some idle slowdown       
-                        issues.
+  --foreground          Windows only. Sends the terminal to the foreground every time a new prompt is generated. This helps avoid some idle       
+                        slowdown issues.
   --preloadstory [savefile]
-                        Configures a prepared story json save file to be hosted on the server, which frontends (such as KoboldAI Lite) can access over     
-                        the API.
+                        Configures a prepared story json save file to be hosted on the server, which frontends (such as KoboldAI Lite) can        
+                        access over the API.
   --savedatafile [savefile]
-                        If enabled, creates or opens a persistent database file on the server, that allows users to save and load their data remotely. A   
-                        new file is created if it does not exist.
-  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled when running a   
-                        horde worker.
+                        If enabled, creates or opens a persistent database file on the server, that allows users to save and load their data      
+                        remotely. A new file is created if it does not exist.
+  --quiet               Enable quiet mode, which hides generation inputs and outputs in the terminal. Quiet mode is automatically enabled when    
+                        running a horde worker.
   --ssl [cert_pem] [[key_pem] ...]
-                        Allows all content to be served over SSL instead. A valid UNENCRYPTED SSL cert and key .pem files must be provided
+                        Allows all content to be served over SSL instead. A valid UNENCRYPTED SSL cert and key .pem files must be provided        
   --nocertify           Allows insecure SSL connections. Use this if you have cert errors and need to bypass certificate restrictions.
   --mmproj [filename]   Select a multimodal projector file for vision models like LLaVA.
   --mmprojcpu, --no-mmproj-offload
@@ -804,20 +806,20 @@ Advanced Commands:
   --draftgpulayers [layers], --gpu-layers-draft [layers], --n-gpu-layers-draft [layers], -ngld [layers]
                         How many layers to offload to GPU for the draft model (default=full offload)
   --draftgpusplit [Ratios] [[Ratios] ...]
-                        GPU layer distribution ratio for draft model (default=same as main). Only works if multi-GPUs selected for MAIN model and
-                        tensor_split is set!
-  --password [API key]  Enter a password required to use this instance. This key will be required for all text endpoints. Image endpoints are not
-                        secured. Can also be set with env var KOBOLDCPP_PASSWORD
+                        GPU layer distribution ratio for draft model (default=same as main). Only works if multi-GPUs selected for MAIN model     
+                        and tensor_split is set!
+  --password [API key]  Enter a password required to use this instance. This key will be required for all text endpoints. Image endpoints are     
+                        not secured. Can also be set with env var KCPP_PASSWORD
   --ratelimit [seconds]
                         If enabled, rate limit generative request by IP address. Each IP can only send a new request once per X seconds.
   --ignoremissing       Ignores all missing non-essential files, just skipping them instead.
   --chatcompletionsadapter [filename]
                         Select an optional ChatCompletions Adapter JSON file to force custom instruct tags.
-  --jinja               Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool calls are done    
-                        without jinja.
+  --jinja               Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool calls    
+                        are done without jinja.
   --jinja_tools, --jinja-tools, --jinjatools
-                        Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool calls are done    
-                        with jinja.
+                        Enables using jinja chat template formatting for chat completions endpoint. Other endpoints are unaffected. Tool calls    
+                        are done with jinja.
   --jinja_kwargs {"parameter":"value",...}, --jinja-kwargs {"parameter":"value",...}, --jinjakwargs {"parameter":"value",...}, --chat-template-kwargs {"parameter":"value",...}
                         Set additiona fields for Jinja JSON template parser, must be a valid JSON object.
   --noflashattention, --no-flash-attn, -nofa
@@ -825,8 +827,8 @@ Advanced Commands:
   --lowvram, -nkvo, --no-kv-offload
                         If supported by the backend, do not offload KV to GPU (lowvram mode). Not recommended, will be slow.
   --quantkv [quantization level 0/1/2]
-                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4, 3=bf16. Requires Flash Attention for full effect, otherwise only K    
-                        cache is quantized.
+                        Sets the KV cache data type quantization, 0=f16, 1=q8, 2=q4, 3=bf16. Requires Flash Attention for full effect, otherwise  
+                        only K cache is quantized.
   --smartcontext        Reserving a portion of context to try processing less frequently. Outdated. Not recommended.
   --unpack destination  Extracts the file contents of the KoboldCpp binary into a target directory.
   --exportconfig [filename]
@@ -837,22 +839,26 @@ Advanced Commands:
   --moeexperts [num of experts]
                         How many experts to use for MoE models (default=follow gguf)
   --moecpu [[layers affected]], --n-cpu-moe [[layers affected]], -ncmoe [[layers affected]]
-                        Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU. If no value is provided, applies to all layers.        
+                        Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU. If no value is provided, applies to all       
+                        layers.
   --defaultgenamt DEFAULTGENAMT
-                        How many tokens to generate by default, if not specified. Must be smaller than context size. Usually, your frontend GUI will       
-                        override this.
+                        How many tokens to generate by default, if not specified. Must be smaller than context size. Usually, your frontend GUI   
+                        will override this.
   --nobostoken          Prevents BOS token from being added at the start of any prompt. Usually NOT recommended for most models.
-  --enableguidance      Enables the use of Classifier-Free-Guidance, which allows the use of negative prompts. Has performance and memory impact.
+  --enableguidance      Enables the use of Classifier-Free-Guidance, which allows the use of negative prompts. Has performance and memory
+                        impact.
   --maxrequestsize [size in MB]
-                        Specify a max request payload size. Any requests to the server larger than this size will be dropped. Do not change if unsure.     
+                        Specify a max request payload size. Any requests to the server larger than this size will be dropped. Do not change if    
+                        unsure.
   --overridekv [name=type:value], --override-kv [name=type:value]
-                        Override metadata value by key. Separate multiple values with commas. Format is name=type:value. Types: int, float, bool, str      
-  --overridetensors [tensor name pattern=buffer type], --override-tensor [tensor name pattern=buffer type], -ot [tensor name pattern=buffer type]
-                        Override selected backend for specific tensors matching tensor_name_regex_pattern=buffer_type, same as in llama.cpp.
-  --singleinstance      Allows this KoboldCpp instance to be shut down by any new instance requesting the same port, preventing duplicate servers from     
-                        clashing on a port.
-  --nopipelineparallel  Disable Pipeline Parallelism. Pipeline Parallelism provides faster multigpu speeds but using more memory, only active for
-                        multigpu.
+                        Override metadata value by key. Separate multiple values with commas. Format is name=type:value. Types: int, float,       
+                        bool, str
+  --overridetensors [tensor name pattern=buffer type], --override-tensor [tensor name pattern=buffer type], -ot [tensor name pattern=buffer type] 
+                        Override selected backend for specific tensors matching tensor_name_regex_pattern=buffer_type, same as in llama.cpp.      
+  --singleinstance      Allows this KoboldCpp instance to be shut down by any new instance requesting the same port, preventing duplicate
+                        servers from clashing on a port.
+  --nopipelineparallel  Disable Pipeline Parallelism. Pipeline Parallelism provides faster multigpu speeds but using more memory, only active     
+                        for multigpu.
   --gendefaults {"parameter":"value",...}
                         Sets extra default parameters for some fields in API requests, as a JSON string.
   --gendefaultsoverwrite
@@ -882,19 +888,19 @@ Image Generation Commands:
   --sdthreads [threads]
                         Use a different number of threads for image generation if specified. Otherwise, has the same value as --threads.
   --sdclamped [[maxres]]
-                        If specified, limit generation steps and image size for shared use. Accepts an extra optional parameter that indicates maximum     
-                        resolution (eg. 768 clamps to 768x768, min 512px, disabled if 0).
+                        If specified, limit generation steps and image size for shared use. Accepts an extra optional parameter that indicates    
+                        maximum resolution (eg. 768 clamps to 768x768, min 512px, disabled if 0).
   --sdclampedsoft [maxres]
-                        If specified, limit max image size to curb memory usage. Similar to --sdclamped, but less strict, allows trade-offs between width  
-                        and height (e.g. 640 would allow 640x640, 512x768 and 768x512 images).
+                        If specified, limit max image size to curb memory usage. Similar to --sdclamped, but less strict, allows trade-offs       
+                        between width and height (e.g. 640 would allow 640x640, 512x768 and 768x512 images).
   --sdt5xxl [filename]  Specify a T5-XXL safetensors model. Leave blank if prebaked or unused.
   --sdclip1 [filename], --sdclipl [filename]
-                        Specify first safetensors Clip model (SD3 or Flux Clip-L, WAN or QwenImg vision). Leave blank if prebaked or unused.
+                        Specify first safetensors Clip model (SD3 or Flux Clip-L, WAN or QwenImg vision). Leave blank if prebaked or unused.      
   --sdclip2 [filename], --sdclipg [filename]
                         Specify second safetensors Clip model (SD3 Clip-G). Leave blank if prebaked or unused.
   --sdphotomaker [filename]
-                        PhotoMaker is a model that allows face cloning. Specify a PhotoMaker safetensors model which will be applied replacing img2img.    
-                        SDXL models only. Leave blank if unused.
+                        PhotoMaker is a model that allows face cloning. Specify a PhotoMaker safetensors model which will be applied replacing    
+                        img2img. SDXL models only. Leave blank if unused.
   --sdupscaler [filename]
                         You can use ESRGAN as an upscaling model to resize images. Leave blank if unused.
   --sdflashattention    Enables Flash Attention for image generation.
@@ -902,8 +908,8 @@ Image Generation Commands:
   --sdvaecpu            Force VAE to CPU only for image generation.
   --sdclipgpu           Put CLIP and T5 to GPU for image generation. Otherwise, CLIP will use CPU.
   --sdconvdirect {off,vaeonly,full}
-                        Enables Conv2D Direct. May improve performance or reduce memory usage. Might crash if not supported by the backend. Can be 'off'   
-                        (default) to disable, 'full' to turn it on for all operations, or 'vaeonly' to enable only for the VAE.
+                        Enables Conv2D Direct. May improve performance or reduce memory usage. Might crash if not supported by the backend. Can   
+                        be 'off' (default) to disable, 'full' to turn it on for all operations, or 'vaeonly' to enable only for the VAE.
   --sdvae [filename]    Specify an image generation safetensors VAE which replaces the one in the model.
   --sdvaeauto           Uses a built-in tiny VAE via TAE SD, which is very fast, and fixed bad VAEs.
   --sdquant [[quantization level 0/1/2]]
@@ -954,16 +960,16 @@ Embeddings Model Commands:
 Administration Commands:
   --admin               Enables admin mode, allowing you to unload and reload different configurations or models.
   --adminpassword [password]
-                        Require a password to access admin functions. You are strongly advised to use one for publically accessible instances! Can also    
-                        be set with env var KOBOLDCPP_ADMINPASSWORD
+                        Require a password to access admin functions. You are strongly advised to use one for publically accessible instances!    
+                        Can also be set with env var KCPP_ADMINPASSWORD
   --admindir [directory]
                         Specify a directory to look for .kcpps configs in, which can be used to swap models.
   --adminunloadtimeout ADMINUNLOADTIMEOUT
                         Set an idle timeout in seconds after which KoboldCpp will automatically unload the current model.
-  --routermode          Router mode uses a reverse proxy router, allowing you to easily hotswap models and configs within a single request. Requires       
-                        admin mode.
-  --autoswapmode        Autoswap mode builds on router mode to allow switching of model types within the same config automatically. Requires admin mode    
-                        and router mode. All models desired must be defined within the same config.
+  --routermode          Router mode uses a reverse proxy router, allowing you to easily hotswap models and configs within a single request.       
+                        Requires admin mode.
+  --autoswapmode        Autoswap mode builds on router mode to allow switching of model types within the same config automatically. Requires      
+                        admin mode and router mode. All models desired must be defined within the same config.
 ```
 
 ---
