@@ -983,6 +983,7 @@ This section provides step by step guides on using common features of KoboldCpp.
 - [Image Generation with PicX Real (Image Generation, Stable Diffusion)](https://github.com/LostRuins/koboldcpp/wiki#image-generation-with-picx-real-image-generation-stable-diffusion)
 - [Chatting with a Tavern AI Character Card](https://github.com/LostRuins/koboldcpp/wiki#chatting-with-a-tavern-ai-character-card)
 - [Setting up MCP tool calling](https://github.com/LostRuins/koboldcpp/wiki#mcp-tool-calling)
+- [Generating music with AceStep, speech and cloning voices with Qwen3TTS](https://github.com/LostRuins/koboldcpp/wiki#music-and-tts-voice-cloning)
 
 ## Basic text model usage for ChatGPT refugees (Text Generation, System Prompts, Memory)
 In this guide, we will be using the Gemma3 12B or 4B model as an AI Assistant for a ChatGPT replacement. This demo is ideal for beginners starting with KoboldCpp.
@@ -1150,6 +1151,54 @@ Modify and save this file to your PC as `mcp.json`
 ```
 
 10. That's it! For an example on how to [write your own MCP server using FastMCP, check this out](https://github.com/LostRuins/koboldcpp/blob/concedo/examples/demo_mcp.py)
+
+## Music and TTS Voice Cloning
+KoboldCpp allows for music generation using AceStep 1.5, and TTS speech generation and voice cloning using Qwen3TTS. In this guide, we'll do both. If you have not yet downloaded or setup KoboldCpp before, check out earlier guides in the [previous section](https://github.com/LostRuins/koboldcpp/wiki#basic-text-model-usage-for-chatgpt-refugees-text-generation-system-prompts-memory).
+
+### AceStep 1.5 Music Generation
+For music generation, we'll need 4 files (AceStep LM, diffusion, embedder and VAE which are found at https://huggingface.co/koboldcpp/music/tree/main). However, it's easier to simply load from a kcppt template, so [grab and load this template](https://huggingface.co/koboldcpp/music/resolve/main/ace-step-sftturbo-6GB-1.7B.kcppt) which will auto download everything you need.
+
+Once loaded, launch KoboldCpp MusicUI at [http://localhost:5001/musicui](http://localhost:5001/musicui)
+
+Now enter a simple caption and optionally some lyrics, or you can have the AI generate lyrics for you (might not be very good). To let the AI plan the song, click the "Plan" button - the AI will fill in or change some of the fields, but you can adjust it again. Feel free to experiment with the optional parameters or let the AI pick them for you and then tweak them as needed. Here's an example with some safe defaults.
+
+Caption used: `A cheerful and playful children's song featuring a friendly, clear male vocals`
+
+Some sample lyrics if you like:
+```
+[Verse 1]
+Little birds, sing along
+Dancing around to our favorite song
+Little birds, dance with me
+Jump and spin, oh so free
+Wings together, a happy sound
+Let's dance together all around
+So let's go row a boat!
+
+[Chorus]
+Row, row, row your boat,
+Gently down the stream.
+Merrily, merrily, merrily, merrily,
+Life is but a dream.
+
+[Instrumental Break]
+
+[Chorus]
+Row, row, row your boat,
+Gently down the stream.
+Merrily, merrily, merrily, merrily,
+Life is but a dream.
+
+[Outro]
+```
+<img width="392" height="609" alt="image" src="https://github.com/user-attachments/assets/ecd018ce-422a-4013-8ccd-1d3324fd0eda" />
+
+Now, once your song plan is ready, click "Generate". The song will appear in the right tab when it is ready, then you can playback or download it!  
+
+https://github.com/user-attachments/assets/e6b76278-4ace-415d-9f27-d81bde5c265d
+
+### Qwen3TTS Voice Cloning and Voice Design
+For voice cloning, you'll need
 
 ## Co-writing a novel with the AI
 
