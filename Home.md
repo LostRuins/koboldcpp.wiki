@@ -1198,7 +1198,25 @@ Now, once your song plan is ready, click "Generate". The song will appear in the
 https://github.com/user-attachments/assets/e6b76278-4ace-415d-9f27-d81bde5c265d
 
 ### Qwen3TTS Voice Cloning and Voice Design
-For voice cloning, you'll need
+For Qwen3TTS text to speech, you can pick between two models models.   
+- [Qwen3TTS VoiceDesign](https://huggingface.co/koboldcpp/tts/resolve/main/Qwen3-TTS-12Hz-1.7B-VoiceDesign-Q8_0.gguf) - This model allows you to create speech based on a text instruction describing the speaker.  
+- [Qwen3TTS Base](https://huggingface.co/koboldcpp/tts/resolve/main/Qwen3-TTS-12Hz-1.7B-Base-q8_0.gguf) - This model allows you to clone the voice of a speaker based on a short audio clip.  
+- For both, you will also need a [Qwen3TTSTokenizer](https://huggingface.co/koboldcpp/tts/resolve/main/qwen3-tts-tokenizer-q8_0.gguf)  
+
+Load them into the Audio tab, for the TTS model and TTS wav tokenizer.  
+<img width="481" height="215" alt="image" src="https://github.com/user-attachments/assets/9f86c74d-389e-4055-81bd-fea77af6632a" />
+
+If you are using the Qwen3TTS Base for **voice cloning**, don't forget to set the folder containing your .wav file samples as well! Each sample .wav file should be between 5 to 10 seconds long.  
+
+<img width="462" height="48" alt="image" src="https://github.com/user-attachments/assets/f97ce7c4-37bd-46cf-8712-401d0e74a3e2" />
+
+Launch KoboldCpp and open MusicUI at [http://localhost:5001/musicui](http://localhost:5001/musicui), then go to the TTS tab. If you are using VoiceDesign, you can input a custom instruction, followed by the text you want narrated. If you are using voice cloning, you cannot use an instruction, but you can pick the voice you want to clone.
+
+<img width="400" height="254" alt="image" src="https://github.com/user-attachments/assets/346ed31a-e1e9-4cb5-8ef4-d03b43f23691" />
+
+https://github.com/user-attachments/assets/5e3a8c24-9f37-49ef-9e3a-f82cbdde681e
+
+For API usage, you can [refer to TTS documentation here](http://lite.koboldai.net/api#/api%2Fextra/post_api_extra_tts).
 
 ## Co-writing a novel with the AI
 
