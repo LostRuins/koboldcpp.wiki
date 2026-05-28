@@ -666,7 +666,7 @@ The KoboldAI web API is the interface which downstream applications can communic
 - You can also use the OpenAI Chat Completions compatible API as mentioned below. 
 
 ### **Is there an OpenAI API?**  
-Yes, there is now a simple OpenAI compatible completions and chat completions API, which will allow KoboldCpp to be used with other projects that require an OpenAI API, you can access it at `/v1/completions` and `/v1/chat/completions`. You can access OpenAI documentation for [Completions API](https://platform.openai.com/docs/api-reference/completions) and [Chat Completions API](https://platform.openai.com/docs/api-reference/chat), or view the [KoboldCpp online API reference](https://lite.koboldai.net/koboldcpp_api). 
+Yes, there is now a simple OpenAI compatible completions and chat completions API, which will allow KoboldCpp to be used with other projects that require an OpenAI API, you can access it at `/v1/completions` and `/v1/chat/completions`. You can access OpenAI documentation for [Completions API](https://developers.openai.com/api/reference/resources/completions/methods/create) and [Chat Completions API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), or view the [KoboldCpp online API reference](https://lite.koboldai.net/koboldcpp_api). 
 
 ### **Is there an Ollama API?**  
 Yes, there is now a simple Ollama compatible API, which will allow KoboldCpp to be used with other projects that require Ollama specifically. For normal usage, this is NOT recommended, and only exists to provide unparalleled larger ecosystem compatibility.
