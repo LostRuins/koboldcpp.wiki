@@ -10,13 +10,13 @@ KoboldCpp is an easy-to-use AI text-generation software for GGML and GGUF models
 
 ## Getting an AI model file
 ### **What models does KoboldCpp support? What architectures are supported?**  
-Generally, **all up-to-date GGUF models are supported**. Note that there are **thousands** of models across hundreds of architectures, text-generation, image-generation, text-to-speech, voice-recognition, so it can be tricky to know what works with KoboldCpp. In general, if it's GGUF, it should work.
-- The best place to get GGUF text models is **Huggingface**. For image models, **CivitAI** has a good selection. Here are some to get you started. You can also get them by clicking 'Help' in the GUI launcher.
-  - A quick and easy text model to start with is [Qwen3-VL-8B](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3-VL-8B-Instruct-Q4_K_S.gguf) **(Most Recommended, best all rounder model)**, load [this Image Recognition MMproj](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/main/mmproj-BF16.gguf) if you also want vision capabilities.
-  - For creative writing and roleplay, you can try [L3-8B-Stheno-v3.2](https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q4_K_S.gguf) (old, smaller and weaker) or [Tiefighter 13B](https://huggingface.co/KoboldAI/LLaMA2-13B-Tiefighter-GGUF/resolve/main/LLaMA2-13B-Tiefighter.Q4_K_S.gguf) (old but very versatile model).
-  - Other older text generation models to try are [Fimbulvetr-11B-v2](https://huggingface.co/mradermacher/Fimbulvetr-11B-v2-GGUF/resolve/main/Fimbulvetr-11B-v2.Q4_K_S.gguf), as well as [Llama3.1-8B-Abliterated](https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF/resolve/main/meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf), and [Beepo 22B](https://huggingface.co/concedo/Beepo-22B-GGUF/resolve/main/Beepo-22B-Q4_K_S.gguf)  (large decent uncensored model). If you just want the smallest model to test (or for mobile users and old PCs), you can use [Gemma3-1B](https://huggingface.co/ggml-org/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf) or [Gemma3-4B](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf?download=true)
-  - Image Generation: [Anything v3](https://huggingface.co/admruul/anything-v3.0/resolve/main/Anything-V3.0-pruned-fp16.safetensors) or [Deliberate V2](https://huggingface.co/Yntec/Deliberate2/resolve/main/Deliberate_v2.safetensors), [PicX Real](https://huggingface.co/fp16-guy/PicX_real/resolve/main/picX_real.safetensors) or [Dreamshaper SDXL](https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo/resolve/main/DreamShaperXL_Turbo_v2_1.safetensors)
-  - Image Recognition MMproj: [Pick the correct one for your model architecture here](https://huggingface.co/koboldcpp/mmproj/tree/main)
+Generally, **all up-to-date GGUF models are supported**. Note that there are **thousands** of models across hundreds of architectures, text-generation, image-generation, text-to-speech, voice-recognition, so it can be tricky to know what works with KoboldCpp. This list recommends some easy options but in general, if it's GGUF, it should work.
+- The best place to get GGUF text models is **Huggingface**. For image models, **CivitAI** has a good selection. Here are some to get you started. **You can also get them by clicking 'Help' in the GUI launcher and browsing the Newbie Templates**
+  - General Text Generation: [Qwen3-VL-8B](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3-VL-8B-Instruct-Q4_K_S.gguf) **(Most Recommended, best all rounder model)**
+    - Optionally, add [Qwen3-VL-8B MMproj file](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/main/mmproj-BF16.gguf) if you also want Image Recognition vision capabilities.
+  - Creative Writing and Roleplay: [L3-8B-Stheno-v3.2](https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/main/L3-8B-Stheno-v3.2-Q4_K_S.gguf)
+  - If you just want a small and fast model to test (or for mobile users and old PCs), you can use [Gemma3-4B](https://huggingface.co/ggml-org/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf)
+  - Image Generation: [PicX Real](https://huggingface.co/koboldcpp/imgmodel/resolve/main/picx_real_q4_0.gguf)
   - Speech Recognition: [Whisper models for Speech-To-Text](https://huggingface.co/koboldcpp/whisper/tree/main)
   - Text-To-Speech: [TTS models for Narration](https://huggingface.co/koboldcpp/tts/tree/main)
   - This is just a list for noobs to get started! There are hundreds more GGUFs out there!
@@ -24,6 +24,7 @@ Generally, **all up-to-date GGUF models are supported**. Note that there are **t
   - [**All-in-one Starter Pack V2**](https://huggingface.co/koboldcpp/kcppt/resolve/main/starter-pack-v2.kcppt): An updated version of the starter pack with different newer models and a much more powerful image generation model. Requires 8GB VRAM and up. Thanks to @basxto for the model suggestions!
   - [more newbie templates](https://huggingface.co/koboldcpp/newbie-templates) - Contains premade KoboldCpp quick launch templates curated for newbies.  
   - [more popular templates](https://huggingface.co/koboldcpp/popular-templates) - Contains premade KoboldCpp quick launch templates curated for popularity.  
+  - [more templates](https://huggingface.co/koboldcpp/kcppt/tree/main)
 
 Other formats such as safetensors and pytorch.bin models are not natively supported, and must be converted to GGUF/GGML! (see below)  
 
