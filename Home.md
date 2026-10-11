@@ -1233,7 +1233,7 @@ More Guides Coming soon
 [Latest KoboldCpp Release for Windows](https://github.com/LostRuins/koboldcpp/releases/latest)  
 [KoboldCpp repo and Readme](https://github.com/LostRuins/koboldcpp)  
 [Github Discussion Forum](https://github.com/LostRuins/koboldcpp/discussions) and [Github Issues list](https://github.com/LostRuins/koboldcpp/issues?q=)  
-[KoboldCpp Community Website](https://koboldcpp.net)  
+[koboldcpp.net - Community Website](https://koboldcpp.net)  
 
 ### Other established resources  
 [Local LLM guide from /lmg/, with good beginner models](https://rentry.org/local_LLM_guide)  
