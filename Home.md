@@ -1,7 +1,6 @@
 # The KoboldCpp FAQ and Knowledgebase
-[**NEED A GGUF MODEL? CLICK HERE AND READ!**](https://github.com/LostRuins/koboldcpp/wiki#what-models-does-koboldcpp-support-what-architectures-are-supported)  
-[**Completely Lost? Click here!**](https://github.com/LostRuins/koboldcpp/wiki#quick-start)  
-[**Check out our step-by-step guides here!**](https://github.com/LostRuins/koboldcpp/wiki#step-by-step-guides)  
+[**Completely Lost? Need a GGUF model? Click here to get started!**](https://koboldcpp.net/getting-started/)  
+**Otherwise, [check out our step-by-step guides](https://github.com/LostRuins/koboldcpp/wiki#step-by-step-guides) and [other models](https://github.com/LostRuins/koboldcpp/wiki#what-models-does-koboldcpp-support-what-architectures-are-supported) here!**   
 Welcome to the KoboldCpp knowledgebase! If you have issues with KoboldCpp, please check if your question is answered here or in one of the link reference first. If not, you can open an issue on Github, or contact us on our [KoboldAI Discord Server](https://koboldai.org/discord). You can find me there as Concedo, or just ask around (we have plenty of people around to help).
 
 ## Introduction
@@ -1233,7 +1232,7 @@ More Guides Coming soon
 [Latest KoboldCpp Release for Windows](https://github.com/LostRuins/koboldcpp/releases/latest)  
 [KoboldCpp repo and Readme](https://github.com/LostRuins/koboldcpp)  
 [Github Discussion Forum](https://github.com/LostRuins/koboldcpp/discussions) and [Github Issues list](https://github.com/LostRuins/koboldcpp/issues?q=)  
-[koboldcpp.net - Community Website](https://koboldcpp.net)  
+[koboldcpp.net - Official KoboldCpp Website](https://koboldcpp.net)  
 
 ### Other established resources  
 [Local LLM guide from /lmg/, with good beginner models](https://rentry.org/local_LLM_guide)  
